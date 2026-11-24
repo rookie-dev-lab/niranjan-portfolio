@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="rendered">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Niranjan Reddy · UX/UI designer who thinks like a 3D artist</title>
+  <meta name="description" content="Niranjan Reddy is a UX/UI designer with a 3D and animation background, designing web, SaaS, travel and healthcare products." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    // Apply the saved viewport mode before first paint, so there is no flash.
+    try { var m = localStorage.getItem('viewport-mode'); if (m) document.documentElement.dataset.mode = m; } catch (e) {}
+  </script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#work">Skip to work</a>
+
+  <!-- 1. Navigation -->
+  <header class="nav" data-note="Nav stays put: contact is one tap away on every screen.">
+    <a class="nav__logo" href="#top" aria-label="Niranjan Reddy, home">NR<span class="nav__dot" aria-hidden="true"></span></a>
+
+    <div class="shading" role="radiogroup" aria-label="Viewport shading: how this page is drawn" data-note="Viewport shading, borrowed from 3D tools. Press Z to cycle.">
+      <button type="button" role="radio" data-set-mode="wireframe" aria-checked="false" title="Wireframe: see the UX thinking">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor"/><ellipse cx="10" cy="10" rx="3.2" ry="7.5" fill="none" stroke="currentColor"/><path d="M2.5 10h15" stroke="currentColor"/></svg>
+        <span>Wireframe</span>
+      </button>
+      <button type="button" role="radio" data-set-mode="clay" aria-checked="false" title="Clay: see the structure">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="currentColor" opacity=".55"/></svg>
+        <span>Clay</span>
+      </button>
+      <button type="button" role="radio" data-set-mode="rendered" aria-checked="true" title="Rendered: see the final design">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><defs><radialGradient id="g" cx="35%" cy="35%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="currentColor"/></radialGradient></defs><circle cx="10" cy="10" r="7.5" fill="url(#g)"/></svg>
+        <span>Rendered</span>
+      </button>
+    </div>
+
+    <nav aria-label="Primary">
+      <ul class="nav__links">
+        <li><a href="#work">Work</a></li>
+        <li><a href="#labs">Labs</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a class="nav__cta" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- 2. Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__text" data-note-pos="below" data-note="Role, edge and proof in the first 5 seconds. No intro, no loader.">
+        <p class="eyebrow"><span class="status" aria-hidden="true"></span> UX/UI Designer at Coco Grid · open to new roles</p>
+        <h1 id="hero-title" class="hero__title">
+          <span class="reveal">I design products</span>
+          <span class="reveal">the way a 3D artist</span>
+          <span class="reveal">builds a scene<span class="accent">.</span></span>
+        </h1>
+        <p class="hero__sub reveal">I'm Niranjan Reddy. Wireframe first, then form, then light. Web, SaaS, travel and healthcare products, from first sketch to design system.</p>
+        <div class="hero__actions reveal">
+          <a class="btn btn--primary" href="#work">See selected work</a>
+          <a class="btn" href="assets/Niranjan-Reddy-Resume.pdf" download>Résumé (PDF)</a>
+        </div>
+        <p class="hero__hint reveal">Tip: switch the page to <button type="button" class="linkish" data-set-mode="wireframe">Wireframe</button> to see the thinking behind it.</p>
+      </div>
+
+      <!-- Exploded view: the four layers of one screen, from grid to final pixels -->
+      <figure class="stack" aria-label="An interface drawn as four separated layers: grid, wireframe, components and final design." data-note="Exploded view: every screen I ship is built in layers.">
+        <div class="stack__scene">
+          <div class="layer layer--grid" style="--i:0"><span class="layer__tag">01 Grid</span></div>
+          <div class="layer layer--wire" style="--i:1">
+            <span class="layer__tag">02 Wireframe</span>
+            <i class="w w--bar"></i><i class="w w--img"></i><i class="w w--l1"></i><i class="w w--l2"></i><i class="w w--btn"></i>
+          </div>
+          <div class="layer layer--comp" style="--i:2">
+            <span class="layer__tag">03 Components</span>
+            <i class="c c--chip">Chip</i><i class="c c--btn">Button</i><i class="c c--field">Input</i><i class="c c--toggle"></i>
+          </div>
+          <div class="layer layer--final" style="--i:3">
+            <span class="layer__tag">04 Final</span>
+            <div class="ui">
+              <div class="ui__top"><b>Trip to Goa</b><span>3 nights</span></div>
+              <div class="ui__img"></div>
+              <div class="ui__row"><span>Check-in</span><b>12 Jan</b></div>
+              <div class="ui__row"><span>Guests</span><b>2 adults</b></div>
+              <div class="ui__btn">Book stay</div>
+            </div>
+          </div>
+        </div>
+        <figcaption class="stack__cap">Move your cursor to orbit</figcaption>
+      </figure>
+    </section>
+
+    <!-- 3. Quick proof strip -->
+    <section class="proof" aria-label="Quick facts">
+      <ul class="proof__list" data-note="Scannable facts for recruiters. Numbers beat adjectives.">
+        <li><b>3+ yrs</b><span>product design at Coco Grid</span></li>
+        <li><b>4 domains</b><span>web, SaaS, travel, healthcare</span></li>
+        <li><b>1 design system</b><span>with design tokens, built end to end</span></li>
+        <li><b>3D first</b><span>3D artist and NFT designer, 2021–23</span></li>
+        <li><b>B.Sc Animation</b><span>Manipal · UX from Google and CalArts</span></li>
+      </ul>
+    </section>
+
+    <!-- 4. Selected work -->
+    <section id="work" class="section" aria-labelledby="work-title">
+      <header class="section__head" data-note="Work comes second on the page, not fifth. Leads judge here.">
+        <p class="eyebrow">Selected work</p>
+        <h2 id="work-title">Four projects, each shown from wireframe to render.</h2>
+      </header>
+
+      <!-- PLACEHOLDER CONTENT: replace titles, roles and results once step 1 (Content) is done. -->
+      <ol class="work">
+        <li class="card" style="--hue: 22">
+          <a class="card__link" href="case-studies/design-system.html">
+            <div class="card__media" aria-hidden="true">
+              <div class="plane plane--1"></div><div class="plane plane--2"></div><div class="plane plane--3"></div>
+            </div>
+            <div class="card__body">
+              <p class="card__meta">Coco Grid · Design system · 2024–25</p>
+              <h3>A token-based design system for every Coco Grid product</h3>
+              <p class="card__result" data-note-pos="below" data-note="Lead with the outcome, then the role.">[Result, e.g. "cut handoff time by X%"] · Role: lead designer</p>
+            </div>
+          </a>
+        </li>
+        <li class="card" style="--hue: 190">
+          <a class="card__link" href="case-studies/travel.html">
+            <div class="card__media" aria-hidden="true">
+              <div class="plane plane--1"></div><div class="plane plane--2"></div><div class="plane plane--3"></div>
+            </div>
+            <div class="card__body">
+              <p class="card__meta">Coco Grid · Travel · Web + mobile</p>
+              <h3>[Travel booking product]</h3>
+              <p class="card__result">[Key result] · Role: end-to-end UX/UI</p>
+            </div>
+          </a>
+        </li>
+        <li class="card" style="--hue: 150">
+          <a class="card__link" href="case-studies/healthcare.html">
+            <div class="card__media" aria-hidden="true">
+              <div class="plane plane--1"></div><div class="plane plane--2"></div><div class="plane plane--3"></div>
+            </div>
+            <div class="card__body">
+              <p class="card__meta">Coco Grid · Healthcare · SaaS</p>
+              <h3>[Healthcare SaaS dashboard]</h3>
+              <p class="card__result">[Key result] · Role: research to UI</p>
+            </div>
+          </a>
+        </li>
+        <li class="card" style="--hue: 275">
+          <a class="card__link" href="case-studies/3d.html">
+            <div class="card__media" aria-hidden="true">
+              <div class="plane plane--1"></div><div class="plane plane--2"></div><div class="plane plane--3"></div>
+            </div>
+            <div class="card__body">
+              <p class="card__meta">Blackcat Media · 3D · 2022–23</p>
+              <h3>[3D project that shaped how I design]</h3>
+              <p class="card__result">[Key result] · Role: 3D artist</p>
+            </div>
+          </a>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 5. Labs -->
+    <section id="labs" class="section" aria-labelledby="labs-title">
+      <header class="section__head" data-note="Labs show curiosity without diluting the main case studies.">
+        <p class="eyebrow">Labs</p>
+        <h2 id="labs-title">Experiments in 3D, motion and AI tools.</h2>
+      </header>
+      <ul class="labs">
+        <li class="lab"><span class="lab__kind">Tool</span><h3>DockPeek</h3><p>[One line on what it does and why I built it.]</p></li>
+        <li class="lab"><span class="lab__kind">3D</span><h3>[Blender / Spline study]</h3><p>[One line.]</p></li>
+        <li class="lab"><span class="lab__kind">Motion</span><h3>[Micro-interaction set]</h3><p>[One line.]</p></li>
+        <li class="lab"><span class="lab__kind">AI</span><h3>[AI-assisted workflow]</h3><p>[One line.]</p></li>
+      </ul>
+    </section>
+
+    <!-- 6. About -->
+    <section id="about" class="section about" aria-labelledby="about-title">
+      <header class="section__head">
+        <p class="eyebrow">About</p>
+        <h2 id="about-title">From polygons to product.</h2>
+      </header>
+      <div class="about__grid">
+        <div class="about__text" data-note="Short story, real timeline. The 3D past is the differentiator, not a detour.">
+          <p>Before UX, I worked in 3D and animation: modelling, texturing and rendering at Blackcat Media and for freelance NFT clients. That taught me to start with structure, think in layers and care about how things feel when they move.</p>
+          <p>Since 2023 I've used the same habits at Coco Grid, designing web, SaaS, travel and healthcare products end to end, and building the design system and tokens they share.</p>
+          <p class="about__tools"><b>Tools:</b> Figma, Blender, Maya, Substance Painter, Spline, Adobe suite, HTML/CSS and AI-assisted coding.</p>
+        </div>
+        <ol class="timeline" aria-label="Career timeline">
+          <li><span>2023 – now</span><b>UX/UI Designer</b><em>Coco Grid</em></li>
+          <li><span>2022 – 23</span><b>3D Artist</b><em>Blackcat Media</em></li>
+          <li><span>2021 – 22</span><b>3D / NFT Designer</b><em>Freelance</em></li>
+          <li><span>2016</span><b>UI / Graphic Designer</b><em>[Company]</em></li>
+          <li><span>Education</span><b>B.Sc Animation</b><em>Manipal · Google UX · CalArts UI/UX</em></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 7. Testimonials: hidden on purpose until there are real quotes. -->
+
+    <!-- 8. Contact -->
+    <section id="contact" class="section contact" aria-labelledby="contact-title">
+      <p class="eyebrow">Contact</p>
+      <h2 id="contact-title" data-note="One clear action. Email first, socials second.">Let's build the next one together.</h2>
+      <!-- PLACEHOLDER: set the real email address before publishing. -->
+      <a class="contact__mail" href="mailto:hello@example.com">hello@example.com</a>
+      <ul class="contact__links">
+        <li><a href="#" rel="me">LinkedIn</a></li>
+        <li><a href="#" rel="me">Behance</a></li>
+        <li><a href="#" rel="me">Dribbble</a></li>
+        <li><a href="assets/Niranjan-Reddy-Resume.pdf" download>Résumé (PDF)</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 Niranjan Reddy</p>
+    <p class="footer__mode" aria-live="polite">Viewport: <span data-mode-label>Rendered</span> · press <kbd>Z</kbd> to switch</p>
+  </footer>
+
+  <div class="sweep" aria-hidden="true"></div>
+</body>
+</html>
