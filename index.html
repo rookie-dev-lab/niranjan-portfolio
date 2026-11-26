@@ -13,6 +13,16 @@
 </head>
 <body>
   <a class="skip" href="#work">Skip to work</a>
+  <!-- Live holographic film behind everything, and the paper sheet the pen cuts through -->
+  <canvas id="film" aria-hidden="true"></canvas>
+  <canvas id="paper" aria-hidden="true"></canvas>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="foilg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#f7a8d8"/><stop offset=".25" stop-color="#b59cff"/><stop offset=".5" stop-color="#7fd4ff"/><stop offset=".75" stop-color="#8ef0c8"/><stop offset="1" stop-color="#ffc98a"/>
+      </linearGradient>
+    </defs>
+  </svg>
 
   <!-- 1. Navigation -->
   <header class="nav">
@@ -42,11 +52,11 @@
             <a class="btn btn--line" href="assets/Niranjan-Reddy-Resume.pdf">Résumé (PDF)</a>
           </div>
         </div>
-        <p class="hero__hint" aria-hidden="true"><span>scroll</span> and watch the name zip</p>
+        <p class="hero__hint" aria-hidden="true"><span>scroll</span> and the name zips, then the pen takes over</p>
       </div>
     </section>
 
-    <!-- Everything below is drawn by one continuous pen line (svg.thread, added by main.js) -->
+    <!-- Everything below sits on paper. One pen line cuts through it, showing the film underneath (canvas#paper, main.js) -->
     <div class="threaded">
 
       <!-- 3. Quick proof strip -->
@@ -63,7 +73,6 @@
       <!-- 4. Selected work -->
       <section id="work" class="sec" aria-labelledby="work-title">
         <header class="sec__head">
-          <span class="knot" aria-hidden="true"></span>
           <p class="label">01 · Selected work</p>
           <h2 id="work-title" class="zip">Work that ships</h2>
         </header>
@@ -130,7 +139,6 @@
       <!-- 5. Labs -->
       <section id="labs" class="sec" aria-labelledby="labs-title">
         <header class="sec__head">
-          <span class="knot" aria-hidden="true"></span>
           <p class="label">02 · Labs</p>
           <h2 id="labs-title" class="zip">Things I tinker with</h2>
         </header>
@@ -157,7 +165,6 @@
       <!-- 6. About -->
       <section id="about" class="sec" aria-labelledby="about-title">
         <header class="sec__head">
-          <span class="knot" aria-hidden="true"></span>
           <p class="label">03 · About</p>
           <h2 id="about-title" class="zip">From polygons to product</h2>
         </header>
@@ -182,7 +189,6 @@
 
       <!-- 8. Contact: the pen ends by signing the nr mark -->
       <section id="contact" class="contact" aria-labelledby="contact-title">
-        <span class="knot knot--end" aria-hidden="true"></span>
         <svg class="contact__sign" viewBox="24 44 180 120" aria-hidden="true">
           <path class="sign-path" d="M34 70 C 48 66, 62 70, 70 80 C 60 104, 54 140, 66 146 C 80 152, 80 110, 72 84 C 82 56, 126 50, 134 84 C 124 108, 118 140, 130 146 C 144 152, 144 110, 136 86 C 146 62, 186 58, 192 80 C 196 92, 190 102, 184 104"/>
           <circle class="sign-pen" r="6"/>
@@ -202,7 +208,7 @@
 
   <footer class="footer">
     <p>© 2026 Niranjan Reddy</p>
-    <p>Drawn with one line</p>
+    <p>Drawn with one line, cut through to the foil</p>
   </footer>
 </body>
 </html>

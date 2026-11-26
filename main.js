@@ -1,6 +1,7 @@
-// Niranjan Reddy portfolio · theme "One Line"
+// Niranjan Reddy portfolio · theme "One Line × Holo Film"
 // 1. The hero name zips into the nr mark (the original logo animation, kept as approved).
 // 2. One pen line then draws down the page as you scroll, and undraws on the way back up.
+//    The page is paper over a live holo film, and the line is a cut: the film shows through it.
 // 3. Whatever the pen reaches gets inked: headings zip in, drawings draw, notes get written.
 (async () => {
   const root = document.documentElement;
@@ -17,12 +18,19 @@
     const text = h.textContent;
     h.setAttribute('aria-label', text);
     h.textContent = '';
-    [...text].forEach((ch, i) => {
-      const s = document.createElement('span');
-      s.className = 'ch'; s.textContent = ch; s.setAttribute('aria-hidden', 'true');
-      s.style.setProperty('--i', i);
-      s.style.setProperty('--from', `${Math.min(120, 18 + i * 6)}px`);
-      h.appendChild(s);
+    let i = 0;
+    text.split(' ').forEach((word, wi) => {
+      if (wi) h.appendChild(document.createTextNode(' '));
+      const w = document.createElement('span');
+      w.className = 'word'; w.setAttribute('aria-hidden', 'true');
+      [...word].forEach((ch) => {
+        const s = document.createElement('span');
+        s.className = 'ch'; s.textContent = ch;
+        s.style.setProperty('--i', i);
+        s.style.setProperty('--from', `${Math.min(120, 18 + i * 6)}px`);
+        w.appendChild(s); i++;
+      });
+      h.appendChild(w); i++;
     });
   });
 
@@ -99,7 +107,9 @@
           else {
             const s = 0.3 + 0.7 * clamp(l.v, 0, 1), cx = l.g.x0 + 30;
             l.wrap.setAttribute('transform', `translate(${(x + cx * (1 - s)).toFixed(2)} ${(146 * (1 - s)).toFixed(2)}) scale(${s.toFixed(3)})`);
-            l.wrap.setAttribute('opacity', clamp(l.v * 1.7 - 0.45, 0, 1).toFixed(3));
+            const op = clamp(l.v * 1.7 - 0.45, 0, 1);
+            l.wrap.setAttribute('opacity', op.toFixed(3));
+            l.wrap.setAttribute('visibility', op < 0.02 ? 'hidden' : 'visible');
           }
         });
         if (target === 0 && !moving && !drawing) { hold += dt; if (hold > (reduce ? 0 : 0.35)) { drawing = true; draw = reduce ? 1 : 0; } }
@@ -133,99 +143,203 @@
   addEventListener('scroll', heroScroll, { passive: true }); heroScroll();
   loops.push((dt) => { if (hero.getBoundingClientRect().bottom > 0) mark.tick(dt); });
 
-  // ---------- 2. The pen line ----------
+  // ---------- 2. The pen line: a cut through the paper that shows the film ----------
   const wrap = document.querySelector('.threaded');
-  const svg = el('svg', { class: 'thread', 'aria-hidden': 'true' });
-  wrap.prepend(svg);
-  const line = el('path', { class: 'thread__line' }, svg);
-  const halo = el('circle', { class: 'thread__halo', r: 16 }, svg);
-  const pen = el('circle', { class: 'thread__pen', r: 7 }, svg);
+  const paper = document.getElementById('paper');
+  const pctx = paper.getContext('2d');
+  const PAPER = getComputedStyle(root).getPropertyValue('--paper').trim() || '#f6f3fb';
+  const INK = getComputedStyle(root).getPropertyValue('--ink').trim() || '#120f1c';
   const sign = document.querySelector('.contact__sign');
-  let len = 0, samples = [], drawn = 0, vel = 0;
+  const SIGN = new Path2D(LOGO);
+  const signLen = sign.querySelector('.sign-path').getTotalLength();
+  const measurePath = document.createElementNS(NS, 'path');
+  const hidden = el('svg', { width: 0, height: 0, style: 'position:absolute;visibility:hidden' }, document.body);
+  hidden.appendChild(measurePath);
+  let path2d = null, len = 0, samples = [], drawn = 0, vel = 0, sDraw = 0, cutW = 12;
+
+  // Smooth curve through points (Catmull-Rom as cubic Béziers)
+  const smooth = (P) => {
+    let d = `M${P[0][0].toFixed(1)} ${P[0][1].toFixed(1)}`;
+    for (let i = 0; i < P.length - 1; i++) {
+      const p0 = P[i - 1] || P[i], p1 = P[i], p2 = P[i + 1], p3 = P[i + 2] || p2, k = 1 / 6;
+      d += ` C${(p1[0] + (p2[0] - p0[0]) * k).toFixed(1)} ${(p1[1] + (p2[1] - p0[1]) * k).toFixed(1)}, ${(p2[0] - (p3[0] - p1[0]) * k).toFixed(1)} ${(p2[1] - (p3[1] - p1[1]) * k).toFixed(1)}, ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`;
+    }
+    return d;
+  };
+  // A cursive loop, like the arches of the nr mark. dir 1 curls right, -1 curls left.
+  const loop = (x, y, r, dir = 1) => [[x, y], [x + dir * r * 1.1, y - r * 0.9], [x + dir * r * 0.15, y - r * 1.9], [x - dir * r * 0.8, y - r * 0.9], [x + dir * r * 0.4, y + r * 0.25]];
 
   const build = () => {
     const box = wrap.getBoundingClientRect();
-    const pts = [...wrap.querySelectorAll('.knot')].map((k) => { const r = k.getBoundingClientRect(); return [r.left - box.left, r.top - box.top]; });
-    svg.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`);
-    let [px, py] = [pts[0][0], 0];
-    let d = `M${px} ${py}`;
-    pts.forEach(([x, y], i) => {
-      const end = i === pts.length - 1;
-      const ty = y - 64, sw = (i % 2 ? -1 : 1) * Math.min(26, x * 0.5);
-      d += ` C${px + sw} ${py + (ty - py) * 0.4}, ${x - sw} ${py + (ty - py) * 0.6}, ${x} ${ty}`;
-      if (!end) {
-        // A cursive loop at every section, borrowed from the arches of the nr mark
-        d += ` C${x} ${y - 10}, ${x + 46} ${y - 4}, ${x + 40} ${y - 40} C${x + 34} ${y - 76}, ${x - 8} ${y - 58}, ${x} ${y}`;
-        px = x; py = y;
-      } else {
-        // Last stretch: swing into the start of the signature mark
-        const r = sign.getBoundingClientRect();
-        const sx = r.left - box.left + ((34 - 24) / 180) * r.width, sy = r.top - box.top + ((70 - 44) / 120) * r.height;
-        d += ` C${x} ${ty + 60}, ${sx - 60} ${sy}, ${sx} ${sy}`;
-      }
-    });
-    line.setAttribute('d', d);
-    len = line.getTotalLength();
-    line.style.strokeDasharray = `${len} ${len}`;
-    samples = []; let maxY = 0;
-    for (let l = 0; l <= len; l += 6) { maxY = Math.max(maxY, line.getPointAtLength(l).y); samples.push([l, maxY]); }
-    samples.push([len, Math.max(maxY, line.getPointAtLength(len).y)]);
+    const W = box.width, narrow = W < 700;
+    const rel = (sel) => { const n = document.querySelector(sel); if (!n) return null; const r = n.getBoundingClientRect(); return { l: r.left - box.left, r: r.right - box.left, t: r.top - box.top, b: r.bottom - box.top, w: r.width, h: r.height }; };
+    const textRight = (sel) => { const n = document.querySelector(sel); const rg = document.createRange(); rg.selectNodeContents(n); const r = rg.getBoundingClientRect(); return r.right - box.left; };
+    const edgeL = narrow ? 12 : Math.max(24, rel('.proof').l + 8);
+    const edgeR = narrow ? W - 12 : Math.min(W - 24, rel('.proof').r - 8);
+    const proof = rel('.proof__list'), workH = rel('#work-title'), wide = rel('.card--wide'), cards = [...document.querySelectorAll('.work .card:not(.card--wide)')].map((c) => { const r = c.getBoundingClientRect(); return { l: r.left - box.left, r: r.right - box.left, t: r.top - box.top, b: r.bottom - box.top }; });
+    const labsH = rel('#labs-title'), labs = rel('.labs'), aboutH = rel('#about-title'), about = rel('.about'), text = rel('.about__text'), tl = rel('.timeline'), contactL = rel('#contact .label');
+    const sr = sign.getBoundingClientRect();
+    const sx = sr.left - box.left + ((34 - 24) / 180) * sr.width, sy = sr.top - box.top + ((70 - 44) / 120) * sr.height;
+    const r = narrow ? 26 : 44;
+    let P = [];
+    // Leaves the hero from the middle, swings across the proof strip
+    if (narrow) P.push([W * 0.5, -2], [edgeR - 2, proof.t - 6], [edgeR - 2, proof.b - 10]);
+    else P.push([W * 0.5, -2], [W * 0.62, proof.t - 26], [edgeR, proof.t + proof.h * 0.5]);
+    P.push([W * 0.55, proof.b + 34], [edgeL + 30, proof.b + 70]);
+    // Curls around the end of the Work heading
+    const hx = Math.min(edgeR - r * 1.4, textRight('#work-title') + r * 1.4);
+    P.push([hx - r * 2, workH.t - 20], ...loop(hx, workH.t + workH.h * 0.75, r, 1));
+    // Threads behind the big card, out through the gaps between cards
+    if (cards.length === 2 && !narrow) {
+      const gx = (cards[0].r + cards[1].l) / 2, g1 = (wide.b + cards[0].t) / 2;
+      P.push([wide.r - 60, wide.t + 40], [wide.l + wide.w * 0.4, wide.b - 30], [gx - 80, g1], [gx, g1 + 6], [gx, cards[0].t + 60], [gx, cards[0].b - 30], [gx + 70, cards[0].b + 46]);
+    } else {
+      P.push([edgeR, wide.t + 30], [edgeL, wide.b + 10], [edgeR, cards[0].b + 10]);
+    }
+    // Swoops right, loops beside the Labs heading, ducks behind the lab cards
+    P.push([edgeR - 20, labsH.t - 60], ...loop(edgeR - r * 1.6, labsH.t + labsH.h * 0.6, r * 0.8, -1));
+    P.push([labs.l + labs.w * 0.75, labs.t + labs.h * 0.5], [labs.l + labs.w * 0.25, labs.t + labs.h * 0.6], [edgeL, labs.b + 50]);
+    // Big curl before About, then down the gutter between the story and the timeline
+    const ax = Math.min(edgeR - r * 1.6, textRight('#about-title') + r * 1.6);
+    P.push([W * 0.45, aboutH.t - 40], ...loop(ax, aboutH.t + aboutH.h * 0.7, r * 1.1, 1));
+    if (!narrow) { const gx = (text.r + tl.l) / 2; P.push([gx, about.t + 10], [gx - 10, about.t + about.h * 0.5], [gx + 6, about.b - 10]); }
+    else P.push([edgeR, about.t + 40], [edgeR - 6, about.b - 40]);
+    // Final swing into the signature
+    P.push([W * 0.5, about.b + 50], [Math.max(10, edgeL - 20), Math.min(sy - 30, about.b + 110)], [Math.max(12, sx - 60), sy + 46], [sx, sy]);
+    const d = smooth(P);
+    measurePath.setAttribute('d', d);
+    path2d = new Path2D(d);
+    len = measurePath.getTotalLength();
+    samples = []; let maxY = -Infinity;
+    for (let l = 0; l <= len; l += 6) { maxY = Math.max(maxY, measurePath.getPointAtLength(l).y); samples.push([l, maxY]); }
+    samples.push([len, Math.max(maxY, measurePath.getPointAtLength(len).y)]);
     drawn = Math.min(drawn, len);
+    cutW = narrow ? 9 : 12;
   };
-
   const lengthAtY = (y) => {
+    if (!samples.length || y <= 0) return 0;
     let lo = 0, hi = samples.length - 1;
-    if (y <= 0) return 0; if (y >= samples[hi][1]) return len;
+    if (y >= samples[hi][1]) return len;
     while (lo < hi) { const mid = (lo + hi) >> 1; if (samples[mid][1] < y) lo = mid + 1; else hi = mid; }
     return samples[lo][0];
   };
 
-  // Things the pen inks as it passes (and un-inks when it goes back up)
   const inkables = [...document.querySelectorAll('.scribble, .zip, .card, .lab svg')];
   const ink = (penY) => {
-    const top = wrap.getBoundingClientRect().top + scrollY;
+    const top = wrap.getBoundingClientRect().top;
     inkables.forEach((e) => {
-      const y = e.getBoundingClientRect().top + scrollY - top;
-      const on = penY > y - 40;
+      const on = penY > e.getBoundingClientRect().top - top - 40;
       e.classList.toggle(e.classList.contains('zip') ? 'is-in' : 'is-inked', on);
     });
   };
 
-  // Signature at the end: the nr mark draws once the line arrives
-  const sp = sign.querySelector('.sign-path'), sPen = sign.querySelector('.sign-pen');
-  const sLen = sp.getTotalLength();
-  sp.style.strokeDasharray = sLen; sp.style.strokeDashoffset = sLen;
-  let sDraw = 0;
+  const sizePaper = () => { const d = Math.min(devicePixelRatio || 1, 2); paper.width = innerWidth * d; paper.height = innerHeight * d; pctx.setTransform(d, 0, 0, d, 0, 0); };
+  const paint = (penPt, showPen) => {
+    const W = innerWidth, H = innerHeight, box = wrap.getBoundingClientRect();
+    pctx.globalCompositeOperation = 'source-over';
+    pctx.clearRect(0, 0, W, H);
+    if (box.top > H || box.bottom < 0) return;
+    // The paper sheet, with rounded top corners where it rises over the hero
+    pctx.fillStyle = PAPER;
+    pctx.beginPath();
+    pctx.roundRect ? pctx.roundRect(0, box.top, W, Math.max(0, box.height + 400), [36, 36, 0, 0]) : pctx.rect(0, box.top, W, box.height + 400);
+    pctx.fill();
+    // The cut: wherever the pen has drawn, the paper is removed and the film shows
+    pctx.save();
+    pctx.translate(box.left, box.top);
+    pctx.globalCompositeOperation = 'destination-out';
+    pctx.lineCap = 'round'; pctx.lineJoin = 'round';
+    pctx.lineWidth = cutW;
+    pctx.setLineDash([Math.max(0.01, drawn), len + 10]);
+    if (drawn > 0.5) pctx.stroke(path2d);
+    pctx.setLineDash([]);
+    // Signature at the end, cut the same way
+    if (sDraw > 0) {
+      const sr = sign.getBoundingClientRect(), sc = sr.width / 180, k = ease(sDraw);
+      pctx.save();
+      pctx.translate(sr.left - box.left, sr.top - box.top); pctx.scale(sc, sc); pctx.translate(-24, -44);
+      pctx.lineWidth = 11; pctx.setLineDash([signLen * k, signLen + 10]);
+      pctx.stroke(SIGN);
+      pctx.restore();
+    }
+    pctx.restore();
+    // The pen point: ink with a pearl ring, like the logo's lead point
+    pctx.globalCompositeOperation = 'source-over';
+    if (showPen) {
+      pctx.beginPath(); pctx.arc(penPt.x + box.left, penPt.y + box.top, 8, 0, Math.PI * 2);
+      pctx.fillStyle = INK; pctx.fill(); pctx.lineWidth = 3; pctx.strokeStyle = PAPER; pctx.stroke();
+    }
+  };
 
-  const resize = () => { build(); };
-  build();
-  new ResizeObserver(resize).observe(wrap);
+  build(); sizePaper();
+  new ResizeObserver(() => build()).observe(wrap);
+  addEventListener('resize', sizePaper);
   document.fonts.ready.then(build);
 
   if (reduce) {
-    line.style.strokeDashoffset = 0; pen.style.display = halo.style.display = 'none';
-    sp.style.strokeDashoffset = 0;
+    root.classList.add('reduce');
+    drawn = len; sDraw = 1;
     inkables.forEach((e) => e.classList.add(e.classList.contains('zip') ? 'is-in' : 'is-inked'));
-    return;
+    const still = () => paint(null, false);
+    addEventListener('scroll', still, { passive: true }); addEventListener('resize', () => { build(); drawn = len; still(); });
+    still();
+  } else {
+    loops.push((dt) => {
+      const top = wrap.getBoundingClientRect().top;
+      const target = lengthAtY(innerHeight * 0.6 - top);
+      vel += (-90 * (drawn - target) - 19 * vel) * dt; drawn = clamp(drawn + vel * dt, 0, len);
+      if (Math.abs(drawn - target) < 1.5 && Math.abs(vel) < 4) { drawn = target; vel = 0; }
+      const p = measurePath.getPointAtLength(drawn);
+      const arrived = drawn >= len - 4;
+      sDraw = clamp(sDraw + (arrived ? dt / 1.3 : -dt / 0.6), 0, 1);
+      ink(arrived ? Infinity : p.y);
+      let penPt = p, showPen = drawn > 2 && !arrived;
+      if (sDraw > 0 && sDraw < 0.995) {
+        const sr = sign.getBoundingClientRect(), box = wrap.getBoundingClientRect(), sc = sr.width / 180;
+        const q = sign.querySelector('.sign-path').getPointAtLength(signLen * ease(sDraw));
+        penPt = { x: sr.left - box.left + (q.x - 24) * sc, y: sr.top - box.top + (q.y - 44) * sc }; showPen = true;
+      }
+      paint(penPt, showPen);
+    });
   }
 
-  loops.push((dt) => {
-    const top = wrap.getBoundingClientRect().top;
-    const target = lengthAtY(innerHeight * 0.62 - top);
-    // Same spring feel as the logo, softened a little for scrolling
-    vel += (-90 * (drawn - target) - 19 * vel) * dt; drawn = clamp(drawn + vel * dt, 0, len);
-    line.style.strokeDashoffset = (len - drawn).toFixed(1);
-    const p = line.getPointAtLength(drawn);
-    const showPen = drawn > 2 && drawn < len - 2;
-    pen.setAttribute('cx', p.x); pen.setAttribute('cy', p.y); halo.setAttribute('cx', p.x); halo.setAttribute('cy', p.y);
-    pen.style.opacity = halo.style.opacity = showPen ? 1 : 0;
-    // Signature draws when the line has fully arrived, reverses when it leaves
-    const arrived = drawn >= len - 4;
-    ink(arrived ? Infinity : p.y);
-    sDraw = clamp(sDraw + (arrived ? dt / 1.3 : -dt / 0.6), 0, 1);
-    const k = ease(sDraw);
-    sp.style.strokeDashoffset = (sLen * (1 - k)).toFixed(1);
-    if (sDraw > 0 && sDraw < 1) { const q = sp.getPointAtLength(sLen * k); sPen.setAttribute('cx', q.x); sPen.setAttribute('cy', q.y); sPen.style.opacity = 1; }
-    else sPen.style.opacity = 0;
-  });
+  // ---------- 3. The holographic film (WebGL), behind everything ----------
+  const cv = document.getElementById('film');
+  const gl = cv.getContext('webgl', { antialias: false, premultipliedAlpha: false });
+  if (!gl) { cv.style.background = 'linear-gradient(120deg,#f4c6e6,#b9a6ff 40%,#8fe3e0 70%,#f6b6c8)'; return; }
+  let mx = 0.7, my = 0.4, tmx = 0.7, tmy = 0.4;
+  addEventListener('pointermove', (e) => { tmx = e.clientX / innerWidth; tmy = 1 - e.clientY / innerHeight; }, { passive: true });
+  const FS = `precision highp float;uniform vec2 r;uniform float t;uniform vec2 m;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*n(p);p=p*2.02+vec2(1.7,9.2);a*=.5;}return s;}
+float field(vec2 p){vec2 q=vec2(fbm(p+t*.05),fbm(p+vec2(5.2,1.3)-t*.04));return fbm(p+2.2*q);}
+void main(){vec2 uv=gl_FragCoord.xy/r;vec2 a=vec2(r.x/r.y,1.);vec2 p=uv*a*.75;
+ float f=field(p);float e=.004;
+ vec2 g=vec2(field(p+vec2(e,0))-f,field(p+vec2(0,e))-f)/e;
+ vec3 N=normalize(vec3(-g*.22,1.));vec3 L=normalize(vec3((m-.5)*2.2,1.));
+ float th=f*1.1+dot(N.xy,vec2(.8,.5))*.55+t*.03+uv.x*.25;
+ vec3 iri=.5+.5*cos(6.2831*(th+vec3(0.,.33,.67)));iri=mix(iri,iri*iri,.35);
+ float spec=pow(max(dot(reflect(-L,N),vec3(0,0,1)),0.),26.);float diff=.55+.45*dot(N,L);
+ vec3 col=mix(vec3(.95,.93,.99),iri,.7)*diff+spec*.7;
+ vec2 cell=fract(gl_FragCoord.xy/5.)-.5;col*=1.-smoothstep(.36,.3,length(cell))*.06;
+ gl_FragColor=vec4(col,1.);}`;
+  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+  const prog = gl.createProgram();
+  gl.attachShader(prog, sh(gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'));
+  gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
+  gl.linkProgram(prog); gl.useProgram(prog);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const uR = gl.getUniformLocation(prog, 'r'), uT = gl.getUniformLocation(prog, 't'), uM = gl.getUniformLocation(prog, 'm');
+  const sizeFilm = () => { const d = Math.min(devicePixelRatio || 1, 1.25); cv.width = innerWidth * d; cv.height = innerHeight * d; gl.viewport(0, 0, cv.width, cv.height); };
+  sizeFilm(); addEventListener('resize', () => { sizeFilm(); if (reduce) frameFilm(); });
+  const tStart = performance.now();
+  const frameFilm = () => {
+    mx += (tmx - mx) * 0.06; my += (tmy - my) * 0.06;
+    gl.uniform2f(uR, cv.width, cv.height); gl.uniform1f(uT, reduce ? 8 : (performance.now() - tStart) / 1000 + 8); gl.uniform2f(uM, mx, my);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  };
+  if (reduce) frameFilm(); else loops.push(() => { if (!document.hidden) frameFilm(); });
 })();
