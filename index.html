@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Niranjan Reddy · UX/UI designer</title>
+  <meta name="description" content="Niranjan Reddy is a UX/UI designer with a 3D and animation background, designing web, SaaS, travel and healthcare products." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Schibsted+Grotesk:wght@400;500;600&family=Caveat:wght@500;600&family=Geist+Mono:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#work">Skip to work</a>
+
+  <!-- 1. Navigation -->
+  <header class="nav">
+    <a class="nav__mark" href="#top" aria-label="Niranjan Reddy, home">
+      <svg viewBox="24 44 180 120" aria-hidden="true"><path class="logo-path" d="M34 70 C 48 66, 62 70, 70 80 C 60 104, 54 140, 66 146 C 80 152, 80 110, 72 84 C 82 56, 126 50, 134 84 C 124 108, 118 140, 130 146 C 144 152, 144 110, 136 86 C 146 62, 186 58, 192 80 C 196 92, 190 102, 184 104"/></svg>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav__links">
+        <li><a href="#work">Work</a></li>
+        <li><a href="#labs">Labs</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a class="nav__cta" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- 2. Hero: the name zips into the nr mark as you scroll, and reverses on the way back up -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__stage">
+        <h1 id="hero-title" class="sr-only">Niranjan Reddy, UX/UI designer</h1>
+        <svg class="hero__logo" aria-hidden="true"></svg>
+        <div class="hero__copy">
+          <p class="hero__role">UX/UI designer at Coco Grid. I started in 3D and animation, so I design products the way I used to build scenes: one clean line at a time.</p>
+          <div class="hero__actions">
+            <a class="btn btn--ink" href="#work">See selected work</a>
+            <a class="btn btn--line" href="assets/Niranjan-Reddy-Resume.pdf">Résumé (PDF)</a>
+          </div>
+        </div>
+        <p class="hero__hint" aria-hidden="true"><span>scroll</span> and watch the name zip</p>
+      </div>
+    </section>
+
+    <!-- Everything below is drawn by one continuous pen line (svg.thread, added by main.js) -->
+    <div class="threaded">
+
+      <!-- 3. Quick proof strip -->
+      <section class="proof" aria-label="Quick facts">
+        <ul class="proof__list">
+          <li><b>3+ yrs</b><span>product design at Coco Grid</span></li>
+          <li><b>4 domains</b><span>web, SaaS, travel, healthcare</span></li>
+          <li><b>1 design system</b><span>with design tokens, end to end</span></li>
+          <li><b>3D first</b><span>Blackcat Media and freelance, 2021–23</span></li>
+        </ul>
+        <p class="scribble" style="--rot:-4deg">follow the line ↓</p>
+      </section>
+
+      <!-- 4. Selected work -->
+      <section id="work" class="sec" aria-labelledby="work-title">
+        <header class="sec__head">
+          <span class="knot" aria-hidden="true"></span>
+          <p class="label">01 · Selected work</p>
+          <h2 id="work-title" class="zip">Work that ships</h2>
+        </header>
+
+        <!-- PLACEHOLDER CONTENT: swap titles, results and drawings for real projects in the content step. -->
+        <ol class="work">
+          <li class="card card--wide">
+            <a href="case-studies/travel.html" class="card__link">
+              <div class="card__art">
+                <svg viewBox="0 0 400 240" class="ink" aria-hidden="true">
+                  <path pathLength="1" d="M120 28h84a14 14 0 0 1 14 14v176a14 14 0 0 1-14 14h-84a14 14 0 0 1-14-14V42a14 14 0 0 1 14-14z"/>
+                  <path pathLength="1" d="M122 60h80M122 76h52M122 100h80v46h-80zM122 164h80M122 180h56M130 206h64"/>
+                  <path pathLength="1" d="M236 66h92a12 12 0 0 1 12 12v120a12 12 0 0 1-12 12h-92a12 12 0 0 1-12-12V78a12 12 0 0 1 12-12z"/>
+                  <path pathLength="1" d="M244 92c20-18 40 14 60-4s24 10 28 6M246 130h76M246 146h50M246 176h76"/>
+                  <path class="hot" pathLength="1" d="M60 150c18-40 52-46 70-20"/>
+                </svg>
+              </div>
+              <div class="card__body">
+                <p class="label">Coco Grid · Travel · Web + app</p>
+                <h3>Travel booking, from search to checkout</h3>
+                <p class="card__line">End-to-end UX/UI for a booking flow across web and mobile.</p>
+                <p class="card__result">Result to add · Role: lead designer</p>
+              </div>
+            </a>
+          </li>
+          <li class="card">
+            <a href="case-studies/design-system.html" class="card__link">
+              <div class="card__art">
+                <svg viewBox="0 0 400 240" class="ink" aria-hidden="true">
+                  <path pathLength="1" d="M60 50h80v60H60zM160 50h80v60h-80zM260 50h80v60h-80z"/>
+                  <path pathLength="1" d="M60 140h40v40H60zM120 140h100v18H120zM120 168h70v12h-70z"/>
+                  <path pathLength="1" d="M250 160a20 20 0 1 0 40 0a20 20 0 1 0-40 0M300 160h40"/>
+                  <path class="hot" pathLength="1" d="M80 80c20-24 40 24 60 0s40 24 60 0 40 24 60 0 40 24 60 0"/>
+                </svg>
+              </div>
+              <div class="card__body">
+                <p class="label">Coco Grid · Design system</p>
+                <h3>One token system for every product</h3>
+                <p class="card__result">Result to add · Role: system designer</p>
+              </div>
+            </a>
+          </li>
+          <li class="card">
+            <a href="case-studies/healthcare.html" class="card__link">
+              <div class="card__art">
+                <svg viewBox="0 0 400 240" class="ink" aria-hidden="true">
+                  <path pathLength="1" d="M40 40h320v160H40zM40 70h320M90 70v130"/>
+                  <path pathLength="1" d="M110 180v-30M140 180v-55M170 180v-40M200 180v-70M230 180v-50M260 180v-85"/>
+                  <path pathLength="1" d="M290 110a28 28 0 1 0 56 0a28 28 0 1 0-56 0"/>
+                  <path class="hot" pathLength="1" d="M110 120c30-30 60 10 90-20s60-10 90-30"/>
+                </svg>
+              </div>
+              <div class="card__body">
+                <p class="label">Coco Grid · Healthcare · SaaS</p>
+                <h3>A calmer clinic dashboard</h3>
+                <p class="card__result">Result to add · Role: research to UI</p>
+              </div>
+            </a>
+          </li>
+        </ol>
+        <p class="scribble scribble--right" style="--rot:3deg">every screen starts as a line</p>
+      </section>
+
+      <!-- 5. Labs -->
+      <section id="labs" class="sec" aria-labelledby="labs-title">
+        <header class="sec__head">
+          <span class="knot" aria-hidden="true"></span>
+          <p class="label">02 · Labs</p>
+          <h2 id="labs-title" class="zip">Things I tinker with</h2>
+        </header>
+        <ul class="labs">
+          <li class="lab">
+            <svg viewBox="0 0 80 60" class="ink" aria-hidden="true"><path pathLength="1" d="M8 46h64M14 46l4-10h44l4 10M24 36v-6h8v6M36 36v-8h8v8M48 36v-5h8v5"/></svg>
+            <p class="label">Tool · macOS</p><h3>DockPeek</h3><p>A small Mac utility, designed and built with AI-assisted coding.</p>
+          </li>
+          <li class="lab">
+            <svg viewBox="0 0 80 60" class="ink" aria-hidden="true"><path pathLength="1" d="M18 34a12 12 0 1 0 24 0a12 12 0 1 0-24 0M46 40a7 7 0 1 0 14 0a7 7 0 1 0-14 0M8 50h64"/></svg>
+            <p class="label">Blender · Spline</p><h3>3D studies</h3><p>Lighting and material studies from my 3D practice.</p>
+          </li>
+          <li class="lab">
+            <svg viewBox="0 0 80 60" class="ink" aria-hidden="true"><path pathLength="1" d="M8 50C30 50 30 10 72 10M8 50h64M8 50V8"/></svg>
+            <p class="label">Motion</p><h3>Spring sketches</h3><p>Micro-interactions tuned by feel, then by numbers.</p>
+          </li>
+          <li class="lab">
+            <svg viewBox="0 0 80 60" class="ink" aria-hidden="true"><path pathLength="1" d="M8 10h64v40H8zM16 22l8 6-8 6M30 36h14"/></svg>
+            <p class="label">AI</p><h3>AI-built tools</h3><p>Little tools I design, prompt and ship to learn fast.</p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 6. About -->
+      <section id="about" class="sec" aria-labelledby="about-title">
+        <header class="sec__head">
+          <span class="knot" aria-hidden="true"></span>
+          <p class="label">03 · About</p>
+          <h2 id="about-title" class="zip">From polygons to product</h2>
+        </header>
+        <div class="about">
+          <div class="about__text">
+            <p>Before UX I was a 3D artist, modelling, texturing and rendering at Blackcat Media and for freelance NFT clients. That taught me to start with structure, build in layers and care about how things feel when they move.</p>
+            <p>Since 2023 I've designed web, SaaS, travel and healthcare products at Coco Grid, and built the design system and tokens they share.</p>
+            <p class="about__tools">Figma · Blender · Maya · Substance Painter · Spline · Adobe · HTML/CSS · AI-assisted coding</p>
+          </div>
+          <ol class="timeline" aria-label="Career timeline">
+            <li><span>2023 – now</span><b>UX/UI Designer</b><em>Coco Grid</em></li>
+            <li><span>2022 – 23</span><b>3D Artist</b><em>Blackcat Media</em></li>
+            <li><span>2021 – 22</span><b>3D / NFT Designer</b><em>Freelance</em></li>
+            <li><span>2016</span><b>UI / Graphic Designer</b><em>Company to add</em></li>
+            <li><span>Education</span><b>B.Sc Animation</b><em>Manipal · Google UX · CalArts</em></li>
+          </ol>
+        </div>
+        <p class="scribble" style="--rot:-3deg">same habits, new medium</p>
+      </section>
+
+      <!-- 7. Testimonials: left out until there are real quotes. -->
+
+      <!-- 8. Contact: the pen ends by signing the nr mark -->
+      <section id="contact" class="contact" aria-labelledby="contact-title">
+        <span class="knot knot--end" aria-hidden="true"></span>
+        <svg class="contact__sign" viewBox="24 44 180 120" aria-hidden="true">
+          <path class="sign-path" d="M34 70 C 48 66, 62 70, 70 80 C 60 104, 54 140, 66 146 C 80 152, 80 110, 72 84 C 82 56, 126 50, 134 84 C 124 108, 118 140, 130 146 C 144 152, 144 110, 136 86 C 146 62, 186 58, 192 80 C 196 92, 190 102, 184 104"/>
+          <circle class="sign-pen" r="6"/>
+        </svg>
+        <p class="label">04 · Contact</p>
+        <h2 id="contact-title" class="zip">Let's draw the next one</h2>
+        <!-- PLACEHOLDER: set the real email before publishing -->
+        <p class="contact__mail"><a href="mailto:hello@example.com">hello@example.com</a></p>
+        <ul class="contact__links">
+          <li><a href="#" rel="me">LinkedIn</a></li>
+          <li><a href="#" rel="me">Behance</a></li>
+          <li><a href="assets/Niranjan-Reddy-Resume.pdf">Résumé (PDF)</a></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 Niranjan Reddy</p>
+    <p>Drawn with one line</p>
+  </footer>
+</body>
+</html>
