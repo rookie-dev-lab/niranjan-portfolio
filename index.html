@@ -24,19 +24,57 @@
     </defs>
   </svg>
 
-  <!-- 1. Navigation -->
+  <!-- 1. Navigation: name (appears once the hero name has zipped into nr), rolling role capsule, links -->
   <header class="nav">
-    <a class="nav__mark" href="#top" aria-label="Niranjan Reddy, home">
-      <svg viewBox="24 44 180 120" aria-hidden="true"><path class="logo-path" d="M34 70 C 48 66, 62 70, 70 80 C 60 104, 54 140, 66 146 C 80 152, 80 110, 72 84 C 82 56, 126 50, 134 84 C 124 108, 118 140, 130 146 C 144 152, 144 110, 136 86 C 146 62, 186 58, 192 80 C 196 92, 190 102, 184 104"/></svg>
-    </a>
-    <nav aria-label="Primary">
-      <ul class="nav__links">
-        <li><a href="#work">Work</a></li>
-        <li><a href="#labs">Labs</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a class="nav__cta" href="#contact">Contact</a></li>
-      </ul>
-    </nav>
+    <a class="nav__name" href="#top" aria-label="Niranjan Reddy, home"><span class="nav__name-text" aria-hidden="true">Niranjan Reddy</span></a>
+
+    <p class="role">
+      <span class="sr-only">UX/UI designer, 3D artist, motion designer</span>
+      <span class="role__dot" aria-hidden="true"></span>
+      <span class="role__words" aria-hidden="true"><span class="role__word">UX/UI designer</span></span>
+    </p>
+
+    <div class="nav__right">
+      <nav aria-label="Primary">
+        <ul class="nav__links">
+          <li><a href="#work">Work</a></li>
+          <li><a href="#labs">Labs</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+      </nav>
+      <button class="sound" type="button" aria-pressed="false" aria-label="Ambient sound" title="Sound is off">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="sound__body" d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/>
+          <path class="sound__wave sound__wave--1" d="M15.4 9.3a3.8 3.8 0 0 1 0 5.4"/>
+          <path class="sound__wave sound__wave--2" d="M18 6.8a7.4 7.4 0 0 1 0 10.4"/>
+          <path class="sound__off" d="M16 9.6l4.8 4.8M20.8 9.6L16 14.4"/>
+        </svg>
+      </button>
+      <a class="nav__cta" href="#contact">Contact</a>
+    </div>
+
+    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menu"><span class="nav__menu-label">Menu</span></button>
+
+    <div class="menu" id="menu">
+      <p class="label menu__role">UX/UI designer · 3D artist · Motion designer</p>
+      <nav aria-label="Menu">
+        <ul class="menu__links">
+          <li><a href="#work">Work</a></li>
+          <li><a href="#labs">Labs</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="sound sound--row" type="button" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="sound__body" d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/>
+          <path class="sound__wave sound__wave--1" d="M15.4 9.3a3.8 3.8 0 0 1 0 5.4"/>
+          <path class="sound__wave sound__wave--2" d="M18 6.8a7.4 7.4 0 0 1 0 10.4"/>
+          <path class="sound__off" d="M16 9.6l4.8 4.8M20.8 9.6L16 14.4"/>
+        </svg>
+        <span>Ambient sound</span><span class="sound__state" aria-hidden="true">Off</span>
+      </button>
+    </div>
   </header>
 
   <main id="top">
