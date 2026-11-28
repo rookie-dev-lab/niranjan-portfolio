@@ -368,7 +368,15 @@
   addEventListener('resize', sizePaper);
   document.fonts.ready.then(build);
 
-  if (reduce) {
+  // The pen line is hidden for now (Niranjan's call). Set to true to bring it back.
+  const SHOW_LINE = false;
+  if (!SHOW_LINE) {
+    drawn = 0; sDraw = 0;
+    inkables.forEach((e) => e.classList.add(e.classList.contains('zip') ? 'is-in' : 'is-inked'));
+    const plain = () => paint(null, false);
+    addEventListener('scroll', plain, { passive: true }); addEventListener('resize', () => { build(); plain(); });
+    plain();
+  } else if (reduce) {
     root.classList.add('reduce');
     drawn = len; sDraw = 0; // nr signature off for now
     inkables.forEach((e) => e.classList.add(e.classList.contains('zip') ? 'is-in' : 'is-inked'));
