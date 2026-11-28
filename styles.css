@@ -66,7 +66,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .role__word.is-out { transform: rotateX(90deg); opacity: 0; transition: transform .55s var(--inout), opacity .4s var(--soft); }
 
 /* Right pills */
-.nav__right { justify-self: end; display: flex; align-items: center; gap: 10px; }
+.nav__right { grid-column: 3; justify-self: end; display: flex; align-items: center; gap: 10px; }
 .sound, .nav__talk, .nav__menu { height: 48px; border: 0; border-radius: 999px; color: var(--ink); font: 600 15px/1 var(--body); cursor: pointer; text-decoration: none; transition: transform .3s var(--spring), background-color .24s var(--soft); }
 .sound:hover, .nav__talk:hover, .nav__menu:hover { transform: translateY(-2px); }
 .sound:active, .nav__talk:active, .nav__menu:active { transform: scale(.96); }
@@ -125,6 +125,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 @media (max-width: 600px) {
   .nav { top: 12px; padding: 0 12px; grid-template-columns: minmax(0, 1fr) auto; }
   .nav__name { font-size: 19px; }
+  .nav__right { grid-column: 2; }
   .nav__talk { display: none; }
   .sound, .nav__talk, .nav__menu { height: 44px; }
   .sound { width: 44px; }
