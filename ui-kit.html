@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>UI kit · Niranjan Reddy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Schibsted+Grotesk:wght@400;500;600&family=Caveat:wght@500;600&family=Geist+Mono:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="ui-kit.css" />
+  <style>
+    /* Page layout for the kit itself only */
+    body { background: var(--paper); }
+    .kit { max-width: var(--max); margin: 0 auto; padding: 56px var(--pad) 96px; display: grid; gap: 56px; }
+    .kit h1 { font: 700 clamp(40px, 6vw, 72px)/1 var(--display); letter-spacing: -.035em; }
+    .kit h2 { font: 700 28px/1.1 var(--display); letter-spacing: -.02em; margin-bottom: 6px; }
+    .kit__intro { color: var(--muted); max-width: 62ch; margin-top: 14px; }
+    .kit section { display: grid; gap: 18px; }
+    .kit__note { color: var(--muted); font-size: 15px; max-width: 70ch; }
+    .stage { border-radius: var(--radius); padding: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; background: var(--card); box-shadow: 0 1px 0 var(--rule); }
+    .stage--film { background: linear-gradient(120deg,#f4c6e6,#b9a6ff 40%,#8fe3e0 70%,#f6b6c8); }
+    .stage--col { display: grid; align-items: start; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .spec { display: grid; gap: 6px; }
+    .spec code { font: 400 12.5px/1.4 var(--mono); color: var(--muted); }
+    .swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+    .sw { border-radius: 16px; overflow: hidden; background: var(--card); box-shadow: 0 1px 0 var(--rule); }
+    .sw b { display: block; height: 72px; }
+    .sw span { display: block; padding: 10px 12px; font: 500 12.5px/1.4 var(--mono); }
+    .types p + p { margin-top: 10px; }
+    .demo-stack { position: relative; width: min(380px, 100%); }
+    .demo-stack .stack { margin-top: 12px; }
+  </style>
+  <script src="ui.js" defer></script>
+</head>
+<body>
+  <main class="kit">
+    <header>
+      <p class="label">Niranjan Reddy · design system</p>
+      <h1>UI kit</h1>
+      <p class="kit__intro">Every control on the site comes from here, so it looks and moves the same everywhere. The styles are in <code>ui-kit.css</code> and the behaviours are in <code>ui.js</code>. Hover, click and Tab through each one.</p>
+    </header>
+
+    <section>
+      <h2>Motion rules</h2>
+      <p class="kit__note">Pills lift 2px on hover with the spring curve and press to 96% when clicked. Link panels lift 4px, and their arrow nudges out. Row links fill with lilac on hover, and their mark turns into an arrow. The foil is the only accent. Focus is always a 2px ink ring. With reduced motion, everything shows its final state.</p>
+    </section>
+
+    <section>
+      <h2>Colour</h2>
+      <div class="swatches">
+        <div class="sw"><b style="background:var(--ink)"></b><span>--ink #120f1c</span></div>
+        <div class="sw"><b style="background:var(--paper)"></b><span>--paper #f6f3fb</span></div>
+        <div class="sw"><b style="background:var(--card);box-shadow:inset 0 -1px 0 var(--rule)"></b><span>--card #ffffff</span></div>
+        <div class="sw"><b style="background:var(--muted)"></b><span>--muted #5d5870</span></div>
+        <div class="sw"><b style="background:var(--tint)"></b><span>--tint #ece6fa</span></div>
+        <div class="sw"><b style="background:var(--foil)"></b><span>--foil (accent)</span></div>
+      </div>
+    </section>
+
+    <section class="types">
+      <h2>Type</h2>
+      <p style="font:700 48px/1 var(--display);letter-spacing:-.035em">Bricolage Grotesque, display</p>
+      <p style="font:400 17px/1.6 var(--body)">Schibsted Grotesk, body and controls. 17px body, 15px controls.</p>
+      <p style="font:600 28px/1 var(--hand)">Caveat, the pen's notes</p>
+      <p class="label">Geist Mono, labels and meta</p>
+    </section>
+
+    <section>
+      <h2>Pill</h2>
+      <div class="stage stage--film">
+        <a class="pill pill--ink" href="#">Let's talk <span class="dot" aria-hidden="true"></span></a>
+        <a class="pill pill--glass" href="#">Glass</a>
+        <a class="pill pill--line" href="#">Outline</a>
+        <button class="pill pill--glass" type="button" aria-expanded="false" onclick="this.setAttribute('aria-expanded', this.getAttribute('aria-expanded') !== 'true')">Menu <span class="dots" aria-hidden="true"><i></i><i></i></span></button>
+        <span class="pill pill--glass pill--sm">Small</span>
+      </div>
+      <div class="spec"><code>.pill + --ink | --glass | --line | --icon | --sm · .dot · .dots</code></div>
+    </section>
+
+    <section>
+      <h2>Wave (sound)</h2>
+      <div class="stage stage--film">
+        <button class="pill pill--glass pill--icon" type="button" data-demo="wave" aria-pressed="false" aria-label="Ambient sound">
+          <svg class="wave" viewBox="0 0 28 20" aria-hidden="true"><path d="M2 10H26"/></svg>
+        </button>
+        <span class="kit__note">The line is straight when off. Click it and a wave grows from the middle and keeps flowing, with the ends pinned like a plucked string. Click again and it settles flat.</span>
+      </div>
+      <div class="spec"><code>&lt;button class="pill pill--glass pill--icon" aria-pressed&gt;&lt;svg class="wave"&gt;&lt;path/&gt;&lt;/svg&gt;&lt;/button&gt; · UI.wave(button, onChange)</code></div>
+    </section>
+
+    <section>
+      <h2>Roller</h2>
+      <div class="stage stage--film">
+        <p class="pill pill--glass pill--sm"><span class="roller" data-demo="roller">UX/UI designer</span></p>
+        <span class="kit__note">Words turn over like a counter wheel. Hovering pauses it.</span>
+      </div>
+      <div class="spec"><code>UI.roller(el, words, holds)</code></div>
+    </section>
+
+    <section>
+      <h2>Panel, row link, stack</h2>
+      <div class="stage stage--film stage--col">
+        <div class="demo-stack">
+          <button class="pill pill--glass" type="button" aria-expanded="true" aria-controls="demo-menu" data-demo="menu"><span data-open-label="Close" data-closed-label="Open stack">Close</span> <span class="dots" aria-hidden="true"><i></i><i></i></span></button>
+          <div class="stack is-open" id="demo-menu">
+            <nav class="panel" aria-label="Demo">
+              <ul class="row-links">
+                <li><a class="row-link" href="#" aria-current="location">Current<span class="row-link__mark" aria-hidden="true"></span></a></li>
+                <li><a class="row-link" href="#">Hover me<span class="row-link__mark" aria-hidden="true"></span></a></li>
+              </ul>
+            </nav>
+            <div class="panel panel--pad"><p class="label">Label</p><p class="panel__title">Padded panel for short content.</p></div>
+            <a class="panel panel--ink panel--action" href="#"><span>Action <small>META</small></span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+          </div>
+        </div>
+        <div class="spec">
+          <code>.panel · --pad · --ink · --action</code>
+          <code>.row-links &gt; .row-link + .row-link__mark (aria-current = dot)</code>
+          <code>.stack (.is-open) · UI.disclosure(button, panel)</code>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Text link</h2>
+      <div class="stage"><a class="text-link" href="#">LinkedIn</a><a class="text-link" href="#">Behance</a><a class="text-link" href="#">Résumé (PDF)</a></div>
+      <div class="spec"><code>.text-link</code></div>
+    </section>
+  </main>
+  <script>
+    addEventListener('DOMContentLoaded', () => {
+      UI.wave(document.querySelector('[data-demo="wave"]'));
+      UI.roller(document.querySelector('[data-demo="roller"]'), ['UX/UI designer', '3D artist', 'Motion designer'], [3000, 2200, 2200]);
+      UI.disclosure(document.querySelector('[data-demo="menu"]'), document.getElementById('demo-menu'), { scope: document.querySelector('.demo-stack') });
+    });
+  </script>
+</body>
+</html>

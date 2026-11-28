@@ -8,7 +8,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Schibsted+Grotesk:wght@400;500;600&family=Caveat:wght@500;600&family=Geist+Mono:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="ui-kit.css" />
   <link rel="stylesheet" href="styles.css" />
+  <script src="ui.js" defer></script>
   <script src="main.js" defer></script>
 </head>
 <body>
@@ -24,42 +26,41 @@
     </defs>
   </svg>
 
-  <!-- 1. Navigation: name on the left, rolling role capsule in the middle,
-       and three pills on the right: sound, Let's talk, Menu. Menu opens a stack of cards. -->
+  <!-- 1. Navigation (built from the UI kit: pill, roller, wave, dot, dots, stack, panel, row-link) -->
   <header class="nav">
     <a class="nav__name" href="#top" aria-label="Niranjan Reddy, home">Niranjan Reddy</a>
 
-    <p class="role">
+    <p class="nav__role pill pill--glass pill--sm">
       <span class="sr-only">UX/UI designer, 3D artist, motion designer</span>
-      <span class="role__words" aria-hidden="true"><span class="role__word">UX/UI designer</span></span>
+      <span class="roller" aria-hidden="true" data-words="UX/UI designer|3D artist|Motion designer" data-holds="3000|2200|2200">UX/UI designer</span>
     </p>
 
     <div class="nav__right">
-      <button class="sound" type="button" aria-pressed="false" aria-label="Ambient sound" title="Sound is off">
-        <svg viewBox="0 0 28 20" aria-hidden="true"><path pathLength="1" d="M2 10c2.6 0 3.4-6 6-6s3.4 12 6 12 3.4-12 6-12 3.4 6 6 6"/></svg>
+      <button class="nav__sound pill pill--glass pill--icon" type="button" aria-pressed="false" aria-label="Ambient sound" title="Sound is off">
+        <svg class="wave" viewBox="0 0 28 20" aria-hidden="true"><path d="M2 10H26"/></svg>
       </button>
-      <a class="nav__talk" href="#contact">Let's talk <span class="nav__dot" aria-hidden="true"></span></a>
-      <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menu">
-        <span class="nav__menu-label">Menu</span><span class="nav__dots" aria-hidden="true"><i></i><i></i></span>
+      <a class="nav__talk pill pill--ink" href="#contact">Let's talk <span class="dot" aria-hidden="true"></span></a>
+      <button class="nav__menu pill pill--glass" type="button" aria-expanded="false" aria-controls="menu">
+        <span class="nav__menu-label" data-open-label="Close">Menu</span><span class="dots" aria-hidden="true"><i></i><i></i></span>
       </button>
     </div>
 
-    <div class="menu" id="menu">
-      <nav class="menu__card" aria-label="Menu">
-        <ul class="menu__links">
-          <li><a href="#top">Home<span class="menu__mark" aria-hidden="true"></span></a></li>
-          <li><a href="#about">About<span class="menu__mark" aria-hidden="true"></span></a></li>
-          <li><a href="#labs">Labs<span class="menu__mark" aria-hidden="true"></span></a></li>
-          <li><a href="#contact">Contact<span class="menu__mark" aria-hidden="true"></span></a></li>
+    <div class="menu stack" id="menu">
+      <nav class="panel" aria-label="Menu">
+        <ul class="row-links">
+          <li><a class="row-link" href="#top">Home<span class="row-link__mark" aria-hidden="true"></span></a></li>
+          <li><a class="row-link" href="#about">About<span class="row-link__mark" aria-hidden="true"></span></a></li>
+          <li><a class="row-link" href="#labs">Labs<span class="row-link__mark" aria-hidden="true"></span></a></li>
+          <li><a class="row-link" href="#contact">Contact<span class="row-link__mark" aria-hidden="true"></span></a></li>
         </ul>
       </nav>
-      <div class="menu__card menu__card--soft">
+      <div class="panel panel--pad">
         <p class="label">Currently</p>
-        <p class="menu__now">UX/UI designer at Coco Grid, with a 3D and motion background.</p>
+        <p class="panel__title">UX/UI designer at Coco Grid, with a 3D and motion background.</p>
       </div>
-      <a class="menu__card menu__card--ink" href="assets/Niranjan-Reddy-Resume.pdf">
+      <a class="panel panel--ink panel--action" href="assets/Niranjan-Reddy-Resume.pdf">
         <span>Résumé <small>PDF</small></span>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+        <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
       </a>
     </div>
   </header>
@@ -73,8 +74,8 @@
         <div class="hero__copy">
           <p class="hero__role">UX/UI designer at Coco Grid. I started in 3D and animation, so I design products the way I used to build scenes: one clean line at a time.</p>
           <div class="hero__actions">
-            <a class="btn btn--ink" href="#work">See selected work</a>
-            <a class="btn btn--line" href="assets/Niranjan-Reddy-Resume.pdf">Résumé (PDF)</a>
+            <a class="pill pill--ink" href="#work">See selected work</a>
+            <a class="pill pill--line" href="assets/Niranjan-Reddy-Resume.pdf">Résumé (PDF)</a>
           </div>
         </div>
         <p class="hero__hint" aria-hidden="true"><span>scroll</span> and the name zips, then the pen takes over</p>
@@ -223,9 +224,9 @@
         <!-- PLACEHOLDER: set the real email before publishing -->
         <p class="contact__mail"><a href="mailto:hello@example.com">hello@example.com</a></p>
         <ul class="contact__links">
-          <li><a href="#" rel="me">LinkedIn</a></li>
-          <li><a href="#" rel="me">Behance</a></li>
-          <li><a href="assets/Niranjan-Reddy-Resume.pdf">Résumé (PDF)</a></li>
+          <li><a class="text-link" href="#" rel="me">LinkedIn</a></li>
+          <li><a class="text-link" href="#" rel="me">Behance</a></li>
+          <li><a class="text-link" href="assets/Niranjan-Reddy-Resume.pdf">Résumé (PDF)</a></li>
         </ul>
       </section>
     </div>

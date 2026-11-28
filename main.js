@@ -47,11 +47,10 @@
   const nav = document.querySelector('.nav');
   const hero = document.querySelector('.hero');
 
-  // Glass once you scroll, hide on the way down, return on the way up
+  // Hide on the way down, return on the way up
   let lastY = scrollY;
   const onScrollNav = () => {
     const y = scrollY, dy = y - lastY;
-    nav.classList.toggle('is-glass', y > 12);
     if (y < 80) { nav.classList.remove('is-hidden'); lastY = y; return; }
     if (Math.abs(dy) < 8) return;
     const keep = nav.classList.contains('is-open') || nav.querySelector(':focus-visible');
@@ -60,40 +59,12 @@
   };
   addEventListener('scroll', onScrollNav, { passive: true }); onScrollNav();
 
-  // Role capsule: rolls UX/UI designer → 3D artist → Motion designer, UX/UI held longest.
-  // Screen readers get the static line inside .role; reduced motion keeps UX/UI designer.
-  const ROLES = ['UX/UI designer', '3D artist', 'Motion designer'], HOLD = [3000, 2200, 2200];
-  const roleBox = nav.querySelector('.role__words');
-  const makeWord = (text) => { const w = document.createElement('span'); w.className = 'role__word'; w.textContent = text; return w; };
-  let roleWord = makeWord(ROLES[0]), roleIdx = 0, roleTimer = 0, rolePaused = false;
-  roleBox.replaceChildren(roleWord);
-  const fitRole = () => { roleBox.style.width = `${roleWord.offsetWidth}px`; };
-  fitRole(); document.fonts.ready.then(fitRole);
-  const nextRole = () => {
-    roleIdx = (roleIdx + 1) % ROLES.length;
-    const old = roleWord;
-    roleWord = makeWord(ROLES[roleIdx]);
-    roleWord.classList.add('is-enter');
-    roleBox.appendChild(roleWord);
-    fitRole();
-    old.classList.add('is-out');
-    setTimeout(() => old.remove(), 700);
-    requestAnimationFrame(() => requestAnimationFrame(() => roleWord.classList.remove('is-enter')));
-    scheduleRole();
-  };
-  const scheduleRole = () => {
-    clearTimeout(roleTimer);
-    if (!reduce && !rolePaused && !document.hidden) roleTimer = setTimeout(nextRole, HOLD[roleIdx]);
-  };
-  const role = nav.querySelector('.role');
-  role.addEventListener('pointerenter', () => { rolePaused = true; clearTimeout(roleTimer); });
-  role.addEventListener('pointerleave', () => { rolePaused = false; scheduleRole(); });
-  document.addEventListener('visibilitychange', scheduleRole);
-  scheduleRole();
+  // Role capsule (UI.roller): UX/UI designer held longest; screen readers get the static line.
+  const roller = nav.querySelector('.roller');
+  UI.roller(roller, roller.dataset.words.split('|'), roller.dataset.holds.split('|').map(Number));
 
-  // Ambient sound: off by default and never starts by itself. A soft pad made in Web Audio, no files.
+  // Ambient sound (UI.wave): off by default and never starts by itself. A soft pad made in Web Audio, no files.
   // The choice is remembered for the visit; if it was on, it resumes on your first tap or key press.
-  const soundBtns = [...document.querySelectorAll('.sound')];
   let actx = null, master = null, soundOn = false;
   const buildPad = () => {
     actx = new (window.AudioContext || window.webkitAudioContext)();
@@ -115,7 +86,6 @@
       });
       g.connect(lp);
     });
-    // A little air: filtered noise, very quiet
     const buf = actx.createBuffer(1, actx.sampleRate * 2, actx.sampleRate), d = buf.getChannelData(0);
     for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     const noise = actx.createBufferSource(); noise.buffer = buf; noise.loop = true;
@@ -135,46 +105,32 @@
     master.gain.setTargetAtTime(0, actx.currentTime, 0.25);
     setTimeout(() => { if (!soundOn && actx) actx.suspend(); }, 1600);
   };
-  const showSound = () => soundBtns.forEach((b) => {
-    b.setAttribute('aria-pressed', String(soundOn));
-    b.title = soundOn ? 'Sound is on' : 'Sound is off';
-  });
-  const setSound = (on, start = true) => {
-    soundOn = on; showSound();
+  const soundBtn = nav.querySelector('.nav__sound');
+  const sound = UI.wave(soundBtn, (on) => {
+    soundOn = on;
     try { sessionStorage.setItem('nr-sound', on ? 'on' : 'off'); } catch (e) {}
-    if (!start) return;
     on ? play() : quiet();
-  };
-  soundBtns.forEach((b) => b.addEventListener('click', () => setSound(!soundOn)));
+  });
   document.addEventListener('visibilitychange', () => { if (!actx || !soundOn) return; document.hidden ? actx.suspend() : actx.resume(); });
   let remembered = null; try { remembered = sessionStorage.getItem('nr-sound'); } catch (e) {}
   if (remembered === 'on') {
-    setSound(true, false);
+    soundOn = true; sound.set(true, true);
     const resume = (e) => {
       removeEventListener('pointerdown', resume, true); removeEventListener('keydown', resume, true);
-      if (soundOn && !(e.target.closest && e.target.closest('.sound'))) play();
+      if (soundOn && !(e.target.closest && e.target.closest('.nav__sound'))) play();
     };
     addEventListener('pointerdown', resume, true); addEventListener('keydown', resume, true);
   }
 
-
-  // Menu: a stack of cards under the pills. Escape, a link or a click outside closes it.
-  const menuBtn = nav.querySelector('.nav__menu');
-  const menuLabel = menuBtn.querySelector('.nav__menu-label');
-  const setMenu = (open, focusBtn) => {
-    nav.classList.toggle('is-open', open);
-    menuBtn.setAttribute('aria-expanded', String(open));
-    menuLabel.textContent = open ? 'Close' : 'Menu';
-    if (open) nav.classList.remove('is-hidden');
-    if (!open && focusBtn) menuBtn.focus();
-  };
-  menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('is-open')));
-  nav.querySelectorAll('.menu a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
-  addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('is-open')) setMenu(false, true); });
-  addEventListener('pointerdown', (e) => { if (nav.classList.contains('is-open') && !nav.contains(e.target)) setMenu(false); });
+  // Menu (UI.disclosure): a stack of panels under the pills.
+  const menu = nav.querySelector('.menu');
+  UI.disclosure(nav.querySelector('.nav__menu'), menu, {
+    scope: nav,
+    onToggle: (open) => { nav.classList.toggle('is-open', open); if (open) nav.classList.remove('is-hidden'); },
+  });
 
   // The menu marks the section you're in with a dot
-  const menuLinks = [...nav.querySelectorAll('.menu__links a')];
+  const menuLinks = [...menu.querySelectorAll('.row-link')];
   const sections = menuLinks.map((a) => (a.getAttribute('href') === '#top' ? hero : document.querySelector(a.getAttribute('href'))));
   const markSection = () => {
     const y = innerHeight * 0.4;

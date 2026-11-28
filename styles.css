@@ -7,42 +7,17 @@
    Fonts from the old brand. Colours: pearl, ink and the film itself.
    ========================================================================== */
 
-:root {
-  --ink: #120f1c;        /* text, pen point */
-  --paper: #f6f3fb;      /* pearl paper over the film */
-  --card: #ffffff;
-  --muted: #5d5870;
-  --rule: #e2dcef;
-  --foil: linear-gradient(115deg,#f7a8d8 0%,#b59cff 18%,#7fd4ff 36%,#8ef0c8 52%,#ffd59a 66%,#f7a8d8 82%,#b59cff 100%);
-  --display: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
-  --body: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
-  --hand: "Caveat", "Comic Sans MS", cursive;
-  --mono: "Geist Mono", ui-monospace, Menlo, monospace;
-  --spring: cubic-bezier(.34, 1.56, .64, 1);
-  --soft: cubic-bezier(.16, 1, .3, 1);
-  --inout: cubic-bezier(.65, 0, .35, 1);
-  --max: 1120px;
-  --cut: 12px; /* width of the pen cut through the paper */
-  --pad: clamp(20px, 4vw, 48px);
-  color-scheme: light;
-}
-
-*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+/* Tokens and components come from ui-kit.css. This file is the home page layout. */
+:root { --cut: 12px; /* width of the pen cut through the paper */ }
 html { scroll-padding-top: 88px; }
-body { margin: 0; background: #e9e2f6; color: var(--ink); font: 400 17px/1.6 var(--body); overflow-x: clip; -webkit-font-smoothing: antialiased; }
-a { color: inherit; }
-h1, h2, h3, p { margin: 0; }
-ul, ol { margin: 0; padding: 0; list-style: none; }
-:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
-.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+body { background: #e9e2f6; overflow-x: clip; }
 .skip { position: absolute; left: 12px; top: -60px; z-index: 100; padding: 10px 14px; background: var(--ink); color: var(--paper); border-radius: 8px; }
 .skip:focus { top: 12px; }
-.label { font: 500 12.5px/1.3 var(--mono); color: var(--muted); letter-spacing: .02em; }
 
 /* ---------- Navigation ----------
-   Left: the full name. Centre: the role capsule, rolling like a counter wheel.
-   Right: three separate pills (sound, Let's talk, Menu). No bar behind them.
-   Menu opens a stack of cards under the pills. Hides on the way down, returns on the way up. */
+   Left: the full name. Centre: the role capsule. Right: sound, Let's talk, Menu pills.
+   Menu opens a stack of panels. Hides on the way down, returns on the way up.
+   Every control here is a UI kit component; this block only places them. */
 .nav {
   position: fixed; top: 16px; left: 0; right: 0; z-index: 50; height: 52px; padding: 0 var(--pad);
   display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 16px;
@@ -50,85 +25,20 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .nav.is-hidden { transform: translateY(calc(-100% - 24px)); }
 .nav.is-hidden:has(:focus-visible), .nav.is-open { transform: none; }
-
-/* Shared pill surface: pearl glass, same family as the outline buttons */
-.role, .sound, .nav__menu { background: color-mix(in srgb, var(--paper) 72%, transparent); backdrop-filter: blur(12px) saturate(1.2); -webkit-backdrop-filter: blur(12px) saturate(1.2); box-shadow: inset 0 0 0 1px rgb(18 15 28 / .08); }
-
-/* Name */
 .nav__name { justify-self: start; text-decoration: none; font: 700 22px/1 var(--display); letter-spacing: -.03em; white-space: nowrap; padding: 6px 2px; transition: opacity .3s var(--soft); }
-
-/* Role capsule */
-.role { justify-self: center; display: inline-flex; align-items: center; height: 40px; padding: 0 18px; border-radius: 999px; font: 500 14px/1 var(--body); white-space: nowrap; }
-.role__words { display: inline-grid; align-items: center; height: 1.5em; overflow: hidden; perspective: 240px; transition: width .5s var(--soft); }
-/* Rolling drum: the current word turns up and away while the next turns in from below */
-.role__word { grid-area: 1 / 1; justify-self: center; white-space: nowrap; transform-origin: 50% 50% -.75em; backface-visibility: hidden; transition: transform .7s var(--spring), opacity .45s var(--soft); }
-.role__word.is-enter { transform: rotateX(-90deg); opacity: 0; transition: none; }
-.role__word.is-out { transform: rotateX(90deg); opacity: 0; transition: transform .55s var(--inout), opacity .4s var(--soft); }
-
-/* Right pills */
+.nav__role { justify-self: center; cursor: default; }
+.nav__role:hover, .nav__role:active { transform: none; }
 .nav__right { grid-column: 3; justify-self: end; display: flex; align-items: center; gap: 10px; }
-.sound, .nav__talk, .nav__menu { height: 48px; border: 0; border-radius: 999px; color: var(--ink); font: 600 15px/1 var(--body); cursor: pointer; text-decoration: none; transition: transform .3s var(--spring), background-color .24s var(--soft); }
-.sound:hover, .nav__talk:hover, .nav__menu:hover { transform: translateY(-2px); }
-.sound:active, .nav__talk:active, .nav__menu:active { transform: scale(.96); }
-
-/* Sound: a squiggle that lies flat when off and waves when on (the page's one line, as sound) */
-.sound { display: grid; place-items: center; width: 48px; padding: 0; }
-.sound svg { width: 26px; height: 18px; overflow: visible; }
-.sound path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; transform-origin: 50% 50%; transform: scaleY(.3); transition: transform .6s var(--spring); }
-.sound[aria-pressed="true"] { background: var(--foil); background-size: 200% 100%; animation: foil 6s linear infinite; }
-.sound[aria-pressed="true"] path { transform: none; animation: breathe 1.6s var(--inout) infinite; }
-@keyframes breathe { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(.55); } }
-@keyframes foil { to { background-position: 200% 0; } }
-
-/* Let's talk: the ink pill, with a foil dot that pulses */
-.nav__talk { display: inline-flex; align-items: center; gap: 14px; padding: 0 20px 0 24px; background: var(--ink); color: var(--paper); }
-.nav__dot { width: 7px; height: 7px; border-radius: 50%; background: var(--foil); background-size: 300% 100%; animation: foil 6s linear infinite; transition: transform .4s var(--spring); }
-.nav__talk:hover .nav__dot { transform: scale(1.6); }
-
-/* Menu: two dots that stand up when it opens */
-.nav__menu { display: inline-flex; align-items: center; gap: 14px; padding: 0 20px 0 24px; }
+.nav__menu { padding: 0 20px 0 24px; }
 .nav__menu-label { min-width: 3em; text-align: left; }
-.nav__dots { display: grid; grid-auto-flow: column; gap: 3px; transition: transform .5s var(--spring); }
-.nav__dots i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
-.nav__menu[aria-expanded="true"] { background: var(--card); }
-.nav__menu[aria-expanded="true"] .nav__dots { transform: rotate(90deg); }
+.menu { position: absolute; top: calc(100% + 12px); right: var(--pad); width: min(380px, calc(100vw - 24px)); }
 
-/* The card stack */
-.menu {
-  position: absolute; top: calc(100% + 12px); right: var(--pad); width: min(380px, calc(100vw - 24px));
-  display: grid; gap: 10px;
-  visibility: hidden; pointer-events: none; transition: visibility 0s .45s;
-}
-.nav.is-open .menu { visibility: visible; pointer-events: auto; transition: visibility 0s; }
-.menu__card { border-radius: 22px; background: var(--card); box-shadow: 0 1px 0 var(--rule), 0 24px 50px -28px rgb(18 15 28 / .45); opacity: 0; transform: translateY(-14px) scale(.97); transform-origin: 50% 0; transition: transform .3s var(--soft), opacity .2s var(--soft); }
-.nav.is-open .menu__card { opacity: 1; transform: none; transition: transform .6s var(--spring), opacity .25s var(--soft); }
-.nav.is-open .menu__card:nth-child(2) { transition-delay: .06s; }
-.nav.is-open .menu__card:nth-child(3) { transition-delay: .12s; }
-.menu__links { padding: 10px; }
-.menu__links a { display: flex; align-items: center; justify-content: space-between; padding: 12px 18px; border-radius: 999px; font: 700 30px/1.05 var(--display); letter-spacing: -.03em; text-decoration: none; transition: background-color .24s var(--soft); }
-.menu__links a:hover, .menu__links a:focus-visible { background: #ece6fa; }
-/* Right-hand mark: a dot on the section you're in, an arrow on hover */
-.menu__mark { position: relative; width: 22px; height: 22px; }
-.menu__mark::before { content: ""; position: absolute; inset: 7px; border-radius: 50%; background: var(--ink); transform: scale(0); transition: transform .4s var(--spring); }
-.menu__mark::after { content: ""; position: absolute; inset: 0; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16M14 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16M14 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat; opacity: 0; transform: translateX(-8px); transition: transform .4s var(--spring), opacity .2s var(--soft); }
-.menu__links a[aria-current] .menu__mark::before { transform: scale(1); }
-.menu__links a:hover .menu__mark::before, .menu__links a:focus-visible .menu__mark::before { transform: scale(0); }
-.menu__links a:hover .menu__mark::after, .menu__links a:focus-visible .menu__mark::after { opacity: 1; transform: none; }
-.menu__card--soft { padding: 22px 26px 24px; display: grid; gap: 8px; }
-.menu__now { font: 600 21px/1.25 var(--display); letter-spacing: -.015em; }
-.menu__card--ink { display: flex; align-items: center; justify-content: space-between; padding: 22px 26px; background: var(--ink); color: var(--paper); text-decoration: none; font: 700 26px/1 var(--display); letter-spacing: -.02em; }
-.menu__card--ink small { font: 500 12px/1 var(--mono); opacity: .6; margin-left: 6px; letter-spacing: 0; }
-.menu__card--ink svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .4s var(--spring); }
-.menu__card--ink:hover svg { transform: translate(3px, -3px); }
-
-@media (max-width: 960px) { .role { display: none; } }
+@media (max-width: 960px) { .nav__role { display: none; } }
 @media (max-width: 600px) {
-  .nav { top: 12px; padding: 0 12px; grid-template-columns: minmax(0, 1fr) auto; }
+  .nav { top: 12px; padding: 0 12px; grid-template-columns: minmax(0, 1fr) auto; --pill-h: 44px; }
   .nav__name { font-size: 19px; }
   .nav__right { grid-column: 2; }
   .nav__talk { display: none; }
-  .sound, .nav__talk, .nav__menu { height: 44px; }
-  .sound { width: 44px; }
   .nav__menu { padding: 0 16px 0 20px; }
   .menu { right: 0; left: 0; width: auto; padding: 0 12px; }
   .nav.is-open .nav__talk { display: inline-flex; }
@@ -157,10 +67,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 @keyframes nudge { 50% { transform: translateY(4px); } }
 .hero.is-zipped .hero__hint { opacity: 0; transition: opacity .24s; }
 
-.btn { display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border-radius: 999px; font-weight: 600; font-size: 15px; text-decoration: none; transition: transform .24s var(--spring); }
-.btn:hover { transform: translateY(-2px) scale(1.02); }
-.btn--ink { background: var(--ink); color: var(--paper); }
-.btn--line { border: 1.5px solid var(--ink); background: rgb(246 243 251 / .4); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
 
 /* ---------- The pen line ---------- */
 .threaded { position: relative; padding-bottom: 40px; overflow-x: clip; } /* letters waiting to zip in must not widen the page on phones */
