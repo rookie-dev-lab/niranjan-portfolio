@@ -91,7 +91,74 @@
   document.addEventListener('visibilitychange', scheduleRole);
   scheduleRole();
 
-  // Mobile menu: a disclosure under the header. Escape, a link or a tap outside closes it.
+  // Ambient sound: off by default and never starts by itself. A soft pad made in Web Audio, no files.
+  // The choice is remembered for the visit; if it was on, it resumes on your first tap or key press.
+  const soundBtns = [...document.querySelectorAll('.sound')];
+  let actx = null, master = null, soundOn = false;
+  const buildPad = () => {
+    actx = new (window.AudioContext || window.webkitAudioContext)();
+    master = actx.createGain(); master.gain.value = 0;
+    const lp = actx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1100; lp.Q.value = 0.4;
+    const delay = actx.createDelay(2); delay.delayTime.value = 0.42;
+    const fb = actx.createGain(); fb.gain.value = 0.35;
+    lp.connect(master); lp.connect(delay); delay.connect(fb); fb.connect(delay); delay.connect(master);
+    master.connect(actx.destination);
+    // A, E, A, C#, E: an open, calm chord. Each voice breathes on its own slow cycle.
+    [110, 164.81, 220, 277.18, 329.63].forEach((f, i) => {
+      const g = actx.createGain(); g.gain.value = 0.12 / (1 + i * 0.35);
+      const lfo = actx.createOscillator(), depth = actx.createGain();
+      lfo.frequency.value = 0.05 + i * 0.023; depth.gain.value = g.gain.value * 0.8;
+      lfo.connect(depth); depth.connect(g.gain); lfo.start();
+      [-5, 5].forEach((cents, j) => {
+        const o = actx.createOscillator(); o.type = j ? 'triangle' : 'sine';
+        o.frequency.value = f; o.detune.value = cents; o.connect(g); o.start();
+      });
+      g.connect(lp);
+    });
+    // A little air: filtered noise, very quiet
+    const buf = actx.createBuffer(1, actx.sampleRate * 2, actx.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    const noise = actx.createBufferSource(); noise.buffer = buf; noise.loop = true;
+    const bp = actx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 700; bp.Q.value = 0.7;
+    const ng = actx.createGain(); ng.gain.value = 0.012;
+    noise.connect(bp); bp.connect(ng); ng.connect(master); noise.start();
+  };
+  const play = () => {
+    if (!actx) buildPad();
+    actx.resume();
+    master.gain.cancelScheduledValues(actx.currentTime);
+    master.gain.setTargetAtTime(0.32, actx.currentTime, 0.9);
+  };
+  const quiet = () => {
+    if (!actx) return;
+    master.gain.cancelScheduledValues(actx.currentTime);
+    master.gain.setTargetAtTime(0, actx.currentTime, 0.25);
+    setTimeout(() => { if (!soundOn && actx) actx.suspend(); }, 1600);
+  };
+  const showSound = () => soundBtns.forEach((b) => {
+    b.setAttribute('aria-pressed', String(soundOn));
+    b.title = soundOn ? 'Sound is on' : 'Sound is off';
+  });
+  const setSound = (on, start = true) => {
+    soundOn = on; showSound();
+    try { sessionStorage.setItem('nr-sound', on ? 'on' : 'off'); } catch (e) {}
+    if (!start) return;
+    on ? play() : quiet();
+  };
+  soundBtns.forEach((b) => b.addEventListener('click', () => setSound(!soundOn)));
+  document.addEventListener('visibilitychange', () => { if (!actx || !soundOn) return; document.hidden ? actx.suspend() : actx.resume(); });
+  let remembered = null; try { remembered = sessionStorage.getItem('nr-sound'); } catch (e) {}
+  if (remembered === 'on') {
+    setSound(true, false);
+    const resume = (e) => {
+      removeEventListener('pointerdown', resume, true); removeEventListener('keydown', resume, true);
+      if (soundOn && !(e.target.closest && e.target.closest('.sound'))) play();
+    };
+    addEventListener('pointerdown', resume, true); addEventListener('keydown', resume, true);
+  }
+
+
+  // Menu: a stack of cards under the pills. Escape, a link or a click outside closes it.
   const menuBtn = nav.querySelector('.nav__menu');
   const menuLabel = menuBtn.querySelector('.nav__menu-label');
   const setMenu = (open, focusBtn) => {
@@ -105,7 +172,17 @@
   nav.querySelectorAll('.menu a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('is-open')) setMenu(false, true); });
   addEventListener('pointerdown', (e) => { if (nav.classList.contains('is-open') && !nav.contains(e.target)) setMenu(false); });
-  matchMedia('(min-width: 861px)').addEventListener('change', (m) => { if (m.matches) setMenu(false); });
+
+  // The menu marks the section you're in with a dot
+  const menuLinks = [...nav.querySelectorAll('.menu__links a')];
+  const sections = menuLinks.map((a) => (a.getAttribute('href') === '#top' ? hero : document.querySelector(a.getAttribute('href'))));
+  const markSection = () => {
+    const y = innerHeight * 0.4;
+    let cur = 0;
+    sections.forEach((s, i) => { if (s && s.getBoundingClientRect().top <= y) cur = i; });
+    menuLinks.forEach((a, i) => (i === cur ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')));
+  };
+  addEventListener('scroll', markSection, { passive: true }); markSection();
 
   // ---------- 1. Hero: the approved zip animation ----------
   const FONT_PX = 150, FONT = `700 ${FONT_PX}px "Bricolage Grotesque"`;

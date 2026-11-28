@@ -24,7 +24,8 @@
     </defs>
   </svg>
 
-  <!-- 1. Navigation: name, rolling role capsule, links -->
+  <!-- 1. Navigation: name on the left, rolling role capsule in the middle,
+       and three pills on the right: sound, Let's talk, Menu. Menu opens a stack of cards. -->
   <header class="nav">
     <a class="nav__name" href="#top" aria-label="Niranjan Reddy, home">Niranjan Reddy</a>
 
@@ -34,27 +35,33 @@
     </p>
 
     <div class="nav__right">
-      <nav aria-label="Primary">
-        <ul class="nav__links">
-          <li><a href="#work">Work</a></li>
-          <li><a href="#labs">Labs</a></li>
-          <li><a href="#about">About</a></li>
-        </ul>
-      </nav>
+      <button class="sound" type="button" aria-pressed="false" aria-label="Ambient sound" title="Sound is off">
+        <svg viewBox="0 0 28 20" aria-hidden="true"><path pathLength="1" d="M2 10c2.6 0 3.4-6 6-6s3.4 12 6 12 3.4-12 6-12 3.4 6 6 6"/></svg>
+      </button>
+      <a class="nav__talk" href="#contact">Let's talk <span class="nav__dot" aria-hidden="true"></span></a>
+      <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menu">
+        <span class="nav__menu-label">Menu</span><span class="nav__dots" aria-hidden="true"><i></i><i></i></span>
+      </button>
     </div>
 
-    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="menu"><span class="nav__menu-label">Menu</span></button>
-
     <div class="menu" id="menu">
-      <p class="label menu__role">UX/UI designer · 3D artist · Motion designer</p>
-      <nav aria-label="Menu">
+      <nav class="menu__card" aria-label="Menu">
         <ul class="menu__links">
-          <li><a href="#work">Work</a></li>
-          <li><a href="#labs">Labs</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="#top">Home<span class="menu__mark" aria-hidden="true"></span></a></li>
+          <li><a href="#work">Work<span class="menu__mark" aria-hidden="true"></span></a></li>
+          <li><a href="#labs">Labs<span class="menu__mark" aria-hidden="true"></span></a></li>
+          <li><a href="#about">About<span class="menu__mark" aria-hidden="true"></span></a></li>
+          <li><a href="#contact">Contact<span class="menu__mark" aria-hidden="true"></span></a></li>
         </ul>
       </nav>
+      <div class="menu__card menu__card--soft">
+        <p class="label">Currently</p>
+        <p class="menu__now">UX/UI designer at Coco Grid, with a 3D and motion background.</p>
+      </div>
+      <a class="menu__card menu__card--ink" href="assets/Niranjan-Reddy-Resume.pdf">
+        <span>Résumé <small>PDF</small></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+      </a>
     </div>
   </header>
 
