@@ -28,7 +28,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
-html { scroll-padding-top: 80px; }
+html { scroll-padding-top: 96px; }
 body { margin: 0; background: #e9e2f6; color: var(--ink); font: 400 17px/1.6 var(--body); overflow-x: clip; -webkit-font-smoothing: antialiased; }
 a { color: inherit; }
 h1, h2, h3, p { margin: 0; }
@@ -42,14 +42,18 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* ---------- Navigation ----------
    Left: the full name, always shown.
    Centre: a capsule whose role rolls like a counter wheel.
-   Right: Work, Labs, About. Hides on the way down, returns on the way up. */
+   Right: Work, Labs, About. A floating pill. Hides on the way down, returns on the way up. */
 .nav {
-  position: fixed; inset: 0 0 auto; z-index: 50; height: 64px;
-  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 16px; padding: 0 var(--pad);
-  transition: transform .5s var(--soft), background-color .3s var(--soft), box-shadow .3s var(--soft), backdrop-filter .3s var(--soft);
+  position: fixed; top: 14px; left: 0; right: 0; z-index: 50; margin-inline: auto; width: min(var(--max), calc(100% - 24px)); height: 58px;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 16px; padding: 0 12px 0 24px;
+  border-radius: 999px; border: 1px solid rgb(18 15 28 / .12);
+  background-color: color-mix(in srgb, var(--paper) 58%, transparent); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow: 0 10px 30px -18px rgb(18 15 28 / .35);
+  transition: transform .5s var(--soft), background-color .3s var(--soft), box-shadow .3s var(--soft);
 }
-.nav.is-glass { background-color: color-mix(in srgb, var(--paper) 80%, transparent); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); box-shadow: 0 1px 0 rgb(18 15 28 / .08); }
-.nav.is-hidden { transform: translateY(calc(-100% - 2px)); }
+/* A touch more solid once you scroll, so it reads over both the film and the paper */
+.nav.is-glass { background-color: color-mix(in srgb, var(--paper) 84%, transparent); box-shadow: 0 14px 34px -18px rgb(18 15 28 / .4); }
+.nav.is-hidden { transform: translateY(calc(-100% - 24px)); }
 .nav.is-hidden:has(:focus-visible), .nav.is-open { transform: none; }
 
 /* Name: always the full name */
@@ -65,7 +69,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 /* Right side */
 .nav__right { justify-self: end; display: flex; align-items: center; gap: clamp(12px, 2vw, 26px); }
-.nav__links { display: flex; gap: clamp(12px, 2.2vw, 28px); align-items: center; font-weight: 500; font-size: 15px; }
+.nav__links { display: flex; gap: clamp(12px, 2.2vw, 28px); padding-right: 12px; align-items: center; font-weight: 500; font-size: 15px; }
 .nav__links a { text-decoration: none; padding: 6px 0; background: linear-gradient(currentColor, currentColor) 0 calc(100% - 3px) / 0 1.5px no-repeat; transition: background-size .24s var(--soft); }
 .nav__links a:hover { background-size: 100% 1.5px; }
 /* Mobile menu */
@@ -76,8 +80,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .role, .nav__right { display: none; }
   .nav__menu { display: inline-flex; }
   .menu {
-    display: grid; gap: 6px; position: absolute; top: calc(100% + 4px); left: 12px; right: 12px; padding: 18px 20px 20px; border-radius: 24px;
-    background: color-mix(in srgb, var(--paper) 94%, transparent); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 1px 0 var(--rule), 0 24px 50px -24px rgb(18 15 28 / .4);
+    display: grid; gap: 6px; position: absolute; top: calc(100% + 8px); left: 0; right: 0; padding: 18px 20px 20px; border-radius: 24px;
+    background: color-mix(in srgb, var(--paper) 97%, transparent); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 1px 0 var(--rule), 0 24px 50px -24px rgb(18 15 28 / .4);
     visibility: hidden; opacity: 0; transform: translateY(-10px) scale(.98); transform-origin: 50% 0;
     transition: opacity .2s var(--soft), transform .3s var(--soft), visibility 0s .3s;
   }
