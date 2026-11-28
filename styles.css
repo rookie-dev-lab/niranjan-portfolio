@@ -143,7 +143,7 @@ body { background: #e9e2f6; overflow-x: clip; }
 
 /* ---------- Contact ---------- */
 .contact { padding-top: clamp(96px, 14vw, 176px); padding-bottom: clamp(64px, 9vw, 112px); display: grid; justify-items: start; gap: 18px; }
-.contact__sign { width: clamp(170px, 22vw, 270px); height: auto; overflow: visible; margin-bottom: 8px; }
+.contact__sign { width: clamp(170px, 22vw, 270px); height: 24px; overflow: visible; visibility: hidden; } /* nr signature off for now; kept as the pen line's end point */
 .sign-path { fill: none; stroke: transparent; stroke-width: 9; }
 .sign-pen { display: none; }
 .no-film .sign-path, .reduce .sign-path { stroke: var(--ink); stroke-linecap: round; stroke-linejoin: round; }

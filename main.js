@@ -227,8 +227,9 @@
   const mark = ZipMark(document.querySelector('.hero__logo'));
   const heroScroll = () => {
     const p = scrollY / Math.max(1, hero.offsetHeight - innerHeight);
-    if (reduce) mark.set(0);
-    else if (p > 0.16) mark.set(0); else if (p < 0.08) mark.set(1);
+    // The nr mark is switched off for now (Niranjan's call): the name stays whole. To bring the zip back:
+    // if (reduce) mark.set(0); else if (p > 0.16) mark.set(0); else if (p < 0.08) mark.set(1);
+    mark.set(1);
     hero.classList.toggle('is-zipped', mark.target === 0);
   };
   addEventListener('scroll', heroScroll, { passive: true }); heroScroll();
@@ -369,7 +370,7 @@
 
   if (reduce) {
     root.classList.add('reduce');
-    drawn = len; sDraw = 1;
+    drawn = len; sDraw = 0; // nr signature off for now
     inkables.forEach((e) => e.classList.add(e.classList.contains('zip') ? 'is-in' : 'is-inked'));
     const still = () => paint(null, false);
     addEventListener('scroll', still, { passive: true }); addEventListener('resize', () => { build(); drawn = len; still(); });
@@ -382,7 +383,7 @@
       if (Math.abs(drawn - target) < 1.5 && Math.abs(vel) < 4) { drawn = target; vel = 0; }
       const p = measurePath.getPointAtLength(drawn);
       const arrived = drawn >= len - 4;
-      sDraw = clamp(sDraw + (arrived ? dt / 1.3 : -dt / 0.6), 0, 1);
+      sDraw = 0; // nr signature off for now; was: clamp(sDraw + (arrived ? dt / 1.3 : -dt / 0.6), 0, 1)
       ink(arrived ? Infinity : p.y);
       let penPt = p, showPen = drawn > 2 && !arrived;
       if (sDraw > 0 && sDraw < 0.995) {
