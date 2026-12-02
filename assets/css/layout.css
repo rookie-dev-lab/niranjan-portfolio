@@ -1,0 +1,58 @@
+/* ==========================================================================
+   Layout: shared page frame used by every page.
+   Header, footer, the centred column and section heads.
+   ========================================================================== */
+
+/* ---------- Column ---------- */
+.wrap { max-width: var(--max); margin: 0 auto; padding-left: var(--pad); padding-right: var(--pad); }
+
+/* ---------- Header ----------
+   Left: the full name. Centre: the role capsule. Right: sound, Let's talk, Menu.
+   Menu opens a stack of panels. Hides on the way down, returns on the way up (header.js).
+   Every control is a UI kit component; this block only places them.
+   Without JS the menu button is hidden and the in-page links stay reachable from the footer. */
+.nav {
+  position: fixed; top: 16px; left: 0; right: 0; z-index: 50; height: 52px; padding: 0 var(--pad);
+  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 16px;
+  transition: transform .5s var(--soft);
+}
+.nav.is-hidden { transform: translateY(calc(-100% - 24px)); }
+.nav.is-hidden:has(:focus-visible), .nav.is-open { transform: none; }
+.nav__name { justify-self: start; text-decoration: none; font: 700 22px/1 var(--display); letter-spacing: -.03em; white-space: nowrap; padding: 6px 2px; transition: opacity .3s var(--soft); }
+.nav__role { justify-self: center; cursor: default; }
+.nav__role:hover, .nav__role:active { transform: none; }
+.nav__right { grid-column: 3; justify-self: end; display: flex; align-items: center; gap: 10px; }
+.nav__menu { padding: 0 20px 0 24px; }
+.nav__menu-label { min-width: 3em; text-align: left; }
+.menu { position: absolute; top: calc(100% + 12px); right: var(--pad); width: min(380px, calc(100vw - 24px)); }
+html:not(.js) .nav__menu, html:not(.js) .nav__sound { display: none; }
+
+@media (max-width: 960px) { .nav__role { display: none; } }
+@media (max-width: 600px) {
+  .nav { top: 12px; padding: 0 12px; grid-template-columns: minmax(0, 1fr) auto; --pill-h: 44px; }
+  .nav__name { font-size: 19px; }
+  .nav__right { grid-column: 2; }
+  .nav__talk { display: none; }
+  .nav__menu { padding: 0 16px 0 20px; }
+  .menu { right: 0; left: 0; width: auto; padding: 0 12px; }
+  .nav.is-open .nav__talk { display: inline-flex; }
+  .nav.is-open .nav__name { opacity: 0; pointer-events: none; }
+  html:not(.js) .nav__talk { display: inline-flex; }
+}
+
+/* ---------- Sections ---------- */
+.sec { padding-top: clamp(88px, 12vw, 152px); }
+.sec__head { display: grid; gap: 12px; margin-bottom: clamp(28px, 4vw, 48px); }
+.sec__title { font: 700 clamp(40px, 6.4vw, 88px)/.98 var(--display); letter-spacing: -.035em; text-wrap: balance; }
+.sec__lede { color: var(--muted); font-size: clamp(17px, 1.5vw, 19px); max-width: 52ch; margin-top: 6px; }
+
+/* Handwritten note */
+.scribble { width: fit-content; margin-top: 18px; font: 600 clamp(24px, 2.4vw, 30px)/1.15 var(--hand); color: var(--muted); transform: rotate(var(--rot, 0deg)); }
+.scribble--right { margin-left: auto; }
+
+/* ---------- Footer ---------- */
+.footer { background: var(--paper); padding: 36px max(var(--pad), calc((100% - var(--max)) / 2 + var(--pad))) 28px; display: grid; gap: 28px; border-top: 1px solid var(--rule); }
+.footer__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; }
+.footer__name { font: 700 22px/1 var(--display); letter-spacing: -.03em; }
+.footer__nav { display: flex; flex-wrap: wrap; gap: 8px 24px; font-weight: 500; font-size: 15px; }
+.footer__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font: 400 13px/1.4 var(--mono); color: var(--muted); }
