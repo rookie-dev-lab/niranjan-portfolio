@@ -11,14 +11,14 @@ work/<project>.html        case studies, all from one template
 assets/css/
   tokens.css               colours, type, spacing, motion values (change them here only)
   base.css                 reset, typography, utilities, the one reduced-motion rule
-  components.css           UI kit: pill, panel, row link, stack, tag, roller, wave…
+  components.css           UI kit: pill, panel, row link, stack, tag, wave…
   layout.css               header, footer, column, section heads (every page)
   home.css                 home sections
   case-study.css           case study template
   motion.css               opt-in animation layer (see below)
 assets/js/
-  ui.js                    UI kit behaviours (roller, wave, disclosure)
-  header.js                header: hide on scroll, role roller, menu, current section
+  ui.js                    UI kit behaviours (wave, disclosure)
+  header.js                header: hide on scroll, menu, current section
   sound.js                 ambient sound for the header's sound pill
   motion.js                opt-in animation layer
   analytics.js             Google Analytics + Microsoft Clarity (fill in the IDs)

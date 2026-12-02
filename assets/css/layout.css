@@ -10,31 +10,27 @@
 .grid { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: var(--gutter); }
 
 /* ---------- Header ----------
-   Left: the full name. Centre: the role capsule. Right: sound, Let's talk, Menu.
+   Left: the full name. Right: sound, Let's talk, Menu.
    Menu opens a stack of panels. Hides on the way down, returns on the way up (header.js).
    Every control is a UI kit component; this block only places them.
    Without JS the menu button is hidden and the in-page links stay reachable from the footer. */
 .nav {
   position: fixed; top: 16px; left: 0; right: 0; z-index: 50; height: 52px; padding: 0 var(--edge);
-  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 16px;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px;
   transition: transform .5s var(--soft);
 }
 .nav.is-hidden { transform: translateY(calc(-100% - 24px)); }
 .nav.is-hidden:has(:focus-visible), .nav.is-open { transform: none; }
 .nav__name { justify-self: start; text-decoration: none; font: 700 22px/1 var(--display); letter-spacing: -.03em; white-space: nowrap; padding: 6px 2px; transition: opacity .3s var(--soft); }
-.nav__role { justify-self: center; cursor: default; }
-.nav__role:hover, .nav__role:active { transform: none; }
-.nav__right { grid-column: 3; justify-self: end; display: flex; align-items: center; gap: 10px; }
+.nav__right { justify-self: end; display: flex; align-items: center; gap: 10px; }
 .nav__menu { padding: 0 20px 0 24px; }
 .nav__menu-label { min-width: 3em; text-align: left; }
 .menu { position: absolute; top: calc(100% + 12px); right: var(--edge); width: min(380px, calc(100vw - 2 * var(--pad))); }
 html:not(.js) .nav__menu, html:not(.js) .nav__sound { display: none; }
 
-@media (max-width: 960px) { .nav__role { display: none; } }
 @media (max-width: 600px) {
-  .nav { top: 12px; grid-template-columns: minmax(0, 1fr) auto; --pill-h: 44px; }
+  .nav { top: 12px; --pill-h: 44px; }
   .nav__name { font-size: 19px; }
-  .nav__right { grid-column: 2; }
   .nav__talk { display: none; }
   .nav__menu { padding: 0 16px 0 20px; }
   .menu { right: var(--pad); left: var(--pad); width: auto; }

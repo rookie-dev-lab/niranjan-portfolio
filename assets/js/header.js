@@ -1,6 +1,5 @@
 // Header behaviour, shared by every page. Needs ui.js.
 // - hides on the way down, returns on the way up
-// - role capsule rolls through the roles (UI.roller)
 // - Menu opens the panel stack (UI.disclosure)
 // - the menu marks the section you are in with a dot (home page only)
 // Without JS the header is still usable: name, Let's talk, and the footer links.
@@ -20,10 +19,6 @@
   };
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
-
-  // Role capsule: screen readers get the static line next to it
-  const roller = nav.querySelector('.roller');
-  if (roller) UI.roller(roller, roller.dataset.words.split('|'), (roller.dataset.holds || '').split('|').map(Number));
 
   // Menu: a stack of panels under the pills
   const menu = nav.querySelector('.menu');

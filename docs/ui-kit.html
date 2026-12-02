@@ -92,15 +92,6 @@
     </section>
 
     <section>
-      <h2>Roller</h2>
-      <div class="stage stage--film">
-        <p class="pill pill--glass pill--sm"><span class="roller" data-demo="roller">UX/UI designer</span></p>
-        <span class="kit__note">Words turn over like a counter wheel. Hovering pauses it.</span>
-      </div>
-      <div class="spec"><code>UI.roller(el, words, holds)</code></div>
-    </section>
-
-    <section>
       <h2>Panel, row link, stack</h2>
       <div class="stage stage--film stage--col">
         <div class="demo-stack">
@@ -139,7 +130,6 @@
   <script>
     addEventListener('DOMContentLoaded', () => {
       UI.wave(document.querySelector('[data-demo="wave"]'));
-      UI.roller(document.querySelector('[data-demo="roller"]'), ['UX/UI designer', '3D artist', 'Motion designer'], [3000, 2200, 2200]);
       UI.disclosure(document.querySelector('[data-demo="menu"]'), document.getElementById('demo-menu'), { scope: document.querySelector('.demo-stack') });
     });
   </script>

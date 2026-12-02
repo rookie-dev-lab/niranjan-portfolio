@@ -53,14 +53,6 @@ a:hover > .arrow, .panel:hover .arrow { transform: translate(3px, -3px); }
 .wave { width: 28px; height: 20px; overflow: visible; }
 .wave path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-/* ---------- Roller: text that rolls through a list, like a counter wheel ----------
-   <span class="roller" data-ui="roller" data-words="A|B|C" data-holds="3000|2200|2200">A</span>
-   Put it in a .pill--sm --glass to get the role capsule. ui.js builds the words. */
-.roller { display: inline-grid; align-items: center; height: 1.5em; overflow: hidden; perspective: 240px; transition: width .5s var(--soft); vertical-align: middle; }
-.roller__word { grid-area: 1 / 1; justify-self: center; white-space: nowrap; transform-origin: 50% 50% -.75em; backface-visibility: hidden; transition: transform .7s var(--spring), opacity .45s var(--soft); }
-.roller__word.is-enter { transform: rotateX(-90deg); opacity: 0; transition: none; }
-.roller__word.is-out { transform: rotateX(90deg); opacity: 0; transition: transform .55s var(--inout), opacity .4s var(--soft); }
-
 /* ---------- Panel: white card surface ----------
    Variants: --ink (dark, for the one strong action), --pad (padded content). Link panels lift. */
 .panel { display: block; border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow); color: var(--ink); text-decoration: none; }

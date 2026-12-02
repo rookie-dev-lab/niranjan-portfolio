@@ -1,39 +1,8 @@
 // Niranjan Reddy · UI kit behaviours (components.css styles them). Load before header.js.
-// UI.roller(el, words, holds)  text that rolls through a list like a counter wheel
 // UI.wave(button, onChange)    the sound line: straight when off, flowing wave when on
 // UI.disclosure(button, panel) open/close with Escape, outside click and label swap
 window.UI = (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // ---------- Roller ----------
-  function roller(el, words, holds = []) {
-    const make = (t) => { const w = document.createElement('span'); w.className = 'roller__word'; w.textContent = t; return w; };
-    let idx = 0, cur = make(words[0]), timer = 0, paused = false;
-    el.replaceChildren(cur);
-    const fit = () => { el.style.width = `${cur.offsetWidth}px`; };
-    fit(); document.fonts && document.fonts.ready.then(fit);
-    const next = () => {
-      idx = (idx + 1) % words.length;
-      const old = cur;
-      cur = make(words[idx]); cur.classList.add('is-enter');
-      el.appendChild(cur); fit();
-      old.classList.add('is-out');
-      setTimeout(() => old.remove(), 700);
-      requestAnimationFrame(() => requestAnimationFrame(() => cur.classList.remove('is-enter')));
-      schedule();
-    };
-    const schedule = () => {
-      clearTimeout(timer);
-      if (!reduce && !paused && !document.hidden) timer = setTimeout(next, holds[idx] || 2500);
-    };
-    // Pause while the pointer is over its pill
-    const host = el.closest('.pill') || el;
-    host.addEventListener('pointerenter', () => { paused = true; clearTimeout(timer); });
-    host.addEventListener('pointerleave', () => { paused = false; schedule(); });
-    document.addEventListener('visibilitychange', schedule);
-    schedule();
-    return { next, pause: () => { paused = true; clearTimeout(timer); }, resume: () => { paused = false; schedule(); } };
-  }
 
   // ---------- Wave ----------
   // A line across the icon. Off: straight. On: a sine wave grows in from the middle and flows
@@ -95,5 +64,5 @@ window.UI = (() => {
     return { set, get open() { return isOpen(); } };
   }
 
-  return { reduce, roller, wave, disclosure };
+  return { reduce, wave, disclosure };
 })();
