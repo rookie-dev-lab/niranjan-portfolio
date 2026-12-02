@@ -25,10 +25,27 @@
   --radius: 22px;
   --shadow: 0 1px 0 var(--rule), 0 24px 50px -28px rgb(18 15 28 / .45);
 
-  /* Layout: design frames are 1440 (desktop) and 390 (mobile); everything holds down to 360 */
-  --max: 1120px;
-  --pad: clamp(20px, 4vw, 48px);
+  /* Layout: ONE container for everything (header, hero, sections, footer).
+     Design frames are 1440 (desktop) and 390 (mobile); everything holds from 360 to 1920+.
+     Only backgrounds run edge to edge; content always sits inside the container. */
+  --container: 1200px;
+  --pad: clamp(20px, 4vw, 48px);   /* side margin outside the container: 20px on phones */
+  --gutter: clamp(16px, 2vw, 24px);
+  --cols: 12;                      /* 4 on phones, see below */
+  --edge: max(var(--pad), (100% - var(--container)) / 2);  /* side padding that lines a full-width bar up with the container */
   --header-h: 88px;      /* fixed header + its top gap, used for anchor offsets */
+
+  /* Vertical rhythm */
+  --section-space: clamp(88px, 12vw, 152px);     /* between sections */
+  --section-space-sm: clamp(56px, 8vw, 96px);    /* first section after the hero, blocks inside a page */
+
+  /* Type scale */
+  --fs-display: clamp(64px, 12.5vw, 184px);      /* hero name: stays on one line inside the container from ~1000px up */
+  --fs-title: clamp(40px, 6.4vw, 88px);          /* section titles, case study title */
+  --fs-sub: clamp(26px, 3.4vw, 44px);            /* sub-headings, contact email, next project */
+  --fs-card: clamp(22px, 2.4vw, 32px);           /* card titles */
+  --fs-intro: clamp(18px, 1.8vw, 22px);          /* intro paragraphs */
+  --fs-lede: clamp(17px, 1.5vw, 19px);           /* ledes and long text */
 
   /* Motion (used by the header components and the opt-in motion layer) */
   --spring: cubic-bezier(.34, 1.56, .64, 1);
@@ -37,3 +54,4 @@
 
   color-scheme: light;
 }
+@media (max-width: 600px) { :root { --cols: 4; } }

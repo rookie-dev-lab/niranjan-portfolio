@@ -3,8 +3,11 @@
    Header, footer, the centred column and section heads.
    ========================================================================== */
 
-/* ---------- Column ---------- */
-.wrap { max-width: var(--max); margin: 0 auto; padding-left: var(--pad); padding-right: var(--pad); }
+/* ---------- Container and grid ----------
+   .wrap: the one container. Use it on (or inside) every section; never set its own width or side padding.
+   .grid: the 12-column grid (4 on phones). Children place themselves with grid-column: span N. */
+.wrap { width: min(100% - 2 * var(--pad), var(--container)); margin-left: auto; margin-right: auto; }
+.grid { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: var(--gutter); }
 
 /* ---------- Header ----------
    Left: the full name. Centre: the role capsule. Right: sound, Let's talk, Menu.
@@ -12,7 +15,7 @@
    Every control is a UI kit component; this block only places them.
    Without JS the menu button is hidden and the in-page links stay reachable from the footer. */
 .nav {
-  position: fixed; top: 16px; left: 0; right: 0; z-index: 50; height: 52px; padding: 0 var(--pad);
+  position: fixed; top: 16px; left: 0; right: 0; z-index: 50; height: 52px; padding: 0 var(--edge);
   display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 16px;
   transition: transform .5s var(--soft);
 }
@@ -24,34 +27,34 @@
 .nav__right { grid-column: 3; justify-self: end; display: flex; align-items: center; gap: 10px; }
 .nav__menu { padding: 0 20px 0 24px; }
 .nav__menu-label { min-width: 3em; text-align: left; }
-.menu { position: absolute; top: calc(100% + 12px); right: var(--pad); width: min(380px, calc(100vw - 24px)); }
+.menu { position: absolute; top: calc(100% + 12px); right: var(--edge); width: min(380px, calc(100vw - 2 * var(--pad))); }
 html:not(.js) .nav__menu, html:not(.js) .nav__sound { display: none; }
 
 @media (max-width: 960px) { .nav__role { display: none; } }
 @media (max-width: 600px) {
-  .nav { top: 12px; padding: 0 12px; grid-template-columns: minmax(0, 1fr) auto; --pill-h: 44px; }
+  .nav { top: 12px; grid-template-columns: minmax(0, 1fr) auto; --pill-h: 44px; }
   .nav__name { font-size: 19px; }
   .nav__right { grid-column: 2; }
   .nav__talk { display: none; }
   .nav__menu { padding: 0 16px 0 20px; }
-  .menu { right: 0; left: 0; width: auto; padding: 0 12px; }
+  .menu { right: var(--pad); left: var(--pad); width: auto; }
   .nav.is-open .nav__talk { display: inline-flex; }
   .nav.is-open .nav__name { opacity: 0; pointer-events: none; }
   html:not(.js) .nav__talk { display: inline-flex; }
 }
 
 /* ---------- Sections ---------- */
-.sec { padding-top: clamp(88px, 12vw, 152px); }
+.sec { padding-top: var(--section-space); }
 .sec__head { display: grid; gap: 12px; margin-bottom: clamp(28px, 4vw, 48px); }
-.sec__title { font: 700 clamp(40px, 6.4vw, 88px)/.98 var(--display); letter-spacing: -.035em; text-wrap: balance; }
-.sec__lede { color: var(--muted); font-size: clamp(17px, 1.5vw, 19px); max-width: 52ch; margin-top: 6px; }
+.sec__title { font: 700 var(--fs-title)/.98 var(--display); letter-spacing: -.035em; text-wrap: balance; }
+.sec__lede { color: var(--muted); font-size: var(--fs-lede); max-width: 52ch; margin-top: 6px; }
 
 /* Handwritten note */
 .scribble { width: fit-content; margin-top: 18px; font: 600 clamp(24px, 2.4vw, 30px)/1.15 var(--hand); color: var(--muted); transform: rotate(var(--rot, 0deg)); }
 .scribble--right { margin-left: auto; }
 
 /* ---------- Footer ---------- */
-.footer { background: var(--paper); padding: 36px max(var(--pad), calc((100% - var(--max)) / 2 + var(--pad))) 28px; display: grid; gap: 28px; border-top: 1px solid var(--rule); }
+.footer { background: var(--paper); padding: 36px var(--edge) 28px; display: grid; gap: 28px; border-top: 1px solid var(--rule); }
 .footer__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; }
 .footer__name { font: 700 22px/1 var(--display); letter-spacing: -.03em; }
 .footer__nav { display: flex; flex-wrap: wrap; gap: 8px 24px; font-weight: 500; font-size: 15px; }
