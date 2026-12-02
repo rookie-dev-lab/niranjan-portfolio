@@ -43,11 +43,102 @@
     requestAnimationFrame(frame);
   });
 
-  // ---------- Nav turns solid once the hero is behind you ----------
+  // ---------- Header ----------
   const nav = document.querySelector('.nav');
   const hero = document.querySelector('.hero');
-  const onScrollNav = () => nav.classList.toggle('is-solid', scrollY > hero.offsetHeight - 80);
+
+  // Hide on the way down, return on the way up
+  let lastY = scrollY;
+  const onScrollNav = () => {
+    const y = scrollY, dy = y - lastY;
+    if (y < 80) { nav.classList.remove('is-hidden'); lastY = y; return; }
+    if (Math.abs(dy) < 8) return;
+    const keep = nav.classList.contains('is-open') || nav.querySelector(':focus-visible');
+    nav.classList.toggle('is-hidden', dy > 0 && !keep);
+    lastY = y;
+  };
   addEventListener('scroll', onScrollNav, { passive: true }); onScrollNav();
+
+  // Role capsule (UI.roller): UX/UI designer held longest; screen readers get the static line.
+  const roller = nav.querySelector('.roller');
+  UI.roller(roller, roller.dataset.words.split('|'), roller.dataset.holds.split('|').map(Number));
+
+  // Ambient sound (UI.wave): off by default and never starts by itself. A soft pad made in Web Audio, no files.
+  // The choice is remembered for the visit; if it was on, it resumes on your first tap or key press.
+  let actx = null, master = null, soundOn = false;
+  const buildPad = () => {
+    actx = new (window.AudioContext || window.webkitAudioContext)();
+    master = actx.createGain(); master.gain.value = 0;
+    const lp = actx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1100; lp.Q.value = 0.4;
+    const delay = actx.createDelay(2); delay.delayTime.value = 0.42;
+    const fb = actx.createGain(); fb.gain.value = 0.35;
+    lp.connect(master); lp.connect(delay); delay.connect(fb); fb.connect(delay); delay.connect(master);
+    master.connect(actx.destination);
+    // A, E, A, C#, E: an open, calm chord. Each voice breathes on its own slow cycle.
+    [110, 164.81, 220, 277.18, 329.63].forEach((f, i) => {
+      const g = actx.createGain(); g.gain.value = 0.12 / (1 + i * 0.35);
+      const lfo = actx.createOscillator(), depth = actx.createGain();
+      lfo.frequency.value = 0.05 + i * 0.023; depth.gain.value = g.gain.value * 0.8;
+      lfo.connect(depth); depth.connect(g.gain); lfo.start();
+      [-5, 5].forEach((cents, j) => {
+        const o = actx.createOscillator(); o.type = j ? 'triangle' : 'sine';
+        o.frequency.value = f; o.detune.value = cents; o.connect(g); o.start();
+      });
+      g.connect(lp);
+    });
+    const buf = actx.createBuffer(1, actx.sampleRate * 2, actx.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    const noise = actx.createBufferSource(); noise.buffer = buf; noise.loop = true;
+    const bp = actx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 700; bp.Q.value = 0.7;
+    const ng = actx.createGain(); ng.gain.value = 0.012;
+    noise.connect(bp); bp.connect(ng); ng.connect(master); noise.start();
+  };
+  const play = () => {
+    if (!actx) buildPad();
+    actx.resume();
+    master.gain.cancelScheduledValues(actx.currentTime);
+    master.gain.setTargetAtTime(0.32, actx.currentTime, 0.9);
+  };
+  const quiet = () => {
+    if (!actx) return;
+    master.gain.cancelScheduledValues(actx.currentTime);
+    master.gain.setTargetAtTime(0, actx.currentTime, 0.25);
+    setTimeout(() => { if (!soundOn && actx) actx.suspend(); }, 1600);
+  };
+  const soundBtn = nav.querySelector('.nav__sound');
+  const sound = UI.wave(soundBtn, (on) => {
+    soundOn = on;
+    try { sessionStorage.setItem('nr-sound', on ? 'on' : 'off'); } catch (e) {}
+    on ? play() : quiet();
+  });
+  document.addEventListener('visibilitychange', () => { if (!actx || !soundOn) return; document.hidden ? actx.suspend() : actx.resume(); });
+  let remembered = null; try { remembered = sessionStorage.getItem('nr-sound'); } catch (e) {}
+  if (remembered === 'on') {
+    soundOn = true; sound.set(true, true);
+    const resume = (e) => {
+      removeEventListener('pointerdown', resume, true); removeEventListener('keydown', resume, true);
+      if (soundOn && !(e.target.closest && e.target.closest('.nav__sound'))) play();
+    };
+    addEventListener('pointerdown', resume, true); addEventListener('keydown', resume, true);
+  }
+
+  // Menu (UI.disclosure): a stack of panels under the pills.
+  const menu = nav.querySelector('.menu');
+  UI.disclosure(nav.querySelector('.nav__menu'), menu, {
+    scope: nav,
+    onToggle: (open) => { nav.classList.toggle('is-open', open); if (open) nav.classList.remove('is-hidden'); },
+  });
+
+  // The menu marks the section you're in with a dot
+  const menuLinks = [...menu.querySelectorAll('.row-link')];
+  const sections = menuLinks.map((a) => (a.getAttribute('href') === '#top' ? hero : document.querySelector(a.getAttribute('href'))));
+  const markSection = () => {
+    const y = innerHeight * 0.4;
+    let cur = 0;
+    sections.forEach((s, i) => { if (s && s.getBoundingClientRect().top <= y) cur = i; });
+    menuLinks.forEach((a, i) => (i === cur ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current')));
+  };
+  addEventListener('scroll', markSection, { passive: true }); markSection();
 
   // ---------- 1. Hero: the approved zip animation ----------
   const FONT_PX = 150, FONT = `700 ${FONT_PX}px "Bricolage Grotesque"`;
@@ -136,8 +227,9 @@
   const mark = ZipMark(document.querySelector('.hero__logo'));
   const heroScroll = () => {
     const p = scrollY / Math.max(1, hero.offsetHeight - innerHeight);
-    if (reduce) { mark.set(0); return; }
-    if (p > 0.16) mark.set(0); else if (p < 0.08) mark.set(1);
+    // The nr mark is switched off for now (Niranjan's call): the name stays whole. To bring the zip back:
+    // if (reduce) mark.set(0); else if (p > 0.16) mark.set(0); else if (p < 0.08) mark.set(1);
+    mark.set(1);
     hero.classList.toggle('is-zipped', mark.target === 0);
   };
   addEventListener('scroll', heroScroll, { passive: true }); heroScroll();
@@ -276,9 +368,17 @@
   addEventListener('resize', sizePaper);
   document.fonts.ready.then(build);
 
-  if (reduce) {
+  // The pen line is hidden for now (Niranjan's call). Set to true to bring it back.
+  const SHOW_LINE = false;
+  if (!SHOW_LINE) {
+    drawn = 0; sDraw = 0;
+    inkables.forEach((e) => e.classList.add(e.classList.contains('zip') ? 'is-in' : 'is-inked'));
+    const plain = () => paint(null, false);
+    addEventListener('scroll', plain, { passive: true }); addEventListener('resize', () => { build(); plain(); });
+    plain();
+  } else if (reduce) {
     root.classList.add('reduce');
-    drawn = len; sDraw = 1;
+    drawn = len; sDraw = 0; // nr signature off for now
     inkables.forEach((e) => e.classList.add(e.classList.contains('zip') ? 'is-in' : 'is-inked'));
     const still = () => paint(null, false);
     addEventListener('scroll', still, { passive: true }); addEventListener('resize', () => { build(); drawn = len; still(); });
@@ -291,7 +391,7 @@
       if (Math.abs(drawn - target) < 1.5 && Math.abs(vel) < 4) { drawn = target; vel = 0; }
       const p = measurePath.getPointAtLength(drawn);
       const arrived = drawn >= len - 4;
-      sDraw = clamp(sDraw + (arrived ? dt / 1.3 : -dt / 0.6), 0, 1);
+      sDraw = 0; // nr signature off for now; was: clamp(sDraw + (arrived ? dt / 1.3 : -dt / 0.6), 0, 1)
       ink(arrived ? Infinity : p.y);
       let penPt = p, showPen = drawn > 2 && !arrived;
       if (sDraw > 0 && sDraw < 0.995) {
