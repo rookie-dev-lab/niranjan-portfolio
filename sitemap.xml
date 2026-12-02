@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Add a <url> for every new page. Case studies live in /work/. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://niranjanreddy.in/</loc></url>
+  <url><loc>https://niranjanreddy.in/work/travel.html</loc></url>
+  <url><loc>https://niranjanreddy.in/work/design-system.html</loc></url>
+  <url><loc>https://niranjanreddy.in/work/healthcare.html</loc></url>
+</urlset>

@@ -1,4 +1,4 @@
-// Niranjan Reddy · UI kit behaviours. Load before page scripts.
+// Niranjan Reddy · UI kit behaviours (components.css styles them). Load before header.js.
 // UI.roller(el, words, holds)  text that rolls through a list like a counter wheel
 // UI.wave(button, onChange)    the sound line: straight when off, flowing wave when on
 // UI.disclosure(button, panel) open/close with Escape, outside click and label swap

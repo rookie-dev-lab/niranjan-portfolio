@@ -7,7 +7,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Schibsted+Grotesk:wght@400;500;600&family=Caveat:wght@500;600&family=Geist+Mono:wght@400;500&display=swap" />
-  <link rel="stylesheet" href="ui-kit.css" />
+  <meta name="robots" content="noindex" />
+  <link rel="stylesheet" href="../assets/css/tokens.css" />
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
   <style>
     /* Page layout for the kit itself only */
     body { background: var(--paper); }
@@ -18,7 +21,7 @@
     .kit section { display: grid; gap: 18px; }
     .kit__note { color: var(--muted); font-size: 15px; max-width: 70ch; }
     .stage { border-radius: var(--radius); padding: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; background: var(--card); box-shadow: 0 1px 0 var(--rule); }
-    .stage--film { background: linear-gradient(120deg,#f4c6e6,#b9a6ff 40%,#8fe3e0 70%,#f6b6c8); }
+    .stage--film { background: var(--film); }
     .stage--col { display: grid; align-items: start; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
     .spec { display: grid; gap: 6px; }
     .spec code { font: 400 12.5px/1.4 var(--mono); color: var(--muted); }
@@ -30,14 +33,14 @@
     .demo-stack { position: relative; width: min(380px, 100%); }
     .demo-stack .stack { margin-top: 12px; }
   </style>
-  <script src="ui.js" defer></script>
+  <script src="../assets/js/ui.js" defer></script>
 </head>
 <body>
   <main class="kit">
     <header>
       <p class="label">Niranjan Reddy · design system</p>
       <h1>UI kit</h1>
-      <p class="kit__intro">Every control on the site comes from here, so it looks and moves the same everywhere. The styles are in <code>ui-kit.css</code> and the behaviours are in <code>ui.js</code>. Hover, click and Tab through each one.</p>
+      <p class="kit__intro">Every control on the site comes from here, so it looks and moves the same everywhere. Tokens are in <code>assets/css/tokens.css</code>, styles in <code>assets/css/components.css</code> and behaviours in <code>assets/js/ui.js</code>. Hover, click and Tab through each one.</p>
     </header>
 
     <section>
@@ -61,7 +64,7 @@
       <h2>Type</h2>
       <p style="font:700 48px/1 var(--display);letter-spacing:-.035em">Bricolage Grotesque, display</p>
       <p style="font:400 17px/1.6 var(--body)">Schibsted Grotesk, body and controls. 17px body, 15px controls.</p>
-      <p style="font:600 28px/1 var(--hand)">Caveat, the pen's notes</p>
+      <p style="font:600 28px/1 var(--hand)">Caveat, handwritten notes</p>
       <p class="label">Geist Mono, labels and meta</p>
     </section>
 
