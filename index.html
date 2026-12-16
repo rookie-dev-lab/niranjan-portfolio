@@ -48,43 +48,55 @@
 @media (prefers-reduced-motion:no-preference) {
   .ui-header { transition:transform 200ms ease-out }
 }
-footer#contact { width:min(83.333%,1200px); border-radius:14px; padding:clamp(28px,4vw,56px) 16px 16px }
-footer .social { margin:40px 0; gap:12px }
-footer .social a { border-radius:8px; padding:14px }
-footer .bottom { margin-top:16px; padding-top:0; border:0; gap:8px }
-footer .message { width:min(42%,440px); border-radius:14px }
-@media(max-width:1247px) { footer#contact { width:min(1200px,100% - 32px) } }
-@media(max-width:960px) { footer .message { width:min(100%,450px) } }
+footer.canvas-end {
+  box-sizing:border-box; container-type:inline-size; margin:0 auto 24px; width:min(83.333%,1200px);
+  border-radius:14px; padding:clamp(20px,3.5vw,52px); color:#fafafa;
+  background:radial-gradient(circle,#ffffff12 .85px,transparent 1px) 0 0/18px 18px,#101014;
+  font:500 14px/1.5 "Schibsted Grotesk",sans-serif
+}
+.canvas-end a { color:inherit; text-decoration:none }
+.end-tools,.end-role,.end-up,.end-links,.end-links a,.end-row,.end-note .address { display:flex; align-items:center; gap:10px }
+.end-tools,.end-row,.end-note .address { justify-content:space-between }
+.end-role { font:500 12px/1.4 "JetBrains Mono",monospace; letter-spacing:.06em; text-transform:uppercase }
+.end-role i { display:block; width:9px; height:9px; background:#8994ff; border-radius:2px }
+.end-up { min-height:44px }
+.end-up span,.end-cv span { font-size:18px }
+.canvas-end .end-name {
+  position:relative; margin:5cqw 0 7cqw; padding:1.4cqw 0 2cqw; text-align:center;
+  font:700 13.1cqw/1 "Bricolage Grotesque",sans-serif; letter-spacing:-.065em;
+  white-space:nowrap; color:#fafafa; border:1px solid #838dff99
+}
+.end-name::before,.end-name::after { content:""; position:absolute; left:-4px; top:-4px; width:7px; height:7px; background:#fafafa; box-shadow:calc(100cqw - 2px) 0 #fafafa }
+.end-name::after { top:auto; bottom:-4px }
+.canvas-end .end-note { position:relative; box-sizing:border-box; width:min(410px,100% - 40px); margin:0 0 0 40px; padding:16px; border:1px solid #35353e; border-radius:14px; background:#1b1b21 }
+.end-pin { position:absolute; left:-42px; top:0; display:grid; place-items:center; width:32px; height:32px; border-radius:50% 50% 50% 0; background:#4453ef; color:white; font-weight:600 }
+.end-note p { margin:0 0 14px; color:#e3e3eb }
+.canvas-end .address { padding:0; margin:0; border:0; gap:4px }
+.canvas-end .address button { border:0; background:none; padding:0; color:#bac0ff; font:500 13px/1.5 "Schibsted Grotesk",sans-serif; cursor:pointer; text-align:left; overflow-wrap:anywhere; min-width:0 }
+.canvas-end .address a { display:grid; place-items:center; flex:none; width:36px; height:36px; background:#959fff; color:#101014; border-radius:50%; font-size:20px }
+.end-note [role=status] { font:11px monospace; color:#bac0ff }
+.end-links { gap:4px }
+.end-links a { justify-content:center; min-width:44px; height:44px; border-radius:8px }
+.end-links svg { width:20px; height:20px; fill:currentColor }
+.end-links a:hover { background:#34343d }
+.end-links .end-cv { background:#fafafa; color:#15151a; padding:0 16px; margin-left:12px }
+.end-links .end-cv:hover { background:#dbe0ff }
+.end-up:hover,.end-note button:hover { text-decoration:underline }
+.canvas-end :focus-visible { outline:2px solid #a4afff; outline-offset:3px }
+@media(max-width:1247px) { footer.canvas-end { width:min(1200px,100% - 32px) } }
+@media(max-width:900px) {
+  .end-row { flex-direction:column; align-items:flex-start; gap:24px }
+  .end-links { margin-left:34px }
+}
 @media(max-width:640px) {
-  footer#contact { width:calc(100% - 24px); margin-bottom:12px }
-  footer .social { gap:12px 6px; margin:28px 0 }
-  footer .social a { padding:12px 6px }
-  footer .bottom { text-align:center }
-}
-@media(max-width:380px) { footer .social { grid-template-columns:1fr } }
-.footer-nav {
-  display:flex; align-items:center; justify-content:space-between; gap:12px;
-  padding-top:16px; border-top:1px solid #ffffff26;
-}
-.footer-brand,.footer-top,.footer-nav nav a,.footer-brand b {
-  display:flex; align-items:center; justify-content:center; color:#fafafa; text-decoration:none;
-}
-.footer-brand { gap:10px; font-size:14px; font-weight:600 }
-.footer-brand b,.footer-top { height:40px; background:#fafafa; color:#18181d; border-radius:8px }
-.footer-brand b { width:40px; font-size:14px }
-.footer-top { padding:0 18px; font:500 14px/1 "Schibsted Grotesk",sans-serif }
-.footer-nav nav { display:flex; gap:clamp(0px,1.4vw,20px) }
-.footer-nav nav a { width:80px; height:32px; font:500 12px/1 "JetBrains Mono",monospace; text-transform:uppercase; letter-spacing:.06em; color:#d4d4d8 }
-.footer-nav nav a:is(:hover,:focus-visible) { outline:1px solid #959fff; color:white }
-.footer-top:hover,.footer-brand:hover b { background:#dedfff }
-@media(max-width:960px) {
-  .footer-nav { flex-wrap:wrap }
-  .footer-nav nav { order:3; width:100%; gap:0 }
-  .footer-nav nav a { flex:1; width:auto; height:44px; font-size:11px }
-}
-@media(max-width:640px) {
-  .footer-brand { font-size:0; gap:0 }
-  .footer-top { padding:0 14px }
+  footer.canvas-end { width:calc(100% - 24px); padding:16px; margin-bottom:12px }
+  .end-tools,.end-role { gap:6px; font-size:10px; letter-spacing:0 }
+  .end-up { font-size:12px }
+  .canvas-end .end-name { margin:26px 0 36px; white-space:normal; font-size:23cqw; line-height:.92; padding:4cqw 0 6cqw }
+  .canvas-end .end-note { width:100%; margin:0; padding:18px 12px 12px }
+  .end-pin { left:12px; top:-20px; width:28px; height:28px }
+  .end-links { margin:0; width:100%; gap:0; flex-wrap:wrap }
+  .end-links .end-cv { margin-left:auto; font-size:12px; padding:0 10px }
 }
 </style>
 </head>
@@ -205,28 +217,29 @@ footer .message { width:min(42%,440px); border-radius:14px }
     </aside>
   </section>
 </main>
-<footer id="contact">
-  <div class="section-head">
-    <div><small>CONTACT</small><h2>Got an AI product<br><span>that needs taste?</span></h2></div>
-    <div class="message">
-      <strong><span class="ui-avatar ui-avatar--owner">N</span> Niranjan</strong> <small>JUST NOW</small>
-      <p>Open for product design roles and freelance work. Reply here, I read every message.</p>
-      <div class="address"><button>niranjanuiuxdesigner@gmail.com</button><a href="mailto:niranjanuiuxdesigner@gmail.com" aria-label="Send email">↑</a></div>
-      <small role="status">CLICK THE ADDRESS TO COPY IT</small>
+<footer id="contact" class="canvas-end" aria-label="Contact Niranjan Reddy">
+  <div class="end-tools">
+    <span class="end-role"><i aria-hidden="true"></i>AI Product Designer</span>
+    <a href="#home" class="end-up">Back to top <span aria-hidden="true">↑</span></a>
+  </div>
+  <h2 class="end-name">Niranjan Reddy</h2>
+  <div class="end-row">
+    <div class="message end-note">
+      <span class="end-pin" aria-hidden="true">N</span>
+      <p>I use AI to explore ideas and build prototypes. I refine the details by hand.</p>
+      <div class="address">
+        <button type="button" aria-label="Copy email address" title="Copy email address" data-copy="niranjanuiuxdesigner@gmail.com">niranjanuiuxdesigner@gmail.com</button>
+        <a href="mailto:niranjanuiuxdesigner@gmail.com" aria-label="Email Niranjan Reddy" title="Send email">↑</a>
+      </div>
+      <span role="status"></span>
+    </div>
+    <div class="end-links">
+      <a href="https://www.linkedin.com/in/niranjan-reddy-67296a153/" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8h4.4v14H2zM4.2 1a2.55 2.55 0 1 1 0 5.1 2.55 2.55 0 0 1 0-5.1M9 8h4.2v1.9C14 8.5 15.4 7.6 17.5 7.6c4 0 5 2.5 5 6.4v8h-4.4v-7.2c0-1.9-.3-3.4-2.2-3.4-2 0-2.5 1.6-2.5 3.4V22H9z"/></svg></a>
+      <a href="https://www.behance.net/NiranjanUI" aria-label="Behance" title="Behance"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M0 5h6.7c5 0 6 5.5 2.6 7 4.1 1.3 3.1 7.5-2.4 7.5H0zm3 2.5v3.3h3.1c2.6 0 2.6-3.3 0-3.3zm0 5.6V17h3.5c2.9 0 2.9-3.9 0-3.9zM15 5h7v2h-7zm9 10h-8.2c.2 3.2 4.1 3.3 5.1 1.6h2.8c-1.6 5.4-10.8 4.1-10.8-2.4 0-7.6 11.5-7.7 11.1.8zm-8.1-1.9h5.2c-.3-3.3-4.9-3.3-5.2 0z"/></svg></a>
+      <a href="https://niranjanreddy.artstation.com/" aria-label="ArtStation" title="ArtStation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M0 16h15l3 5H4q-1 0-1.6-1zM3 14l5-9 5.4 9zm7-11h5q1 0 1.6 1L24 17l-2.5 4.2z"/></svg></a>
+      <a class="end-cv" href="assets/Niranjan-Reddy-CV.pdf" download>Download CV <span aria-hidden="true">↓</span></a>
     </div>
   </div>
-  <div class="social"><div><small># linkedin</small><a href="https://www.linkedin.com/in/niranjan-reddy-67296a153/" >Niranjan Reddy <span>↗</span></a></div><div><small># behance</small><a href="https://www.behance.net/NiranjanUI" >@NiranjanUI <span>↗</span></a></div><div><small># artstation</small><a href="https://niranjanreddy.artstation.com/" >@niranjanreddy <span>↗</span></a></div><div><small># cv</small><a href="assets/Niranjan-Reddy-CV.pdf" download>Download PDF <span>↓</span></a></div></div>
-  <div class="footer-nav">
-    <a class="footer-brand t-label-s" href="#home"><b>NR</b>Niranjan Reddy</a>
-    <nav aria-label="Footer">
-      <a class="t-mono-eyebrow" href="#work">Work</a>
-      <a class="t-mono-eyebrow" href="#labs">Labs</a>
-      <a class="t-mono-eyebrow" href="#about">About</a>
-      <a class="t-mono-eyebrow" href="#contact">Contact</a>
-    </nav>
-    <a class="footer-top" href="#home">Back to top ↑</a>
-  </div>
-  <div class="bottom"><small>© 2026 NIRANJAN REDDY · DESIGNED IN FIGMA, BUILT IN CODE</small><small>🟢 MANGALORE · INDIA</small></div>
 </footer>
 <script>
 {
