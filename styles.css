@@ -415,9 +415,68 @@
 }
 
 .ui-menu-item {
+  position: relative;
+  flex: none;
   width: 80px;
-  min-height: 32px;
+  height: 32px;
   padding: var(--space-8) 0;
+  color: var(--color-text-secondary);
+}
+
+.ui-menu-item[aria-current] {
+  color: var(--color-text-primary);
+}
+
+.ui-menu-item[aria-current]::after {
+  content: "";
+  position: absolute;
+  inset: auto 10px 0;
+  height: 2px;
+  background: var(--color-accent-default);
+}
+
+/* Figma Menu item · selection frame and measurement tag */
+.ui-selection {
+  display: none;
+  pointer-events: none;
+  position: absolute;
+  top: 36px;
+  left: 19px;
+  width: 42px;
+  padding: 1px 0;
+  text-align: center;
+  color: var(--color-action-on-primary);
+  background: var(--color-accent-default);
+  border-radius: 2px;
+}
+
+.ui-selection::before {
+  content: "";
+  position: absolute;
+  top: -38px;
+  left: -21px;
+  width: 4px;
+  height: 4px;
+  background: white;
+  --edge: var(--color-accent-default);
+  box-shadow: 0 0 0 1px var(--edge),
+    80px 0 white, 80px 0 0 1px var(--edge),
+    0 32px white, 0 32px 0 1px var(--edge),
+    80px 32px white, 80px 32px 0 1px var(--edge);
+}
+
+.ui-menu-item:is(:hover, :focus-visible) {
+  color: var(--color-text-primary);
+  outline: 1px solid var(--color-accent-default);
+}
+
+.ui-menu-item:is(:hover, :focus-visible) .ui-selection {
+  display: block;
+  z-index: 1;
+}
+
+.ui-menu-item[aria-current]:is(:hover, :focus-visible)::after {
+  display: none;
 }
 
 .ui-avatar {
@@ -476,8 +535,6 @@ small { display:block; font:10px/1.5 var(--typography-font-mono); color:var(--co
 .actions .button { margin-left:12px; height:40px; font-size:14px }
 .visitor { background:#08804a; color:white; margin-left:-6px; border:2px solid white }
 nav { gap:clamp(0px,1.4vw,20px) }
-nav a { color:var(--color-text-secondary) }
-nav [aria-current],nav a:hover { color:var(--color-text-primary); box-shadow:inset 0 -2px var(--color-accent-default) }
 .toggle { display:none }
 .section-head,.bottom,.board-title { justify-content:space-between }
 .section-head { align-items:flex-start }
@@ -606,7 +663,7 @@ footer h2 { margin-top:28px; font-size:7.35cqw }
   .toggle { display:block; order:3; padding:8px }
   .actions { margin-left:auto; margin-right:12px }
   nav { display:none; position:absolute; inset:100% 0 auto; background:white; padding:12px; border-radius:12px; box-shadow:0 6px 16px #18181d10 }
-  nav.open { display:flex; flex-wrap:wrap; justify-content:center }
+  nav.open { row-gap:22px; display:flex; flex-wrap:wrap; justify-content:center }
   .cards { grid-template-columns:1fr 1fr }
   .belief { grid-column:1/-1 }
   footer .section-head { display:block }
