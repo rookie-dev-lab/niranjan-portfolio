@@ -88,9 +88,17 @@
 .mobile-menu a:hover, .mobile-menu a.is-active { background: var(--bg-subtle); color: var(--text-primary); }
 @keyframes menu-in { from { opacity: 0; transform: translateY(-6px) scale(0.98); } }
 
-/* Below 1248px the fixed 80px menu items and the avatar name tags no longer
-   fit side by side, so the header switches to the menu button */
+/* Narrow desktops (961–1247px): keep the menu and avatars. The menu centres in
+   the space between the name and the avatars, with a tighter gap, so the 80px
+   items and the name tags still fit. Menu button from 999px down. */
 @media (max-width: 1247px) {
+  .site-header { grid-template-columns: auto 1fr auto; }
+  .menu { gap: 4px; justify-self: center; }
+}
+@media (max-width: 1120px) {
+  .identity__name { display: none; } /* NR tile only, to make room */
+}
+@media (max-width: 999px) {
   .site-header { grid-template-columns: 1fr auto; padding: 12px 12px 12px 16px; height: 64px; --header-h: 64px; }
   .menu, .avatars, .play-btn { display: none; }
   .menu-toggle { display: grid; }
