@@ -674,10 +674,35 @@ footer h2 { margin-top:28px; font-size:7.35cqw }
   .section-head>p { font-size:14px; margin-top:8px }
 }
 @media(max-width:740px) {
-  .ui-header { margin:12px auto 0; padding:8px; min-height:56px }
-  .actions .ui-avatar { display:none }
-  .actions { margin-right:0 }
-  .actions .button { font-size:12px; padding:0 8px; margin-left:4px }
+  .ui-header { width:calc(100% - 24px); margin:12px auto 0; padding:6px 8px 6px 10px; min-height:58px }
+  .ui-header .actions { display:none }
+  .identity { font-size:14px; gap:10px }
+  .identity b { width:36px; height:36px; font-size:12px; border-radius:9px }
+  /* Keep the button's Menu/Close text accessible. */
+  .ui-header .toggle {
+    display:grid; place-content:center; gap:5px; width:44px; height:44px;
+    font-size:0; line-height:0; border:0; border-radius:10px; background:transparent;
+    position:relative; color:#18181d;
+  }
+  .toggle::before,.toggle::after {
+    content:""; position:absolute; left:12px; top:21px; width:20px; height:2px;
+    border-radius:2px; background:currentColor; transform:translateY(-3px)
+  }
+  .toggle::after { transform:translateY(3px) }
+  .toggle[aria-expanded=true] { background:#f3f3f5 }
+  .toggle[aria-expanded=true]::before { transform:rotate(45deg) }
+  .toggle[aria-expanded=true]::after { transform:rotate(-45deg) }
+  .ui-header nav.open { top:calc(100% + 6px); display:grid; grid-template-columns:1fr; gap:4px; padding:8px }
+  .ui-header nav .ui-menu-item {
+    width:100%; height:46px; padding:0 14px; justify-content:flex-start;
+    border-radius:8px; font:500 15px/1 "Schibsted Grotesk",sans-serif;
+    text-transform:none; letter-spacing:normal
+  }
+  .ui-header nav .ui-selection,.ui-header nav .ui-menu-item::after { display:none }
+  .ui-header nav .ui-menu-item[aria-current] { background:#f3f3f5; color:#303fc6 }
+  .ui-header nav a[href="#contact"] { background:#18181d; color:white; justify-content:center }
+  .ui-header nav a[href="#contact"]::before { content:"Get in touch →"; font-size:15px }
+  .ui-header nav a.ui-menu-item[href="#contact"] { font-size:0 }
   .hero { aspect-ratio:1.1 }
   .hero img { width:66%; left:17% }
   .note { top:22%; left:40%; font-size:4cqw }
