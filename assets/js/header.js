@@ -15,7 +15,13 @@ export function initHeader () {
 
   // visitor name
   const name = document.querySelector('[data-visitor-name]')
-  if (name) name.textContent = `Anonymous ${ANIMALS[Math.floor(Math.random() * ANIMALS.length)]} (you)`
+  if (name) {
+    // "Anonymous " hides on narrow desktops so the tag never covers the menu
+    const anon = document.createElement('span')
+    anon.className = 'name-tag__anon'
+    anon.textContent = 'Anonymous '
+    name.replaceChildren(anon, `${ANIMALS[Math.floor(Math.random() * ANIMALS.length)]} (you)`)
+  }
 
   // smooth anchors
   document.addEventListener('click', (e) => {

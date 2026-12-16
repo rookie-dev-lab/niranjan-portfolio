@@ -47,6 +47,10 @@
 
 .header__right { display: flex; align-items: center; gap: 12px; justify-self: end; }
 .avatars { display: flex; align-items: center; }
+/* Visitor name tag opens to the left of the avatar so it stays inside the header */
+.avatars .name-tag { top: 50%; left: auto; right: calc(100% + 8px); transform: translate(4px, -50%); }
+.avatars .avatar:hover .name-tag, .avatars .avatar:focus-visible .name-tag { transform: translate(0, -50%); }
+@media (max-width: 1180px) { .name-tag__anon { display: none; } }
 
 .menu-toggle { display: none; width: 40px; height: 40px; border-radius: 8px; place-items: center; }
 .menu-toggle:hover { background: var(--bg-muted); }

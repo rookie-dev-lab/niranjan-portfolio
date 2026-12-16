@@ -44,14 +44,16 @@ export function initSelect () {
   function place () {
     if (!active) return
     const r = active.getBoundingClientRect()
-    const pad = 4
+    const inside = active.dataset.selectTag === 'in' // header menu: tag sits on the box's top edge (UI Kit option C)
+    const pad = inside ? 0 : 4
     overlay.style.transform = `translate3d(${r.left - pad}px, ${r.top - pad}px, 0)`
     overlay.style.width = `${r.width + pad * 2}px`
     overlay.style.height = `${r.height + pad * 2}px`
     const w = Math.round(r.width), h = Math.round(r.height)
     const v = active.dataset.select
     tag.textContent = v === '' ? `${w} × ${h}` : v === 'text' ? `Text · ${w} × ${h}` : v
-    overlay.classList.toggle('tag-top', v !== '' && v !== 'text')
+    overlay.classList.toggle('tag-top', !inside && v !== '' && v !== 'text')
+    overlay.classList.toggle('tag-in', inside)
 
     const toSel = active.dataset.redlineTo
     if (toSel && red) {
