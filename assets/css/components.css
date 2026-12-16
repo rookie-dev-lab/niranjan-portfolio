@@ -185,7 +185,12 @@
 }
 .sel-overlay.tag-top .sel-overlay__tag { top: auto; bottom: calc(100% + 8px); left: 0; transform: none; }
 /* Option C (UI Kit v2 header): tag centred on the top edge, stays inside the header */
-.sel-overlay.tag-in .sel-overlay__tag { top: 0; transform: translate(-50%, -50%); padding: 1px 4px; border-radius: 2px; font-size: calc(var(--mono-micro) * 0.8); line-height: 1.25; } /* 8px = Figma Mono/Micro */
+.sel-overlay.tag-in .sel-overlay__tag { top: 0; transform: translate(-50%, -50%); padding: 1px 3px; border-radius: 2px; font-size: calc(var(--mono-micro) * 0.8); line-height: 1.25; letter-spacing: 0.02em; } /* 8px = Figma Mono/Micro */
+.sel-overlay.tag-in .sel-overlay__box i { width: 6px; height: 6px; }
+.sel-overlay.tag-in .sel-overlay__box i:nth-child(1) { left: -3px; top: -3px; }
+.sel-overlay.tag-in .sel-overlay__box i:nth-child(2) { right: -3px; top: -3px; }
+.sel-overlay.tag-in .sel-overlay__box i:nth-child(3) { left: -3px; bottom: -3px; }
+.sel-overlay.tag-in .sel-overlay__box i:nth-child(4) { right: -3px; bottom: -3px; }
 
 .redline-overlay {
   position: fixed; left: 0; top: 0; z-index: 59; height: 10px;
