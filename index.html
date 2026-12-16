@@ -98,6 +98,20 @@ footer.canvas-end {
   .end-links { margin:0; width:100%; gap:0; flex-wrap:wrap }
   .end-links .end-cv { margin-left:auto; font-size:12px; padding:0 10px }
 }
+.end-meta {
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px 32px;
+  margin-top:clamp(28px,4vw,48px); padding-top:clamp(22px,3vw,40px);
+  border-top:1px solid #ffffff1f; color:#a6a6ae; text-transform:uppercase;
+  font:500 11px/1.65 "JetBrains Mono",monospace; letter-spacing:.035em;
+}
+.end-location { display:inline-flex; align-items:center; gap:8px; white-space:nowrap }
+.end-location::before {
+  content:""; width:10px; height:10px; border-radius:50%;
+  background:linear-gradient(#56f64d,#00ad18 65%,#008410)
+}
+@media(max-width:760px) {
+  .end-meta { flex-direction:column; text-align:center; font-size:10px; text-wrap:balance }
+}
 </style>
 </head>
 <body class="ui-background" id="home">
@@ -239,6 +253,10 @@ footer.canvas-end {
       <a href="https://niranjanreddy.artstation.com/" aria-label="ArtStation" title="ArtStation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M0 16h15l3 5H4q-1 0-1.6-1zM3 14l5-9 5.4 9zm7-11h5q1 0 1.6 1L24 17l-2.5 4.2z"/></svg></a>
       <a class="end-cv" href="assets/Niranjan-Reddy-CV.pdf" download>Download CV <span aria-hidden="true">↓</span></a>
     </div>
+  </div>
+  <div class="end-meta">
+    <span>© 2026 Niranjan Reddy · Designed in Figma, built in code</span>
+    <span class="end-location">Mangalore · India</span>
   </div>
 </footer>
 <script>
