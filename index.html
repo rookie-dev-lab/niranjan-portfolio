@@ -40,6 +40,14 @@
   .ui-header .actions, .ui-header nav .ui-menu-item[href="#contact"] { display:none }
   .ui-header .menu-cta { display:flex; justify-content:center; margin-top:8px; height:44px; border-radius:8px; font-size:14px }
 }
+@media (min-width:1248px) {
+  .ui-header { position:fixed; inset:24px 0 auto; margin:0 auto; z-index:50 }
+  html { scroll-padding-top:112px }
+}
+.ui-header.is-hidden { transform:translateY(calc(-100% - 36px)) }
+@media (prefers-reduced-motion:no-preference) {
+  .ui-header { transition:transform 200ms ease-out }
+}
 </style>
 </head>
 <body class="ui-background" id="home">
@@ -175,6 +183,33 @@
 </footer>
 <script>
 {
+  const header = document.querySelector('.ui-header');
+  let previousY = window.scrollY;
+  let travel = 0;
+  function showHeader() {
+    travel = 0;
+    header.classList.remove('is-hidden');
+  }
+  function trackHeader(y) {
+    const delta = y - previousY;
+    previousY = y;
+    if (y <= 100 || header.querySelector('details[open], [aria-expanded="true"], :focus-visible')) {
+      showHeader();
+      return;
+    }
+    if (delta * travel < 0) travel = 0;
+    travel += delta;
+    if (travel <= -8) showHeader();
+    else if (travel >= 32) {
+      header.classList.add('is-hidden');
+      travel = 0;
+    }
+  }
+  header.addEventListener('focusin', showHeader);
+  window.addEventListener('scroll', () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    trackHeader(Math.max(0, Math.min(window.scrollY, max)));
+  }, { passive:true });
   const people = document.querySelector('details.avatars');
   document.addEventListener('click', event => {
     if (!people.contains(event.target)) people.open = false;
