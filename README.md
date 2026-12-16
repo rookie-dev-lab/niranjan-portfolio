@@ -1,21 +1,9 @@
-# Niranjan Reddy — portfolio foundations
+# Niranjan Reddy — Portfolio
 
-Static HTML, one stylesheet and one JavaScript module. No build step.
-No pages, animation or interactive behavior yet.
+Static HTML, CSS and JavaScript. No build step. Serve the repository root with a static server, for example `python3 -m http.server 8000`.
 
-[Design source](https://www.figma.com/design/CAeKJKEzHc9yAmgtDuXpdA/Portfolio?node-id=138-1228)
+[Home design](https://www.figma.com/design/CAeKJKEzHc9yAmgtDuXpdA/Portfolio?node-id=138-1229)
 
-## Editing
+Keep all CSS in styles.css in this order: Figma variables, text styles, reusable UI kit, then rules grouped by page. Keep all scripts in main.js. Use new branches from dev for major changes and merge back into dev after testing.
 
-Keep all styles in styles.css in this order.
-
-1. Figma variables. Light is the default. Set data-theme="dark" on the document root to select dark colors. Edit primitives before changing semantic aliases.
-2. Text classes. Display/XL maps to .t-display-xl. Load Bricolage Grotesque, Schibsted Grotesk, JetBrains Mono and Caveat when building the first page.
-3. Shared UI kit. Add reusable component styles here, including new components. Combine .ui-avatar with .ui-avatar--owner and .t-label-s for the owner initial.
-4. Page-specific styles. Group rules under a named comment per page.
-
-Keep all authored scripts in main.js. When 3D is needed, dynamically import a pinned Three.js version from this module. Keep the initial page static until motion is requested.
-
-## Git workflow
-
-Start substantial changes on a new branch from current dev. Test there, push the branch, then merge into dev. Leave main and backup branches untouched.
+The first process board is HTML. Steps 2–4 use static Figma exports in assets/step-1.png through step-3.png. Project titles are previews pending case studies. Fonts load from Google Fonts. No animation or 3D runtime.
