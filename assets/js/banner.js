@@ -3,7 +3,7 @@
    Scroll progress (0 → 1) becomes a "screen position" 0 → 2 with holds:
      hold 1 · move to 2 · hold 2 · move to 3 · hold 3
    The avatar glides between Figma positions, does one full turn per move,
-   puts on specs (screen 2) and gets AI props (screen 3). Text lines leave
+   smiles (screen 2) and gets AI props (screen 3). Glasses stay on throughout. Text lines leave
    upward and the next lines rise in through masks.
    ========================================================================== */
 import { scroll } from './smooth.js'
