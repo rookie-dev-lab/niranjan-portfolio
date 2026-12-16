@@ -48,6 +48,44 @@
 @media (prefers-reduced-motion:no-preference) {
   .ui-header { transition:transform 200ms ease-out }
 }
+footer#contact { width:min(83.333%,1200px); border-radius:14px; padding:clamp(28px,4vw,56px) 16px 16px }
+footer .social { margin:40px 0; gap:12px }
+footer .social a { border-radius:8px; padding:14px }
+footer .bottom { margin-top:16px; padding-top:0; border:0; gap:8px }
+footer .message { width:min(42%,440px); border-radius:14px }
+@media(max-width:1247px) { footer#contact { width:min(1200px,100% - 32px) } }
+@media(max-width:960px) { footer .message { width:min(100%,450px) } }
+@media(max-width:640px) {
+  footer#contact { width:calc(100% - 24px); margin-bottom:12px }
+  footer .social { gap:12px 6px; margin:28px 0 }
+  footer .social a { padding:12px 6px }
+  footer .bottom { text-align:center }
+}
+@media(max-width:380px) { footer .social { grid-template-columns:1fr } }
+.footer-nav {
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding-top:16px; border-top:1px solid #ffffff26;
+}
+.footer-brand,.footer-top,.footer-nav nav a,.footer-brand b {
+  display:flex; align-items:center; justify-content:center; color:#fafafa; text-decoration:none;
+}
+.footer-brand { gap:10px; font-size:14px; font-weight:600 }
+.footer-brand b,.footer-top { height:40px; background:#fafafa; color:#18181d; border-radius:8px }
+.footer-brand b { width:40px; font-size:14px }
+.footer-top { padding:0 18px; font:500 14px/1 "Schibsted Grotesk",sans-serif }
+.footer-nav nav { display:flex; gap:clamp(0px,1.4vw,20px) }
+.footer-nav nav a { width:80px; height:32px; font:500 12px/1 "JetBrains Mono",monospace; text-transform:uppercase; letter-spacing:.06em; color:#d4d4d8 }
+.footer-nav nav a:is(:hover,:focus-visible) { outline:1px solid #959fff; color:white }
+.footer-top:hover,.footer-brand:hover b { background:#dedfff }
+@media(max-width:960px) {
+  .footer-nav { flex-wrap:wrap }
+  .footer-nav nav { order:3; width:100%; gap:0 }
+  .footer-nav nav a { flex:1; width:auto; height:44px; font-size:11px }
+}
+@media(max-width:640px) {
+  .footer-brand { font-size:0; gap:0 }
+  .footer-top { padding:0 14px }
+}
 </style>
 </head>
 <body class="ui-background" id="home">
@@ -178,8 +216,17 @@
     </div>
   </div>
   <div class="social"><div><small># linkedin</small><a href="https://www.linkedin.com/in/niranjan-reddy-67296a153/" >Niranjan Reddy <span>↗</span></a></div><div><small># behance</small><a href="https://www.behance.net/NiranjanUI" >@NiranjanUI <span>↗</span></a></div><div><small># artstation</small><a href="https://niranjanreddy.artstation.com/" >@niranjanreddy <span>↗</span></a></div><div><small># cv</small><a href="assets/Niranjan-Reddy-CV.pdf" download>Download PDF <span>↓</span></a></div></div>
-  <div class="signature t-display-footer">Niranjan Reddy</div>
-  <div class="bottom"><small>© 2026 NIRANJAN REDDY · DESIGNED IN FIGMA, BUILT IN CODE</small><small>🟢 MANGALORE · INDIA</small><a href="#home">Back to top ↗</a></div>
+  <div class="footer-nav">
+    <a class="footer-brand t-label-s" href="#home"><b>NR</b>Niranjan Reddy</a>
+    <nav aria-label="Footer">
+      <a class="t-mono-eyebrow" href="#work">Work</a>
+      <a class="t-mono-eyebrow" href="#labs">Labs</a>
+      <a class="t-mono-eyebrow" href="#about">About</a>
+      <a class="t-mono-eyebrow" href="#contact">Contact</a>
+    </nav>
+    <a class="footer-top" href="#home">Back to top ↑</a>
+  </div>
+  <div class="bottom"><small>© 2026 NIRANJAN REDDY · DESIGNED IN FIGMA, BUILT IN CODE</small><small>🟢 MANGALORE · INDIA</small></div>
 </footer>
 <script>
 {
