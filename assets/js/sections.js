@@ -3,7 +3,7 @@
    ========================================================================== */
 import { scroll } from './smooth.js'
 
-// ---- 05 Labs: Base / Specs / AI ----------------------------------------------
+// ---- 05 Labs: Base / Smile / AI ----------------------------------------------
 export function initLabs ({ reduced }) {
   const sw = document.querySelector('[data-look-switch]')
   if (!sw) return

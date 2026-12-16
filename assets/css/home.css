@@ -26,7 +26,9 @@
 }
 .banner__canvas { width: 100%; height: 100%; opacity: 0; transition: opacity 600ms var(--ease-out); touch-action: pan-y; }
 .banner__canvas.is-ready { opacity: 1; }
-.banner__fallback { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
+.banner__fallback { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; transition: opacity 600ms var(--ease-out); }
+/* Render shows while the 3D model loads, then cross-fades to the live canvas */
+.banner__avatar:has(.banner__canvas.is-ready) .banner__fallback { opacity: 0; }
 .no-webgl .banner__fallback { opacity: 1; }
 .banner__avatar-hit {
   position: absolute; left: 22%; bottom: 0; width: 56%; height: 88%;
