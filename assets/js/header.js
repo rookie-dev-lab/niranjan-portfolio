@@ -1,10 +1,9 @@
 /* ==========================================================================
    header.js — smooth anchor links, current-section underline, mobile menu,
-   and a random animal for the visitor avatar ("Anonymous Otter (you)").
+   and the visitor avatar ("Anonymous (you)").
    ========================================================================== */
 import { scroll } from './smooth.js'
 
-const ANIMALS = ['Otter', 'Panda', 'Koala', 'Fox', 'Owl', 'Lynx', 'Quokka', 'Heron']
 
 export function initHeader () {
   const header = document.querySelector('[data-header]')
@@ -13,15 +12,6 @@ export function initHeader () {
   const sheet = document.querySelector('[data-mobile-menu]')
   const navLinks = [...document.querySelectorAll('[data-nav]')]
 
-  // visitor name
-  const name = document.querySelector('[data-visitor-name]')
-  if (name) {
-    // "Anonymous " hides on narrow desktops so the tag never covers the menu
-    const anon = document.createElement('span')
-    anon.className = 'name-tag__anon'
-    anon.textContent = 'Anonymous '
-    name.replaceChildren(anon, `${ANIMALS[Math.floor(Math.random() * ANIMALS.length)]} (you)`)
-  }
 
   // smooth anchors
   document.addEventListener('click', (e) => {
