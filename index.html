@@ -35,6 +35,11 @@
 .avatars li { gap:8px }
 .avatars li span { width:24px; height:24px }
 @media(max-width:740px) { .avatars { display:none } }
+.ui-header .menu-cta { display:none }
+@media (max-width:1247px) {
+  .ui-header .actions, .ui-header nav .ui-menu-item[href="#contact"] { display:none }
+  .ui-header .menu-cta { display:flex; justify-content:center; margin-top:8px; height:44px; border-radius:8px; font-size:14px }
+}
 </style>
 </head>
 <body class="ui-background" id="home">
@@ -46,6 +51,7 @@
     <a class="ui-menu-item t-mono-eyebrow" href="#labs">Labs<span class="ui-selection t-mono-micro" aria-hidden="true">80 × 32</span></a>
     <a class="ui-menu-item t-mono-eyebrow" href="#about">About<span class="ui-selection t-mono-micro" aria-hidden="true">80 × 32</span></a>
     <a class="ui-menu-item t-mono-eyebrow" href="#contact">Contact<span class="ui-selection t-mono-micro" aria-hidden="true">80 × 32</span></a>
+    <a class="button menu-cta" href="#contact">Get in touch →</a>
   </nav>
   <div class="actions"><details class="avatars">
       <summary aria-label="People on this page">
