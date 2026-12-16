@@ -56,25 +56,24 @@
     </a>
 
     <nav class="menu" aria-label="Sections">
-      <a class="menu__item is-active" href="#home" data-nav="home" data-select>Home</a>
-      <a class="menu__item" href="#work" data-nav="work" data-select>Work</a>
-      <a class="menu__item" href="#labs" data-nav="labs" data-select>Labs</a>
-      <a class="menu__item" href="#about" data-nav="about" data-select>About</a>
-      <a class="menu__item" href="#contact" data-nav="contact" data-select>Contact</a>
+      <a class="menu__item is-active" href="#home" data-nav="home" data-select data-select-tag="in">Home</a>
+      <a class="menu__item" href="#work" data-nav="work" data-select data-select-tag="in">Work</a>
+      <a class="menu__item" href="#labs" data-nav="labs" data-select data-select-tag="in">Labs</a>
+      <a class="menu__item" href="#about" data-nav="about" data-select data-select-tag="in">About</a>
+      <a class="menu__item" href="#contact" data-nav="contact" data-select data-select-tag="in">Contact</a>
     </nav>
 
     <div class="header__right">
-      <div class="avatars" aria-label="On this page: Niranjan and you">
-        <span class="avatar avatar--owner" tabindex="0">N<span class="name-tag name-tag--accent">Niranjan (owner)</span></span>
+      <div class="avatars" aria-label="On this page: you">
         <span class="avatar avatar--visitor" tabindex="0">
           <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="#fff" d="M8 8.4c1.9 0 3.4 1.25 3.4 2.8S9.9 14 8 14s-3.4-1.25-3.4-2.8S6.1 8.4 8 8.4Z"/><circle cx="3.5" cy="8.5" r="1.5" fill="#fff"/><circle cx="6.5" cy="5.5" r="1.5" fill="#fff"/><circle cx="9.5" cy="5.5" r="1.5" fill="#fff"/><circle cx="12.5" cy="8.5" r="1.5" fill="#fff"/></svg>
-          <span class="name-tag name-tag--success" data-visitor-name>Anonymous Otter (you)</span>
+          <span class="name-tag name-tag--success" data-visitor-name><span class="name-tag__anon">Anonymous </span>Otter (you)</span>
         </span>
       </div>
-      <button class="play-btn" type="button" data-toast="Intro film coming soon" aria-label="Play intro film (coming soon)">
+      <button class="play-btn" type="button" hidden data-toast="Intro film coming soon" aria-label="Play intro film (coming soon)">
         <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 3l14 9-14 9V3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
       </button>
-      <a class="btn btn--primary btn--sm header__cta" href="#contact">Get in touch <span aria-hidden="true">→</span></a>
+      <a class="btn btn--primary btn--sm header__cta" href="#contact">Get in touch <span class="btn__icon" aria-hidden="true">→</span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
         <span class="sr-only">Menu</span><span class="menu-toggle__bars" aria-hidden="true"></span>
       </button>
@@ -439,8 +438,8 @@
             </ul>
           </div>
           <div class="about__actions" data-reveal>
-            <a class="btn btn--primary" href="assets/Niranjan-Reddy-CV.pdf" download data-select>Download CV <span aria-hidden="true">↓</span></a>
-            <a class="btn btn--secondary" href="https://www.linkedin.com/in/niranjan-reddy-67296a153/" target="_blank" rel="noopener" data-select>LinkedIn <span aria-hidden="true">↗</span></a>
+            <a class="btn btn--primary" href="assets/Niranjan-Reddy-CV.pdf" download data-select>Download CV <span class="btn__icon btn__icon--down" aria-hidden="true">↓</span></a>
+            <a class="btn btn--secondary" href="https://www.linkedin.com/in/niranjan-reddy-67296a153/" target="_blank" rel="noopener" data-select>LinkedIn <span class="btn__icon btn__icon--out" aria-hidden="true">↗</span></a>
           </div>
         </div>
 
@@ -522,7 +521,7 @@
       <div class="footer__bar">
         <p class="t-micro c-tertiary">© 2026 Niranjan Reddy · Designed in Figma, built in code</p>
         <p class="local-time t-micro c-secondary"><i class="local-time__dot" data-status-dot></i><span data-local-time>Mangalore · IST</span></p>
-        <a class="btn btn--secondary btn--sm" href="#home" data-to-top>Back to top <span aria-hidden="true">↑</span></a>
+        <a class="btn btn--secondary btn--sm" href="#home" data-to-top>Back to top <span class="btn__icon btn__icon--up" aria-hidden="true">↑</span></a>
       </div>
     </div>
   </footer>
