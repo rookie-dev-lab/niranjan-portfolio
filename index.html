@@ -10,6 +10,21 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..700&amp;family=Caveat:wght@400&amp;family=JetBrains+Mono:wght@400&amp;family=Schibsted+Grotesk:wght@400;500;600&amp;display=swap">
 <link rel="stylesheet" href="styles.css">
 <script type="module" src="main.js"></script>
+<style>
+.actions .ui-avatar { flex:0 0 28px; width:28px; height:28px; font:600 14px/1 "Schibsted Grotesk",sans-serif; color:white }
+.actions .visitor { margin-left:2px; border:0 }
+.actions > .ui-avatar { position:relative; cursor:default }
+.avatar-card {
+  position:absolute; top:calc(100% + 8px); left:50%; transform:translateX(-50%);
+  display:none; align-items:center; gap:8px; min-width:224px; box-sizing:border-box;
+  padding:16px; border-radius:12px; background:#1e1e1e; color:white;
+  font:500 12px/16px "Schibsted Grotesk",sans-serif; white-space:nowrap;
+  pointer-events:none; box-shadow:0 4px 12px #0002;
+}
+.actions .avatar-card .ui-avatar { flex-basis:24px; width:24px; height:24px; margin:0 }
+.actions > .ui-avatar:hover .avatar-card,
+.actions:not(:has(> .ui-avatar:hover)) > .ui-avatar:focus-visible .avatar-card { display:flex }
+</style>
 </head>
 <body class="ui-background" id="home">
 <header class="ui-header">
@@ -22,7 +37,7 @@
     <a class="ui-menu-item t-mono-eyebrow" href="#about">About<span class="ui-selection t-mono-micro" aria-hidden="true">80 × 32</span></a>
     <a class="ui-menu-item t-mono-eyebrow" href="#contact">Contact<span class="ui-selection t-mono-micro" aria-hidden="true">80 × 32</span></a>
   </nav>
-  <div class="actions"><span class="ui-avatar ui-avatar--owner t-label-s">N</span><span class="ui-avatar visitor" aria-hidden="true">◈</span><a class="button" href="#contact">Get in touch →</a></div>
+  <div class="actions"><span class="ui-avatar ui-avatar--owner" tabindex="0" role="img" aria-label="Niranjan">N<span class="avatar-card" aria-hidden="true"><span class="ui-avatar ui-avatar--owner">N</span>Niranjan</span></span><span class="ui-avatar visitor" tabindex="0" role="img" aria-label="Anonymous (you)">A<span class="avatar-card" aria-hidden="true"><span class="ui-avatar visitor">A</span>Anonymous (you)</span></span><a class="button" href="#contact">Get in touch →</a></div>
 </header>
 <main>
   <section class="hero">
