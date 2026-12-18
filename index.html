@@ -120,6 +120,10 @@ footer.canvas-end {
   .end-meta>span span:last-child { display:block }
 }
 @media(max-width:365px) { .end-links .end-cv { font-size:12px; gap:4px; min-width:0 } }
+/* Shared desktop gutters for the header, content sections and footer. */
+@media (min-width:1024px) {
+  .ui-header, main .wrap, footer.canvas-end { width:calc(100% - 120px) }
+}
 </style>
 </head>
 <body class="ui-background" id="home">
