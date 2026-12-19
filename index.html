@@ -126,7 +126,32 @@ footer.canvas-end {
 .profile svg { width:20px; height:20px; flex:none }
 .profile-intro,.profile-info { display:grid; grid-template-columns:minmax(0,1fr) 41.6667%; column-gap:4.5833%; align-items:center }
 .profile-intro { grid-template-rows:repeat(4,auto); row-gap:24px; align-content:space-between }
-.profile-photo { grid-column:2; grid-row:1/5; width:100%; height:auto; display:block }
+.profile-photo {
+  grid-column:2; grid-row:1/5; width:96%; justify-self:center;
+  position:relative; outline:1px solid var(--blue);
+  background:radial-gradient(ellipse at 50% 54%, #686cff16, transparent 70%);
+}
+.profile-photo img {
+  display:block; width:100%; height:auto;
+  filter:saturate(.85) contrast(.96);
+  -webkit-mask-image:linear-gradient(black 76%, transparent 100%);
+  mask-image:linear-gradient(black 76%, transparent 100%);
+}
+.profile-photo i {
+  position:absolute; width:7px; height:7px; box-sizing:border-box;
+  border:1px solid var(--blue); background:white; pointer-events:none;
+}
+.profile-photo i:nth-of-type(odd) { left:-4px }
+.profile-photo i:nth-of-type(even) { right:-4px }
+.profile-photo i:nth-of-type(-n+2) { top:-4px }
+.profile-photo i:nth-of-type(n+3) { bottom:-4px }
+.profile-photo .photo-size {
+  position:absolute; top:calc(100% + 6px); left:50%; transform:translateX(-50%);
+  white-space:nowrap; color:white; background:var(--blue); border-radius:3px;
+  padding:2px 6px; font:500 11px/14px "JetBrains Mono",monospace;
+  pointer-events:none; user-select:none;
+}
+.photo-size:empty { display:none }
 .profile h2 { font-size:min(6.667cqw,80px); line-height:1.2; letter-spacing:-.02em }
 .profile h2 em { font:italic 400 1.1em/1 "Instrument Serif",serif; color:var(--blue); letter-spacing:0 }
 .profile .profile-lead { font:700 2.833cqw/1.16 "Bricolage Grotesque",sans-serif; letter-spacing:-.02em; text-wrap:balance }
@@ -142,7 +167,7 @@ footer.canvas-end {
   --edge:linear-gradient(var(--blue) 0 0);
   background:var(--edge) left top,var(--edge) left top,var(--edge) right top,var(--edge) right top,var(--edge) left bottom,var(--edge) left bottom,var(--edge) right bottom,var(--edge) right bottom;
   background-size:11px 2px,2px 11px;background-repeat:no-repeat }
-.profile-info { margin-top:32px; column-gap:5%; align-items:start }
+.profile-info { margin-top:44px; column-gap:5%; align-items:start }
 .practice { padding-top:8px }
 .practice h3 { display:flex; align-items:center; gap:12px; font-size:19px; font-weight:600 }
 .practice h3::after { content:""; height:1px; background:#dcdde4; flex:1 }
@@ -183,7 +208,7 @@ footer.canvas-end {
 @media(max-width:1000px){
  .profile-intro,.profile-info { grid-template-columns:100%; gap:24px }
  .profile-intro { grid-template-rows:auto }
- .profile-photo { grid-area:3/1; max-width:460px; justify-self:center }
+ .profile-photo { grid-area:3/1; margin-bottom:16px; max-width:460px; justify-self:center }
  .profile h2 { font-size:clamp(46px,15.5cqw,70px) }
  .profile .profile-lead { font-size:clamp(22px,7.14cqw,32px); text-wrap:initial }
  .make { gap:10px }
@@ -307,7 +332,12 @@ footer.canvas-end {
     <div class="profile-intro">
       <h2 id="profile-title">About <em>me.</em></h2>
       <p class="profile-lead">I’m a product designer. I use AI to turn rough ideas into prototypes people can try, question and improve.</p>
-      <img class="profile-photo" src="assets/niranjan-about.png" width="500" height="625" loading="lazy" alt="Niranjan Reddy wearing pink neon glasses">
+      <div class="profile-photo">
+        <img src="assets/niranjan-about.png" width="500" height="625" loading="lazy" alt="Niranjan Reddy wearing pink neon glasses">
+        <i aria-hidden="true"></i><i aria-hidden="true"></i>
+        <i aria-hidden="true"></i><i aria-hidden="true"></i>
+        <span class="photo-size" aria-hidden="true"></span>
+      </div>
       <div class="make" role="group" aria-label="I make">
         <span>I make</span>
         <div class="reel">
@@ -431,6 +461,14 @@ footer.canvas-end {
 <script>
 {
   const profile = document.querySelector('#about');
+  const portrait = profile.querySelector('.profile-photo img');
+  const dimensions = profile.querySelector('.photo-size');
+  function measurePortrait() {
+    dimensions.textContent = portrait.offsetWidth + ' × ' + portrait.offsetHeight;
+  }
+  measurePortrait();
+  if ('ResizeObserver' in window) new ResizeObserver(measurePortrait).observe(portrait);
+  else window.addEventListener('resize', measurePortrait);
   const reel = profile.querySelector('.reel');
   const skills = profile.querySelectorAll('.practice ul:first-of-type li');
   function choose(item) {
