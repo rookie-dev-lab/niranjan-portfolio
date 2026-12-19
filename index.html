@@ -153,35 +153,33 @@ footer.canvas-end {
 .practice svg { width:16px; height:16px; color:#757586 }
 .practice li.is-focus svg { color:var(--blue) }
 .career { background:white; border-radius:18px; border:1px solid #eeeef2; box-shadow:0 6px 14px #1515220a,0 2px 4px #15152207 }
-.career>div,.career li>div,#version-dialog form>div:first-child,#version-dialog section>div { display:flex; align-items:center; justify-content:space-between }
+.career>div,.career li>div { display:flex; align-items:center; justify-content:space-between }
 .career>div { padding:0 18px 0 24px; height:60px; border-bottom:1px solid #eeeef2 }
 .career :is(h3,h4) { font-size:16px; line-height:22px; font-weight:600 }
-.career button,#version-dialog button[aria-label] { display:grid; place-items:center; width:44px; height:44px; border-radius:8px; color:#545460 }
-.career button:hover,#version-dialog button:hover { background:#f0f0f6 }
+.career button { display:grid; place-items:center; width:44px; height:44px; border-radius:8px; color:#545460 }
+.career button:hover { background:#f0f0f6 }
+.career [aria-expanded=true] svg { transform:rotate(45deg) }
+#next-version[hidden] { display:none }
+#next-version::before { border-color:var(--blue) }
+#next-version>div { color:var(--blue) }
+#next-version b { background:#eceeff; color:var(--blue) }
+#next-version .contact-line { display:flex; flex-wrap:wrap; align-items:center; gap:4px; color:var(--blue); font-weight:600; font-size:clamp(12px,3.6vw,14px) }
+#next-version a { overflow-wrap:anywhere }
+#next-version a:hover { text-decoration:underline }
+#next-version button { color:inherit }
+#next-version [role=status] { display:block; font-size:12px; color:var(--blue) }
 .career ol { padding:8px 24px 12px }
 .career li { position:relative; padding:16px 0 16px 40px }
 .career li::before { content:"";position:absolute; left:0;top:20px;width:12px;height:12px;box-sizing:border-box;border-radius:50%;border:2px solid var(--ink);background:white;z-index:1 }
 .career li:not(:last-child)::after { content:"";position:absolute;left:5px;top:26px;bottom:-26px;width:2px;background:#e3e3ea }
 .career li>div { height:18px; font:10px "JetBrains Mono",monospace; letter-spacing:.06em; color:#70707e;text-transform:uppercase; gap:8px; justify-content:start }
 .career li span { margin-left:auto;color:#70707e }
-.career li:first-child::before,.career li b { background:var(--blue);border-color:var(--blue) }
-.career li:first-child>div { color:var(--blue) }
+.career li.current::before,.career li b { background:var(--blue);border-color:var(--blue) }
+.career li.current>div { color:var(--blue) }
 .career li b { font-size:9px; font-weight:400; color:white; border-radius:12px;padding:2px 7px }
 .career li h4 { margin:6px 0 }
 .career p { color:#595968; font-size:14px;line-height:21px }
-#version-dialog { width:min(448px,100% - 32px); margin:auto; border:0; padding:0; border-radius:18px; color:var(--ink); box-shadow:0 15px 60px #08082933 }
-#version-dialog::backdrop { background:#12122666 }
-#version-dialog form { display:grid; gap:20px; padding:20px 24px; font:600 13px/1.45 "Schibsted Grotesk",sans-serif }
-#version-dialog h3 { font-size:20px }
-#version-dialog section { margin-top:8px; padding:12px 14px; border:1px solid #dddde5; border-radius:9px; font-size:16px }
-#version-dialog form>div:nth-child(3) section { font-size:15px; font-weight:400; color:#42424d }
-#version-dialog section>div { margin-top:12px; border-top:1px solid #ececf1; color:var(--blue); font-weight:600; font-size:14px }
-#version-dialog section a { overflow-wrap:anywhere }
-#version-dialog button[type=button] { color:var(--blue);flex:none }
-#version-dialog form>div:last-child { display:flex; justify-content:end; gap:12px; font-size:14px }
-#version-dialog form>div:last-child>* { padding:11px 20px; border-radius:8px }
-#version-dialog form>div:last-child a { background:var(--blue); color:white }
-body:has(#version-dialog[open]) { overflow:hidden }
+
 @media(max-width:1000px){
  .profile-intro,.profile-info { grid-template-columns:100%; gap:24px }
  .profile-intro { grid-template-rows:auto }
@@ -202,8 +200,8 @@ body:has(#version-dialog[open]) { overflow:hidden }
  .career>div { padding:0 10px 0 16px }
  .career ol { padding-inline:16px }
  .career li { padding-left:36px }
- #version-dialog form { padding:16px }
- #version-dialog section>div { font-size:12px }
+
+
 }
 </style>
 </head>
@@ -336,25 +334,22 @@ body:has(#version-dialog[open]) { overflow:hidden }
         <ul class="areas"><li>SaaS platforms</li><li>Travel & booking</li><li>Healthcare</li><li>B2B workflows</li><li>Web templates</li><li>Idea management</li><li>Rewards platforms</li><li>Enterprise software</li><li>Brand & social media</li></ul>
       </div>
       <div class="career">
-        <div><h3>Version history</h3><button type="button" aria-label="Add version" aria-haspopup="dialog" aria-controls="version-dialog"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></button></div>
+        <div><h3>Version history</h3><button type="button" aria-label="Show next version" aria-expanded="false" aria-controls="next-version"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></button></div>
         <ol>
-          <li><div>V3 <b>Current</b><span>Oct 2023 → Now</span></div><h4>UX/UI Designer · Coco Grid</h4><p>I design flows for SaaS and travel products, build UI kits and turn prototypes into HTML and CSS.</p></li>
+          <li id="next-version" hidden>
+            <div>V4 <b>Next</b></div>
+            <h4>Let’s work together.</h4>
+            <p>Have something in mind? Ping me 👋</p>
+            <p class="contact-line"><a href="mailto:niranjanuiuxdesigner@gmail.com">niranjanuiuxdesigner@gmail.com</a><button type="button" aria-label="Copy email address"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2zM15 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"/></svg></button></p>
+            <span role="status"></span>
+          </li>
+          <li class="current"><div>V3 <b>Current</b><span>Oct 2023 → Now</span></div><h4>UX/UI Designer · Coco Grid</h4><p>I design flows for SaaS and travel products, build UI kits and turn prototypes into HTML and CSS.</p></li>
           <li><div>V2 <span>Apr 2022 – Jan 2023</span></div><h4>3D Artist · Blackcat Media &amp; Broadcast</h4><p>I created 3D assets and social media content to promote the show “The Tales of Panch Tantra”.</p></li>
           <li><div>V1 <span>Jul 2021 – Mar 2022</span></div><h4>Freelance Designer</h4><p>I designed a collection of 3D NFTs called “Masked Men”.</p></li>
         </ol>
       </div>
     </div>
-    <dialog id="version-dialog" aria-labelledby="version-title">
-      <form method="dialog">
-        <div><h3 id="version-title">Add version</h3><button aria-label="Close"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18L18 6"/></svg></button></div>
-        <div>Title<section>V4 · Work for you</section></div>
-        <div>Description<section>Just send me an email 👋
-          <div><a href="mailto:niranjanuiuxdesigner@gmail.com">niranjanuiuxdesigner@gmail.com</a><button type="button" aria-label="Copy email address"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2zM15 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"/></svg></button></div>
-          <span role="status"></span>
-        </section></div>
-        <div><button>Cancel</button><a href="mailto:niranjanuiuxdesigner@gmail.com">Email me ↗</a></div>
-      </form>
-    </dialog>
+
   </section>
 </main>
 <footer id="contact" class="canvas-end" aria-label="Contact Niranjan Reddy">
@@ -462,15 +457,23 @@ body:has(#version-dialog[open]) { overflow:hidden }
       choose(reel.children[e.key==='ArrowDown'?2:0]);
     }
   });
-  const dialog = profile.querySelector('dialog');
-  const feedback = dialog.querySelector('[role=status]');
-  profile.querySelector('[aria-haspopup=dialog]').onclick = () => {
+  const next = profile.querySelector('#next-version');
+  const toggle = profile.querySelector('[aria-controls="next-version"]');
+  const feedback = next.querySelector('[role=status]');
+  toggle.onclick = () => {
+    next.hidden = !next.hidden;
+    toggle.setAttribute('aria-expanded', String(!next.hidden));
+    toggle.setAttribute('aria-label', next.hidden ? 'Show next version' : 'Hide next version');
     feedback.textContent = '';
-    dialog.showModal();
   };
-  dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
-  dialog.querySelector('button[type=button]').onclick=async()=>{
-    const email=dialog.querySelector('section a');
+  toggle.closest('.career').addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !next.hidden) {
+      toggle.click();
+      toggle.focus({preventScroll:true});
+    }
+  });
+  next.querySelector('button').onclick=async()=>{
+    const email=next.querySelector('a');
     try {
       await navigator.clipboard.writeText(email.textContent);
       feedback.textContent='Email copied';
