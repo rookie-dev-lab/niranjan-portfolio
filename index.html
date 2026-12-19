@@ -8,8 +8,8 @@
 <link rel="icon" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..700&amp;family=Caveat:wght@400&amp;family=Instrument+Serif:ital@1&amp;family=JetBrains+Mono:wght@400&amp;family=Schibsted+Grotesk:wght@400;500;600;700&amp;display=swap">
-<link rel="stylesheet" href="styles.css">
-<script type="module" src="main.js"></script>
+<link rel="stylesheet" href="styles.css?v=studio1">
+<script type="module" src="main.js?v=studio1"></script>
 <style>
 .avatars { position:relative; color:#191919 }
 .avatars summary,.avatars li { display:flex; align-items:center; gap:2px }
@@ -300,34 +300,61 @@ footer.canvas-end {
       <figcaption aria-live="polite">Listen. Asks from users, support and the team land on the board, all at once.</figcaption>
     </figure>
   </section>
-  <section class="wrap labs" id="labs">
-    <div class="section-head"><h2>AI drafts.<br><span>I decide.</span></h2><p>I use AI in every step, the way I use Figma.<br>It makes me faster. The choices stay mine.</p></div>
-    <div class="cards">
-      <article>
-        <div class="demo"><small>BLENDER</small>
-          <div class="variants"><button aria-pressed="true">Base</button><button aria-pressed="false">Specs</button><button aria-pressed="false">AI</button></div>
-          <img src="assets/portrait.png" alt="Base avatar" loading="lazy">
-          <svg viewBox="0 0 240 28" aria-hidden="true"><path d="M1 8 Q120 42 239 8l-10 -6m10 6 -10 6"/></svg>
+  <section class="wrap studio" id="labs" aria-labelledby="studio-title">
+  <div class="st-heading"><h2 id="studio-title">More than <em>screens.</em></h2><p>Good products need more than screens. So I also make the website, the system, the 3D and the motion. AI helps me do it faster.</p></div>
+  <div class="st-grid">
+    <article class="st-products">
+      <h3>I design products.</h3><p>Apps and dashboards, <span>idea to final screen.</span><span>end to end.</span></p>
+      <div class="st-preview">
+        <div class="st-dashboard" hidden>New sign-ups <strong>1,284</strong><div><i style="height:36%"></i><i style="height:51%"></i><i style="height:42%"></i><i style="height:68%"></i><i style="height:58%"></i><i style="height:80%"></i><i style="height:100%"></i></div>M　T　W　T　F　S　S<p>Active now <b>312</b></p><p>Returning <b>64%</b></p></div>
+        <div class="st-phone"><svg viewBox="0 0 234 126" aria-hidden="true"><rect width="234" height="126" fill="#dfe3ff"/><circle cx="168" cy="49" r="24" fill="#ffe27c"/><path fill="#a0a8ff" d="M0 88Q56 33 117 82Q166 42 234 80V126H0Z"/><path fill="#3b4bf2" d="M0 106Q74 74 234 104V126H0Z"/></svg>
+          <strong>3 days in Goa</strong>12 – 14 Mar · 2 people
+          <div class="st-stops">09:45 <b>Land in Goa</b><br>12:30 <b>Beach lunch</b><br>17:30 <b>Sunset walk</b></div>
         </div>
-        <h3>3D, made by me.</h3><p>My avatar on this site, modelled and lit in Blender.</p>
-      </article>
-      <article>
-        <div class="demo"><small>FIGMA</small>
-          <div class="tokens"><div><i></i>bg/canvas</div><div><i></i>accent/default</div><div><i></i>highlight/yellow</div><div><i></i>text/primary</div></div><small>TOKENS, NOT HEX</small>
-        </div>
-        <h3>Systems, not screens.</h3><p>Every colour and type size here is a variable. AI works faster inside rules.</p>
-      </article>
-      <article>
-        <div class="demo"><small>AFTER EFFECTS</small>
-          <svg viewBox="0 0 300 150" aria-label="Easing curve" role="img"><path d="M3 145 C135 145 62 5 297 5"/><circle cx="3" cy="145" r="4"/><circle cx="297" cy="5" r="4"/><circle cx="111" cy="78" r="6" fill="currentColor"/></svg><small>CUBIC-BEZIER(.45, 0, .2, 1)  ·  320MS</small>
-        </div>
-        <h3>Motion with a reason.</h3><p>Every move eases in and out on purpose, timed by hand until it feels right.</p>
-      </article>
-      <div class="belief"><small>● 01</small>Start rough, ship sharp.</div>
-      <div class="belief"><small>● 02</small>Real users beat pretty output.</div>
-      <div class="belief"><small>● 03</small>Nothing ships that I can’t explain.</div>
-    </div>
-  </section>
+        <div class="st-phone" hidden>Good morning<strong>Today</strong><div class="st-ring">6,240<small>steps</small></div><p>Medicine <b>Taken</b></p><p>Heart rate <b>72 bpm</b></p></div>
+      </div>
+      <div class="st-nav"><button aria-label="Previous" >‹</button><button aria-label="Dashboard" aria-pressed="false" ></button><button aria-label="Goa itinerary" aria-pressed="true"></button><button aria-label="Health" aria-pressed="false" ></button><button aria-label="Next" >›</button></div>
+    </article>
+    <article class="st-site">
+      <div><h3>I build websites.</h3><p>In HTML and CSS.</p>
+      <div class="st-steps"><button aria-pressed="false">1　Design</button><button aria-pressed="false">2　Code</button><button aria-pressed="false">3　Ship</button><button aria-pressed="true">4　Live</button></div></div>
+      <div class="st-window"><div>● ● ● <span>niranjanreddy.in</span></div>
+        <div class="st-wire" hidden><small>How I work</small><strong>How I <span>work.</span></strong><div class="st-notes"><i></i><i></i><i></i></div></div>
+        <pre hidden>&lt;section id="how"&gt;
+  &lt;h2&gt;How I work.&lt;/h2&gt;
+  &lt;button&gt;01 Listen&lt;/button&gt;
+  &lt;ul&gt;
+    &lt;li&gt;Too many settings&lt;/li&gt;
+    &lt;li&gt;Drop-off at step 3&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/section&gt;</pre>
+        <pre hidden>❯ git add .
+❯ git commit -m "How I work"
+  3 files changed
+❯ git push
+✓ Deployed to GitHub Pages</pre>
+        <div class="st-live"><div class="st-mini"></div><strong>How I <span>work.</span></strong><b>01 Listen</b>　02 Think　 03 Design<div class="st-notes"><i>Too many settings</i><i>Drop-off at step 3</i><i>The demo feels confusing</i><i>Edge cases</i><i>I lose my work</i><i>Too many clicks</i><i>Why this answer?</i><i>Can I undo this?</i><i>Show the source</i></div></div>
+      </div>
+    </article>
+    <article class="st-kit">
+      <div><h3>I build design systems.</h3><p>Change one colour. Everything follows.</p>
+      <div class="st-colors"><button style="--swatch:#3b4bf2" aria-label="indigo" aria-pressed="true"></button><button style="--swatch:#147d46" aria-label="green" aria-pressed="false"></button><button style="--swatch:#ce343b" aria-label="red" aria-pressed="false"></button><button style="--swatch:#19191e" aria-label="black" aria-pressed="false"></button></div><code>accent = indigo</code></div>
+      <div class="st-ui" aria-hidden="true"><div><b>Book now</b><b>Save</b><b>＋</b></div><div><span>Niranjan<i></i></span><u></u></div><div><b>✓</b> Window seat <small>Nonstop</small></div><div class="st-track"></div><div><b>Day</b>Week　 Month</div><div><b>Confirm booking</b></div></div>
+    </article>
+    <article class="st-model"><h3>I model in 3D.</h3><p>Built and lit in Blender.</p><div class="st-note">yes, I<br>made him<svg viewBox="0 0 62 32"><path d="M3 3Q19 27 47 20M37 12L48 20L39 28" stroke="#545460" stroke-width="2" fill="none"/></svg></div>
+      <div class="st-face"><img loading="lazy" src="assets/labs-render.svg" alt="My Blender avatar"><div><img loading="lazy" src="assets/labs-mesh.svg" alt=""></div><i></i><input type="range" aria-label="Reveal the 3D mesh" value="50"></div>
+    </article>
+    <article class="st-motion"><h3>I illustrate and animate.</h3><p>Scenes that move.</p>
+      <svg viewBox="0 0 312 164" role="img" aria-label="A plane follows a curved flight path above a keyframe timeline">
+      <path fill="#efeff4" d="M0 99q1-11 12-11a16 16 0 0 1 31 0q12 0 12 11M196 61q1-11 12-11a16 16 0 0 1 31 0q12 0 12 11"/>
+      <path d="M48 48Q144 112 242 52" fill="none" stroke="#3b4bf2" stroke-width="2" stroke-dasharray="3 5"/>
+      <g class="st-plane"><g transform="rotate(-26)"><path fill="#a0a8ff" d="M-8 0L-23-30H-14L14 0Z"/><path fill="#dfe3ff" d="M-38-10H25Q60 0 25 10H-30Q-41 9-38-10"/><path fill="#3b4bf2" d="M-38 0L-44-20H-32L-23-10H-38M-8 3L-24 30H-13L13 3Z"/><path d="M21-8L33-3H21Z" fill="#19191e"/><path stroke="#19191e" stroke-dasharray="1 9" stroke-linecap="round" stroke-width="5" d="M-16-3H10"/></g></g>
+      <path stroke="#3b4bf2" stroke-width="2" d="M5 150H307"/><path fill="#3b4bf2" d="M0 150l6-6 6 6-6 6ZM150 150l6-6 6 6-6 6ZM300 150l6-6 6 6-6 6Z"/><g class="st-playhead"><circle cx="306" cy="142" r="4"/><path stroke="black" stroke-width="2" d="M306 142v19"/></g></svg>
+    </article>
+    <article class="st-ai"><small>How I use AI</small><div><h3>I give the <mark>direction.</mark></h3><p>AI works from my brief, not the other way round.</p></div><div><h3>I know its <mark>limits.</mark></h3><p>I check what it gets wrong, every time.</p></div><div><h3>I protect the <mark>quality.</mark></h3><p>If it isn’t good enough, I redo it myself.</p></div></article>
+  </div>
+  <div class="st-count"><span>1 / 6</span> · Swipe →</div>
+</section>
   <section class="wrap profile" id="about" aria-labelledby="profile-title">
     <div class="profile-intro">
       <h2 id="profile-title">About <em>me.</em></h2>
