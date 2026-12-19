@@ -1,3 +1,53 @@
+{
+  const studio = document.getElementById('labs');
+  if(studio?.classList.contains('studio')) {
+  const grid = studio.querySelector('.st-grid');
+  const count = studio.querySelector('.st-count span');
+  function fitStudio(){
+    studio.style.setProperty('--scale', studio.clientWidth / 1200);
+    const center = grid.scrollLeft + grid.clientWidth / 2;
+    let index = Math.floor(center / (grid.firstElementChild.offsetWidth + 12));
+    if (grid.scrollLeft + grid.clientWidth >= grid.scrollWidth - 2) index = 5;
+    count.textContent = (index + 1) + ' / 6';
+  }
+  fitStudio();
+  new ResizeObserver(fitStudio).observe(studio);
+  grid.addEventListener('scroll',fitStudio,{passive:true});
+  function cycle(panel,controls,views,current,delay){
+    const buttons = [...studio.querySelectorAll(controls)];
+    const slides = [...studio.querySelectorAll(views)];
+    const card = studio.querySelector(panel);
+    let manual = false, visible = false;
+    new IntersectionObserver(([entry])=>{visible=entry.isIntersecting},{threshold:.45}).observe(card);
+    function show(index){
+      current = (index + slides.length) % slides.length;
+      slides.forEach((el,i)=>{el.hidden=i!==current;buttons[i].setAttribute('aria-pressed',i===current)});
+    }
+    buttons.forEach((el,i)=>{
+      el.dataset.label=el.textContent.trim().slice(2);
+      el.onclick=()=>{manual=true;show(i)};
+    });
+    card.querySelectorAll('.st-nav button:first-child,.st-nav button:last-child').forEach((el,i)=>{
+      el.onclick=()=>{manual=true;show(current+(i?1:-1))};
+    });
+    setInterval(()=>{
+      if(visible && !manual && !document.hidden && !card.matches(':hover,:focus-within') && !matchMedia('(prefers-reduced-motion: reduce)').matches) show(current+1);
+    },delay);
+  }
+  cycle('.st-products','.st-nav button:not(:first-child):not(:last-child)','.st-preview > div',1,4500);
+  cycle('.st-site','.st-steps button','.st-window > :not(:first-child)',3,4000);
+  const kit=studio.querySelector('.st-kit');
+  const colors=kit.querySelectorAll('button');
+  colors.forEach(button=>button.onclick=()=>{
+    colors.forEach(b=>b.setAttribute('aria-pressed',b===button));
+    kit.style.setProperty('--accent',button.style.getPropertyValue('--swatch'));
+    kit.querySelector('code').textContent='accent = '+button.getAttribute('aria-label');
+  });
+  const slider=studio.querySelector('.st-face input');
+  slider.oninput=()=>slider.parentElement.style.setProperty('--cut',slider.value+'%');
+}
+}
+
 // Shared controls
 const pick = selector => document.querySelector(selector);
 function choices(selector, onSelect) {
