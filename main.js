@@ -449,3 +449,101 @@ pick('.address button').onclick = async event => {
  }
  resize();wake();portraits().catch(error=>console.warn('Orbit12 unavailable',error));
 }
+
+// One scroll timeline for the six desktop process views.
+{
+ const section=document.querySelector('.method');
+ const pin=section.querySelector('.method-pin');
+ const steps=[...section.querySelectorAll('.method-nav button')];
+ const parts=section.querySelector('.method-parts');
+ const copy=section.querySelector('.method-copy');
+ const screen=section.querySelector('.trip-ui');
+ const grey=screen.cloneNode(true);
+ grey.classList.add('grey');
+ grey.setAttribute('aria-hidden','true');
+ screen.before(grey);
+ const captions=[
+   'I collect what people really say. All of it, even the messy parts.',
+   'Three of these say the same thing. That’s the real problem.',
+   'First, a wireframe. Only what has to be there, in the right order.',
+   'Then I add colour and detail, until it’s the finished screen.',
+   'Dev gets the screen with every detail written down. No guessing.',
+   'I stay with it until it’s live, and the first questions have answers.'
+ ];
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const desktop=matchMedia('(min-width:768px)');
+ const stops=[.075,.225,.35,.675,.775,.93];
+ let current=-1,frame=0,fade;
+ function show(progress){
+   const phase=progress<.15?0:progress<.30?1:progress<.525?2:progress<.70?3:progress<.85?4:5;
+   const step=[0,1,2,2,3,3][phase];
+   const sweep=Math.max(-40,Math.min(840,(progress-.4)*3520-40));
+   section.style.setProperty('--sweep',sweep+'px');
+   if(phase===current)return;
+   const changedStep=section.dataset.step!==String(step);
+   section.dataset.step=step;
+   if(step>=2)section.dataset.phase=phase;
+   else delete section.dataset.phase;
+   steps.forEach((btn,i)=>btn.setAttribute('aria-pressed',i===step));
+   section.querySelector('.method-notes').setAttribute('aria-hidden',step>1);
+   section.querySelector('.trip-demo').setAttribute('aria-hidden',step<2);
+   section.querySelector('.trip-specs').setAttribute('aria-hidden',phase!==4);
+   section.querySelector('.trip-live').setAttribute('aria-hidden',phase!==5);
+   if(changedStep){
+     parts.replaceChildren();
+     const labels=step===2?['Wireframe','UI screen']:step===3?['Annotations','Live']:[];
+     labels.forEach((label,i)=>{
+       const btn=document.createElement('button');
+       btn.textContent=label;
+       btn.onclick=()=>select(stops[2*step-2+i]);
+       parts.append(btn);
+     });
+   }
+   Array.from(parts.children).forEach((btn,i)=>btn.setAttribute('aria-pressed',phase%2===i));
+   fade?.cancel();
+   if(current<0||reduced.matches)copy.textContent=captions[phase];
+   else{
+     fade=copy.animate([{opacity:1},{opacity:0}],{duration:115,fill:'forwards'});
+     fade.onfinish=()=>{
+       copy.textContent=captions[phase];
+       fade.cancel();
+       fade=copy.animate([{opacity:0},{opacity:1}],{duration:180});
+     };
+   }
+   current=phase;
+ }
+ function select(progress){
+   if(reduced.matches){show(progress);return}
+   scrollTo({top:scrollY+section.getBoundingClientRect().top+progress*(section.offsetHeight-pin.offsetHeight),behavior:'smooth'});
+ }
+ steps.forEach((btn,i)=>btn.onclick=()=>select(stops[[0,1,2,4][i]]));
+ function sync(){
+   frame=0;
+   if(!desktop.matches||reduced.matches)return;
+   const rect=section.getBoundingClientRect();
+   section.classList.toggle('is-pinned',rect.top<100&&rect.bottom>=pin.offsetHeight);
+   if(rect.top>pin.offsetHeight*.42){
+     section.removeAttribute('data-step');
+     section.removeAttribute('data-phase');
+     current=-1;
+     return;
+   }
+   const p=Math.max(0,Math.min(1,-rect.top/(rect.height-pin.offsetHeight)));
+   if(p===0&&current===0||p===1&&current===5)return;
+   show(p);
+ }
+ function layout(){
+   section.classList.remove("is-pinned");
+   if(!desktop.matches)return;
+   section.style.setProperty('--fit',Math.min(pin.clientWidth/1440,pin.clientHeight/900,1));
+   if(reduced.matches)show(stops[Math.max(0,current)]);
+   else sync();
+ }
+ addEventListener('scroll',()=>{
+   if(!frame&&desktop.matches&&!reduced.matches)frame=requestAnimationFrame(sync);
+ },{passive:true});
+ addEventListener('resize',layout);
+ reduced.addEventListener('change',layout);
+ document.fonts.ready.then(layout);
+ layout();
+}
