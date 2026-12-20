@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Niranjan Reddy — AI Product Designer</title>
-<meta name="description" content="Product design, 3D and creative development by Niranjan Reddy in Mangalore, India.">
+<meta name="description" content="Product design, 3D and AI prototyping by Niranjan Reddy in Mangalore, India.">
 <link rel="icon" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..700&amp;family=Caveat:wght@400&amp;family=Instrument+Serif:ital@1&amp;family=JetBrains+Mono:wght@400&amp;family=Schibsted+Grotesk:wght@400;500;600;700&amp;display=swap">
-<link rel="stylesheet" href="styles.css?v=studio2">
-<script type="module" src="main.js?v=studio1"></script>
+<link rel="stylesheet" href="styles.css?v=cubes2">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","core":"./vendor/three.core.js","loader":"./vendor/GLTFLoader.js","utils":"./vendor/BufferGeometryUtils.js"}}</script>
+<script type="module" src="main.js?v=smooth12"></script>
 <style>
 .avatars { position:relative; color:#191919 }
 .avatars summary,.avatars li { display:flex; align-items:center; gap:2px }
@@ -153,7 +154,7 @@ footer.canvas-end {
 }
 .photo-size:empty { display:none }
 .profile h2 { font-size:min(6.667cqw,80px); line-height:1.2; letter-spacing:-.02em }
-.profile h2 em { font:italic 400 1.1em/1 "Instrument Serif",serif; color:var(--blue); letter-spacing:0 }
+.profile h2 em { font:italic 400 1.1em/1 var(--typography-font-editorial); color:var(--blue); letter-spacing:0 }
 .profile .profile-lead { font:700 2.833cqw/1.16 "Bricolage Grotesque",sans-serif; letter-spacing:-.02em; text-wrap:balance }
 .profile-story { color:#595968; font-size:clamp(16px,1.58cqw,19px); line-height:1.58 }
 .profile-story strong { font-weight:600; color:var(--blue) }
@@ -229,10 +230,11 @@ footer.canvas-end {
 
 }
 </style>
+<link rel="preload" as="image" href="assets/character-2.webp">
 </head>
 <body class="ui-background" id="home">
 <header class="ui-header">
-  <a class="identity t-label-s" href="#home"><b>NR</b>Niranjan Reddy</a>
+  <a class="identity t-label-s" href="#home" aria-label="Niranjan Reddy, home"><b>NR</b><span class="identity-name" aria-hidden="true">Niranjan Reddy</span></a>
   <button class="toggle" aria-controls="menu" aria-expanded="false">Menu</button>
   <nav id="menu" aria-label="Main">
     <a class="ui-menu-item t-mono-eyebrow" href="#work">Work<span class="ui-selection t-mono-micro" aria-hidden="true">80 × 32</span></a>
@@ -253,25 +255,71 @@ footer.canvas-end {
     </details><a class="button" href="#contact">Get in touch →</a></div>
 </header>
 <main>
-  <section class="hero">
-    <img src="assets/portrait.png" alt="Niranjan’s 3D self-portrait" fetchpriority="high">
-    <h1><span>Niranjan</span> <span>Reddy</span></h1>
-    <div class="note t-handwritten-note">that’s me <svg viewBox="0 0 56 56" aria-hidden="true"><path d="M3 8C55 -8 56 37 24 47l3 -10m-3 10 11 2" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
+  <section class="orbit" aria-label="Introduction">
+    <h1>Niranjan Reddy, AI product designer</h1>
+    <div class="orbit-stage">
+      <div class="orbit-names" aria-hidden="true"><span>Niranjan</span><span>Reddy</span><b class="orbit-intro">I am</b></div>
+      <div class="orbit-product" aria-hidden="true"><strong>Next-gen</strong>
+        <em>creative<svg viewBox="0 0 500 50" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M8 39 Q242 -4 486 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+          <g class="curve-tools" stroke="currentColor" stroke-width="2" fill="white">
+            <path d="M8 39L125 17.5M364 10L486 24" fill="none"/>
+            <circle cx="125" cy="17.5" r="4"/><circle cx="364" cy="10" r="4"/>
+            <rect x="2" y="33" width="12" height="12"/><rect x="480" y="18" width="12" height="12"/>
+          </g>
+        </svg>
+          <span class="creative-pointer"><svg viewBox="0 0 28 32"><path d="M2 2L25 19L14 20L7 30Z" fill="currentColor" stroke="white" stroke-width="2" stroke-linejoin="round"/></svg><b>NR</b></span>
+        </em></div>
+      <div class="orbit-person"><img src="assets/character-2.webp" fetchpriority="high" alt=""><img hidden alt=""><canvas hidden tabindex="0" aria-label="3D portrait. Drag or use the arrow keys to rotate. Home resets the view."></canvas></div>
+      <div class="orbit-ring" aria-hidden="true"></div>
+      <div class="orbit-blue" aria-hidden="true">
+        <div class="orbit-detail">
+          <p>I explore with AI.<br>I refine by hand.</p>
+          <ul><li>Product design</li><li>AI prototyping</li><li>Design systems</li><li>Interaction design</li><li>3D &amp; motion</li></ul>
+        </div>
+        <div class="orbit-person"><img alt=""><canvas hidden></canvas></div>
+        <div class="orbit-ai"><strong>AI</strong> <em>designer</em></div>
+        <div class="orbit-ai orbit-ink"><strong>AI</strong> <em>designer</em></div>
+      </div>
+    </div>
   </section>
   <section class="intro">
     <p>Designing products at <strong><b>CG</b> Coco Grid</strong><br>since Oct 2023</p>
     <h2>I <mark>listen</mark> to users &amp; teams,<br>turn it into a <mark>clear</mark> product.<br>I use <mark>AI</mark> to deliver faster,<br>and <mark>ship</mark> it as real, working code.</h2>
   </section>
-  <section class="wrap work" id="work">
-    <h2>Selected <span>work.</span></h2>
-    <p class="hint t-mono-eyebrow">Select a project to preview</p>
-    <div class="stack">
-      <button aria-pressed="false" data-project="Trading dashboard" class="t-mono-eyebrow"># 01 &nbsp; Trading dashboard<span>WEB APP  ·  2025</span></button>
-      <button aria-pressed="false" data-project="Health tracker" class="t-mono-eyebrow"># 02 &nbsp; Health tracker<span>MOBILE APP  ·  2025</span></button>
-      <button aria-pressed="false" data-project="Travel planner" class="t-mono-eyebrow"># 03 &nbsp; Travel planner<span>MOBILE APP  ·  2024</span></button>
-      <button aria-pressed="true" data-project="AI assistant" class="t-mono-eyebrow"># 04 &nbsp; AI assistant<span>PRODUCT  ·  2024</span></button>
-      <article aria-live="polite"><div class="cover t-mono-eyebrow">AI assistant · cover</div><div><h3>AI assistant</h3><p>Case study coming soon.</p></div></article>
+  <section class="wrap work" id="work" aria-labelledby="work-title">
+    <div class="section-head"><h2 id="work-title">Selected <span>work.</span></h2><p>Four projects. Open one to see the problem, what I decided and the final screens.</p></div>
+    <div class="work-list">
+      <article class="work-panel" data-open="true">
+        <button class="work-tab" aria-expanded="true" aria-label="Trading dashboard" aria-controls="work-1"><span>01</span><strong>Trading dashboard</strong></button>
+        <div id="work-1" class="work-content"><div class="work-detail">
+          <span>Web app · 2025</span><div class="work-info"><h3>Trading dashboard</h3><p>Your whole portfolio, readable at a glance.</p><button type="button" aria-haspopup="dialog">See case study →</button></div>
+          <div class="work-art" aria-hidden="true">Portfolio value<strong>₹4.82L</strong><small>+12%</small><div class="stocks"><i style="--v:37%">M</i><i style="--v:53%">T</i><i style="--v:43%">W</i><i style="--v:68%">T</i><i style="--v:57%">F</i><i style="--v:80%">S</i><i style="--v:100%">S</i></div><p>Invested <b>₹4.3L</b></p><p>Today <b>+1.2%</b></p></div>
+        </div></div>
+      </article>
+      <article class="work-panel" data-open="false">
+        <button class="work-tab" aria-expanded="false" aria-label="Health tracker" aria-controls="work-2"><span>02</span><strong>Health tracker</strong></button>
+        <div id="work-2" class="work-content" inert><div class="work-detail">
+          <span>Mobile app · 2025</span><div class="work-info"><h3>Health tracker</h3><p>Medicine, steps and heart rate in one place.</p><button type="button" aria-haspopup="dialog">See case study →</button></div>
+          <div class="work-art" aria-hidden="true">Good morning<strong>Today</strong><div class="step-ring">6,240</div><p>Medicine <b>Taken</b></p><p>Heart rate <b>72 bpm</b></p></div>
+        </div></div>
+      </article>
+      <article class="work-panel" data-open="false">
+        <button class="work-tab" aria-expanded="false" aria-label="Travel planner" aria-controls="work-3"><span>03</span><strong>Travel planner</strong></button>
+        <div id="work-3" class="work-content" inert><div class="work-detail">
+          <span>Mobile app · 2024</span><div class="work-info"><h3>Travel planner</h3><p>A day-by-day itinerary for your trip.</p><button type="button" aria-haspopup="dialog">See case study →</button></div>
+          <div class="work-art" aria-hidden="true"><div class="goa"></div><strong>3 days in Goa</strong>12 – 14 Mar · 2 people<p>09:45 <b>Land in Goa</b></p><p>12:30 <b>Beach lunch</b></p><p>17:30 <b>Sunset walk</b></p></div>
+        </div></div>
+      </article>
+      <article class="work-panel" data-open="false">
+        <button class="work-tab" aria-expanded="false" aria-label="AI assistant" aria-controls="work-4"><span>04</span><strong>AI assistant</strong></button>
+        <div id="work-4" class="work-content" inert><div class="work-detail">
+          <span>Product · 2024</span><div class="work-info"><h3>AI assistant</h3><p>Answers that show where they came from.</p><button type="button" aria-haspopup="dialog">See case study →</button></div>
+          <div class="work-art" aria-hidden="true"><p>Why did sales drop in May?</p><p>Two big orders moved to June. Without that, May was normal.</p><div class="stocks"><i style="--v:55%">Mar</i><i style="--v:65%">Apr</i><i style="--v:38%">May</i><i style="--v:100%">Jun</i></div>From: Orders report, page 3<p>Ask anything</p></div>
+        </div></div>
+      </article>
     </div>
+    <dialog aria-labelledby="project-caption"><button type="button" aria-label="Close preview">×</button><h3 id="project-caption"></h3><p>Case study coming soon.</p></dialog>
   </section>
   <section class="wrap process">
     <div class="section-head"><h2>How I <span>work.</span></h2><p>Messy asks go in.<br>A clear product comes out.</p></div>
