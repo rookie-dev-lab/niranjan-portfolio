@@ -145,9 +145,9 @@ pick('.address button').onclick = async event => {
 // Home banner. Both render layers share one portrait transform.
 {
  const apps = [
-  ['Figma','figma.svg'], ['Claude','claude.svg'], ['Blender','blender.png'],
-  ['Codex','codex.webp'], ['VS Code','vscode.ico'], ['Figma Make','make.svg'],
-  ['After Effects','ae.svg'], ['GitHub','github.svg']
+  ['Figma','figma.svg'], ['Photoshop','photoshop.svg'], ['After Effects','ae.svg'],
+  ['Blender','blender.png'], ['VS Code','vscode.ico'], ['Claude','claude.svg'],
+  ['ChatGPT','chatgpt.svg']
  ];
  const root=document.querySelector('.orbit'), stage=root.querySelector('.orbit-stage');
  const find=s=>stage.querySelector(s), people=stage.querySelectorAll('.orbit-person');
