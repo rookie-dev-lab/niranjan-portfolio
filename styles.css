@@ -923,8 +923,6 @@ footer h2 { margin-top:28px; font-size:7.35cqw }
 .orbit-names span{overflow:hidden;padding-right:.055em}
 .orbit-names i{display:inline-block;font-style:normal}
 .orbit-person{position:absolute;width:var(--size,min(50vw,82svh));aspect-ratio:1;left:0;top:0;transform-origin:top left;z-index:3;pointer-events:none}
-.orbit-person img{width:100%;height:100%;position:absolute;inset:0}
-.orbit-person img[hidden]{display:none}
 .orbit-stage>.orbit-person{left:50%;top:auto;bottom:-1%;transform:translateX(-50%)}
 .orbit.ready .orbit-person{left:0;top:0;bottom:auto;width:800px}
 
@@ -1010,7 +1008,7 @@ body:has(.orbit){overflow-x:clip}
 .orbit-detail ul{list-style:none;text-align:right;padding:0;font:400 clamp(11px,1vw,16px)/2 var(--typography-font-mono);letter-spacing:.06em;text-transform:uppercase}
 .orbit-detail li:before{content:"";display:inline-block;width:.5em;height:.5em;background:#ffdf76;vertical-align:middle;margin-right:.75em}
 @media(prefers-reduced-motion:no-preference){
-.orbit-stage>.orbit-person{animation:portraitIn .52s ease-out backwards}
+.orbit.has-model .orbit-stage>.orbit-person{animation:portraitIn .52s ease-out backwards}
 .orbit-names span{animation:nameIn .46s .38s ease-out backwards}
 .orbit-ring{animation:nameIn .45s .68s ease-out backwards}
 }
@@ -1044,7 +1042,7 @@ body:has(.orbit){overflow-x:clip}
 .orbit-person canvas{width:100%;height:100%;position:absolute;inset:0}
 .orbit-stage>.orbit-person canvas{pointer-events:none;clip-path:inset(4% 14% 0)}
 .orbit-stage .orbit-ring{display:contents;animation:none}
-.orbit-stage .orbit-ring[hidden]{display:none}
+.orbit:not(.has-model) .orbit-ring,.orbit-stage .orbit-ring[hidden]{display:none}
 .orbit-stage .orbit-ring .orbit-card{left:0;top:0;will-change:transform}
 .orbit-stage .orbit-ring .orbit-card:hover{z-index:8!important}
 .orbit-names,.orbit-product{z-index:2}
@@ -1077,7 +1075,7 @@ body:has(.orbit){overflow-x:clip}
  text-transform:uppercase;gap:.26em;line-height:1.04;letter-spacing:0
 }
 .orbit-stage .orbit-names span{padding:0}
-.orbit-stage .name-reverse{color:color-mix(in srgb,var(--blue) 58%,white);mask-image:url(assets/character-2.webp);mask-repeat:no-repeat}
+.orbit-stage .name-reverse{color:color-mix(in srgb,var(--blue) 58%,white);mask-image:linear-gradient(transparent,transparent);mask-repeat:no-repeat}
 
 @media(max-width:767px){}
 .orbit-stage .orbit-names:not(.name-reverse){color:var(--blue)}
@@ -1098,7 +1096,7 @@ body:has(.orbit){overflow-x:clip}
 .creative-pointer{position:absolute;left:-1%;top:96%;font:600 clamp(11px,1vw,16px)/1.25 var(--typography-font-body);letter-spacing:0;transform:rotate(4deg)}
 .creative-pointer svg{display:block;width:1.8em}
 .creative-pointer b{position:absolute;left:1.2em;top:1.5em;padding:.32em .65em;background:var(--blue);color:white;border-radius:2px 7px 7px 7px}
-.orbit-stage .product-mask{mask-image:url(assets/character-2.webp);mask-repeat:no-repeat;color:white}
+.orbit-stage .product-mask{mask-image:linear-gradient(transparent,transparent);mask-repeat:no-repeat;color:white}
 .orbit-stage .product-mask em{color:white}
 @media(max-width:767px){
  .orbit-stage .orbit-product{padding:0 0 33svh 20px;font-size:min(19vw,12svh)}

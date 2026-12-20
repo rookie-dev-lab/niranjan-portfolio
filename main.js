@@ -120,12 +120,6 @@ choices('.steps button', index => {
   pick('figcaption').textContent = captions[index];
 });
 
-choices('.variants button', (index, button) => {
-  const image = pick('.demo img');
-  image.src = ['assets/portrait.png','assets/img/avatar-specs.webp','assets/img/avatar-ai.webp'][index];
-  image.alt = button.textContent + ' avatar';
-});
-
 pick('.address button').onclick = async event => {
   const address = event.currentTarget;
   const status = pick('.message [role=status]');
@@ -151,7 +145,6 @@ pick('.address button').onclick = async event => {
  ];
  const root=document.querySelector('.orbit'), stage=root.querySelector('.orbit-stage');
  const find=s=>stage.querySelector(s), people=stage.querySelectorAll('.orbit-person');
- const [plain,specs,final]=stage.querySelectorAll('.orbit-person img');
  const blue=find('.orbit-blue'), ink=find('.orbit-ink'), product=find('.orbit-product');
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
  const headerName=document.querySelector('.ui-header .identity-name');
@@ -197,7 +190,7 @@ pick('.address button').onclick = async event => {
    el.append(cube);find('.orbit-ring').append(el);
    return {el};
  });
- let rendered=-1,loaded=false,model=null,phase=0,lastTime=0,hover=false;
+ let rendered=-1,model=null,phase=0,lastTime=0,hover=false;
  const ring=find('.orbit-ring');
  for(const {el} of cards){
    const measure=()=>{
@@ -327,13 +320,8 @@ pick('.address button').onclick = async event => {
    }
    model={size,render,onScroll,tick};
    wake();
-   plain.hidden=specs.hidden=final.hidden=true;
    canvas.hidden=copy.hidden=false;
    root.classList.add('has-model');
- }
- async function fallback(){
-   specs.src='assets/character-2.webp';await specs.decode();
-   final.src=specs.src;await final.decode();loaded=true;rendered=-1;draw();
  }
  const clamp=x=>Math.min(1,Math.max(0,x)),mix=(a,b,t)=>a+(b-a)*t;
  function ease(a,b,x){const t=clamp((x-a)/(b-a));return t*t*(3-2*t)}
@@ -393,12 +381,6 @@ pick('.address button').onclick = async event => {
    rendered=p;
    const position=place(x-s/2,top,s/800);
    for(const person of people)person.style.transform=position;
-   if(!model){
-   const reveal=loaded?ease(.235,.345,p):0;
-   specs.hidden=!reveal;plain.hidden=reveal===1;
-   specs.style.clipPath='inset(0 0 '+(100-100*reveal)+'% 0)';
-   plain.style.clipPath='inset('+100*reveal+'% 0 0 0)';
-   }
    if(p<.32){
      reverseName.style.maskSize=s+'px '+s+'px';
      reverseName.style.maskPosition='calc(50% + '+(x-w/2)+'px) calc(50% + '+(top+s/2-nameY)+'px)';
@@ -465,5 +447,5 @@ pick('.address button').onclick = async event => {
  if(new URLSearchParams(location.search).get('review')==='creative2'){
    window.addEventListener('load',()=>requestAnimationFrame(()=>scrollTo(0,start+span*.54)),{once:true});
  }
- resize();wake();portraits().catch(error=>{console.warn('Portrait fallback',error);fallback()});
+ resize();wake();portraits().catch(error=>console.warn('Orbit12 unavailable',error));
 }
