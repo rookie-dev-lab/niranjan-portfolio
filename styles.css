@@ -963,8 +963,9 @@ footer h2 { margin-top:28px; font-size:7.35cqw }
 @media(max-width:740px){.orbit{margin-top:-76px}}
 .orbit-names{letter-spacing:-.052em}
 .orbit-names span{padding-bottom:.04em}
-.orbit-ai{font-size:min(18.8vw,17svh);padding-bottom:min(5vw,4.4svh)}
-@media(max-width:767px){.orbit-ai{font-size:min(21vw,15svh);padding-bottom:min(7vw,4svh)}.orbit-names{top:15%;font-size:min(20vw,9.7svh)}}
+.orbit-ai{font-size:min(11vw,15svh);padding-bottom:min(5vw,4.4svh)}
+.orbit-ai strong{letter-spacing:-.035em}
+@media(max-width:767px){.orbit-ai{font-size:min(11vw,9svh);padding-bottom:min(7vw,4svh)}.orbit-names{top:15%;font-size:min(20vw,9.7svh)}}
 @media(min-width:768px) and (max-aspect-ratio:1/1){.orbit-product{top:39%;font-size:13vw}}
 
 .orbit-product strong{letter-spacing:-.047em}
