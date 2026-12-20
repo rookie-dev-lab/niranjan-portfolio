@@ -235,7 +235,7 @@ pick('.address button').onclick = async event => {
      if(o.isMesh&&o.material.transparent)o.material.depthWrite=false;
      if(o.morphTargetDictionary)channels.push(o);
    });
-   let expression=-1,dirty=true,manualYaw=0,lastTurn=-1;
+   let expression=-1,dirty=true,lastTurn=-1;
    const focus=new THREE.Vector3(0,camera.position.y,0);
    function size(){
      const pixels=Math.min(1700,Math.round(Math.max(geometry[0],geometry[2])*devicePixelRatio));
@@ -269,8 +269,8 @@ pick('.address button').onclick = async event => {
      const dt=previousTime?Math.min(.1,(now-previousTime)/1000):0;
      previousTime=now;
      lastTurn=turn;
-     // Turn toward the headline around the portrait centre, preserving drag input.
-     pivot.rotation.y=manualYaw-.39*turn;
+     // Turn toward the headline around the portrait centre.
+     pivot.rotation.y=-.39*turn;
      pivot.position.copy(focus).applyQuaternion(pivot.quaternion).negate().add(focus);
      expression=t;dirty=false;
      glasses.visible=true;
@@ -303,18 +303,6 @@ pick('.address button').onclick = async event => {
        if(maskPose!==pose){updateNameMask(canvas);maskPose=pose}
      }
    }
-   let startX,angle;
-   function rotate(y){manualYaw=y;dirty=true;render(expression)}
-   canvas.onpointerdown=e=>{startX=e.clientX;angle=manualYaw;canvas.setPointerCapture(e.pointerId)};
-   canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId))
-     rotate(angle+2*Math.PI*(e.clientX-startX)/canvas.getBoundingClientRect().width)};
-   canvas.onkeydown=e=>{
-     if(e.key==='Home')rotate(0);
-     else if(e.key==='ArrowLeft'||e.key==='ArrowRight')rotate(manualYaw+(e.key==='ArrowLeft'?-.15:.15));
-     else return;
-     e.preventDefault();
-   };
-   canvas.ondblclick=()=>rotate(0);
    canvas.addEventListener('webglcontextrestored',()=>{dirty=true;render(expression)});
    size();onScroll(0,p);render(ease(.235,.345,p));
    function tick(now){

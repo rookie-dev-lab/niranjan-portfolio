@@ -1042,8 +1042,7 @@ body:has(.orbit){overflow-x:clip}
 .orbit-card:nth-child(7),.orbit-card:nth-child(8){top:48%}
 }
 .orbit-person canvas{width:100%;height:100%;position:absolute;inset:0}
-.orbit-stage>.orbit-person canvas{pointer-events:auto;touch-action:pan-y;cursor:grab;clip-path:inset(4% 14% 0)}
-.orbit-stage>.orbit-person canvas:active{cursor:grabbing}
+.orbit-stage>.orbit-person canvas{pointer-events:none;clip-path:inset(4% 14% 0)}
 .orbit-stage .orbit-ring{display:contents;animation:none}
 .orbit-stage .orbit-ring[hidden]{display:none}
 .orbit-stage .orbit-ring .orbit-card{left:0;top:0;will-change:transform}
