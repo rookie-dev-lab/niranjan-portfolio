@@ -9,9 +9,9 @@
 <link rel="icon" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..700&amp;family=Caveat:wght@400&amp;family=Instrument+Serif:ital@1&amp;family=JetBrains+Mono:wght@400&amp;family=Schibsted+Grotesk:wght@400;500;600;700&amp;display=swap">
-<link rel="stylesheet" href="styles.css?v=work667">
+<link rel="stylesheet" href="styles.css?v=layers796">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js","core":"./vendor/three.core.js","loader":"./vendor/GLTFLoader.js","utils":"./vendor/BufferGeometryUtils.js"}}</script>
-<script type="module" src="main.js?v=work667"></script>
+<script type="module" src="main.js?v=layers796"></script>
 <style>
 .avatars { position:relative; color:#191919 }
 .avatars summary,.avatars li { display:flex; align-items:center; gap:2px }
@@ -418,10 +418,10 @@ footer.canvas-end {
     </figure>
   </section>
   <section class="wrap studio" id="labs" aria-labelledby="studio-title">
-  <div class="st-heading"><h2 id="studio-title">More than <em>screens.</em></h2><p>Good products need more than screens. So I also make the website, the system, the 3D and the motion. AI helps me do it faster.</p></div>
+  <div class="st-heading"><h2 id="studio-title">More than <em>screens.</em></h2><p><span class="st-small">Good products need more than screens. So I also make the website, the system, the 3D and the motion. AI helps me do it faster.</span><span class="st-wide">I design digital products and use AI to prototype them. I also work in 3D, illustration and motion.</span></p></div>
   <div class="st-grid">
     <article class="st-products">
-      <h3>I design products.</h3><p>Apps and dashboards, <span>idea to final screen.</span><span>end to end.</span></p>
+      <h3><span class="st-small">I design products.</span><span class="st-wide">Product design</span></h3><p>Apps and dashboards, <span>idea to final screen.</span><span>end to end.</span></p>
       <div class="st-preview">
         <div class="st-dashboard" hidden>New sign-ups <strong>1,284</strong><div><i style="height:36%"></i><i style="height:51%"></i><i style="height:42%"></i><i style="height:68%"></i><i style="height:58%"></i><i style="height:80%"></i><i style="height:100%"></i></div>M　T　W　T　F　S　S<p>Active now <b>312</b></p><p>Returning <b>64%</b></p></div>
         <div class="st-phone"><svg viewBox="0 0 234 126" aria-hidden="true"><rect width="234" height="126" fill="#dfe3ff"/><circle cx="168" cy="49" r="24" fill="#ffe27c"/><path fill="#a0a8ff" d="M0 88Q56 33 117 82Q166 42 234 80V126H0Z"/><path fill="#3b4bf2" d="M0 106Q74 74 234 104V126H0Z"/></svg>
@@ -433,8 +433,11 @@ footer.canvas-end {
       <div class="st-nav"><button aria-label="Previous" >‹</button><button aria-label="Dashboard" aria-pressed="false" ></button><button aria-label="Goa itinerary" aria-pressed="true"></button><button aria-label="Health" aria-pressed="false" ></button><button aria-label="Next" >›</button></div>
     </article>
     <article class="st-site">
-      <div><h3>I build websites.</h3><p>In HTML and CSS.</p>
+      <div><h3><span class="st-small">I build websites.</span><span class="st-wide">Web design</span></h3><p>In HTML and CSS.</p>
       <div class="st-steps"><button aria-pressed="false">1　Design</button><button aria-pressed="false">2　Code</button><button aria-pressed="false">3　Ship</button><button aria-pressed="true">4　Live</button></div></div>
+      <button class="st-wide layers" aria-label="Assemble website layers" aria-pressed="false">
+        <img src="assets/layers-0.svg" alt=""><img src="assets/layers-1.svg" alt=""><img src="assets/layers-2.svg" alt="">
+      </button>
       <div class="st-window"><div>● ● ● <span>niranjanreddy.in</span></div>
         <div class="st-wire" hidden><small>How I work</small><strong>How I <span>work.</span></strong><div class="st-notes"><i></i><i></i><i></i></div></div>
         <pre hidden>&lt;section id="how"&gt;
@@ -454,19 +457,25 @@ footer.canvas-end {
       </div>
     </article>
     <article class="st-kit">
-      <div><h3>I build design systems.</h3><p>Change one colour. Everything follows.</p>
+      <div><h3><span class="st-small">I build design systems.</span><span class="st-wide">Design systems</span></h3><p>Change one colour. Everything follows.</p>
       <div class="st-colors"><button style="--swatch:#3b4bf2" aria-label="indigo" aria-pressed="true"></button><button style="--swatch:#147d46" aria-label="green" aria-pressed="false"></button><button style="--swatch:#ce343b" aria-label="red" aria-pressed="false"></button><button style="--swatch:#19191e" aria-label="black" aria-pressed="false"></button></div><code>accent = indigo</code></div>
+      <div class="st-wide style-demo">
+        <output>#3B4BF2</output>
+        <label>Corner radius <output>16 px</output><input type="range" min="0" max="24" value="16" aria-label="Corner radius"></label>
+        <label>Soft shadow <input type="checkbox" role="switch" checked></label>
+      </div>
       <div class="st-ui" aria-hidden="true"><div><b>Book now</b><b>Save</b></div><div><span>Niranjan<i></i></span><u></u></div><div><b>✓</b> Window seat <small>Nonstop</small></div><div><b>Confirm booking</b></div></div>
     </article>
-    <article class="st-model"><h3>I model in 3D.</h3><p>Built and lit in Blender.</p><div class="st-note">yes, I<br>made him<svg viewBox="0 0 62 32"><path d="M3 3Q19 27 47 20M37 12L48 20L39 28" stroke="#545460" stroke-width="2" fill="none"/></svg></div>
-      <div class="st-face"><img loading="lazy" src="assets/labs-render.svg" alt="My Blender avatar"><div><img loading="lazy" src="assets/labs-mesh.svg" alt=""></div><i></i><input type="range" aria-label="Reveal the 3D mesh" value="50"></div>
+    <article class="st-model"><h3><span class="st-small">I model in 3D.</span><span class="st-wide">3D modelling</span></h3><p>Built and lit in Blender.</p><div class="st-note">yes, I<br>made him<svg viewBox="0 0 62 32"><path d="M3 3Q19 27 47 20M37 12L48 20L39 28" stroke="#545460" stroke-width="2" fill="none"/></svg></div>
+      <div class="st-face"><canvas class="st-wide" aria-hidden="true"></canvas><img loading="lazy" src="assets/labs-render.svg" alt="My Blender avatar"><div><canvas class="st-wide" aria-hidden="true"></canvas><img loading="lazy" src="assets/labs-mesh.svg" alt=""></div><i></i><input type="range" aria-label="Reveal the 3D mesh" value="50"></div>
     </article>
-    <article class="st-motion"><h3>I illustrate and animate.</h3><p>Scenes that move.</p>
+    <article class="st-motion"><h3><span class="st-small">I illustrate and animate.</span><span class="st-wide">Illustration &amp; motion</span></h3><p>Scenes that move.</p>
       <svg viewBox="0 0 312 164" role="img" aria-label="A plane follows a curved flight path above a keyframe timeline">
       <path fill="#efeff4" d="M0 99q1-11 12-11a16 16 0 0 1 31 0q12 0 12 11M196 61q1-11 12-11a16 16 0 0 1 31 0q12 0 12 11"/>
       <path d="M48 48Q144 112 242 52" fill="none" stroke="#3b4bf2" stroke-width="2" stroke-dasharray="3 5"/>
       <g class="st-plane"><g transform="rotate(-26)"><path fill="#a0a8ff" d="M-8 0L-23-30H-14L14 0Z"/><path fill="#dfe3ff" d="M-38-10H25Q60 0 25 10H-30Q-41 9-38-10"/><path fill="#3b4bf2" d="M-38 0L-44-20H-32L-23-10H-38M-8 3L-24 30H-13L13 3Z"/><path d="M21-8L33-3H21Z" fill="#19191e"/><path stroke="#19191e" stroke-dasharray="1 9" stroke-linecap="round" stroke-width="5" d="M-16-3H10"/></g></g>
       <path stroke="#3b4bf2" stroke-width="2" d="M5 150H307"/><path fill="#3b4bf2" d="M0 150l6-6 6 6-6 6ZM150 150l6-6 6 6-6 6ZM300 150l6-6 6 6-6 6Z"/><g class="st-playhead"><circle cx="306" cy="142" r="4"/><path stroke="black" stroke-width="2" d="M306 142v19"/></g></svg>
+      <input class="st-wide flight" type="range" aria-label="Scrub flight animation" min="0" max="100" value="100">
     </article>
     <article class="st-ai"><small>How I use AI</small><div><h3>I give the <mark>direction.</mark></h3><p>AI works from my brief, not the other way round.</p></div><div><h3>I know its <mark>limits.</mark></h3><p>I check what it gets wrong, every time.</p></div><div><h3>I protect the <mark>quality.</mark></h3><p>If it isn’t good enough, I redo it myself.</p></div></article>
   </div>

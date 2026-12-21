@@ -41,8 +41,27 @@
   colors.forEach(button=>button.onclick=()=>{
     colors.forEach(b=>b.setAttribute('aria-pressed',b===button));
     kit.style.setProperty('--accent',button.style.getPropertyValue('--swatch'));
+    kit.querySelector('output').textContent=button.style.getPropertyValue('--swatch').toUpperCase();
     kit.querySelector('code').textContent='accent = '+button.getAttribute('aria-label');
   });
+  const radius=kit.querySelector('input[type=range]');
+  radius.oninput=()=>{
+    kit.style.setProperty('--radius',radius.value+'px');
+    kit.querySelector('label output').textContent=radius.value+' px';
+  };
+  const layers=studio.querySelector('.layers');
+  layers.onclick=()=>layers.setAttribute('aria-pressed',layers.getAttribute('aria-pressed')!=='true');
+  layers.onpointerleave=()=>layers.setAttribute('aria-pressed','false');
+  const flight=studio.querySelector('.flight');
+  const motion=flight.parentElement;
+  const route=motion.querySelector('path[stroke-dasharray]');
+  flight.oninput=()=>{
+    motion.classList.add('manual');
+    const t=flight.value/100;
+    const point=route.getPointAtLength(route.getTotalLength()*t);
+    motion.style.setProperty('--plane','translate('+point.x+'px,'+point.y+'px) rotate('+(56-56*t)+'deg)');
+    motion.style.setProperty('--head','translateX('+(300*t-300)+'px)');
+  };
   const slider=studio.querySelector('.st-face input');
   slider.oninput=()=>slider.parentElement.style.setProperty('--cut',slider.value+'%');
 }
@@ -297,6 +316,60 @@ pick('.address button').onclick = async event => {
      }
    }
    canvas.addEventListener('webglcontextrestored',()=>{dirty=true;render(expression)});
+   // Capture both fixed views once, before any banner animation starts.
+   const comparison=matchMedia('(min-width:1000px)');
+   function captureComparison(){
+     if(!comparison.matches)return;
+     comparison.removeEventListener('change',captureComparison);
+     const [photo,mesh]=document.querySelectorAll('.st-face canvas');
+     const bust=scene.clone();
+     bust.getObjectByName('Headphones').visible=false;
+     bust.getObjectByName('Spectacles').visible=true;
+     const anchor=bust.getObjectByName('Orbit');
+     anchor.position.set(0,0,0);
+     anchor.rotation.y=0;
+     const view=camera.clone();
+     const preview=new THREE.WebGLRenderer({alpha:true,antialias:true});
+     preview.outputColorSpace=THREE.SRGBColorSpace;
+     preview.toneMapping=THREE.NoToneMapping;
+     preview.setSize(600,600,false);
+     function snapshot(target){
+       preview.render(bust,view);
+       target.width=target.height=600;
+       target.getContext('2d').drawImage(preview.domElement,0,0);
+     }
+     snapshot(photo);
+     const wire=new THREE.MeshBasicMaterial({color:0x5964db,wireframe:true});
+     bust.traverse(object=>{if(object.isMesh)object.material=wire});
+     snapshot(mesh);
+     // At thumbnail size the dense facial triangles merge. Add a coarser
+     // surface grid, clipped to the same silhouette, to keep contours visible.
+     const surface=new THREE.ShaderMaterial({
+       vertexShader:`varying vec3 pos;
+         void main(){
+           vec4 world=modelMatrix*vec4(position,1.);
+           pos=world.xyz;
+           gl_Position=projectionMatrix*viewMatrix*world;
+         }`,
+       fragmentShader:`varying vec3 pos;
+         void main(){
+           vec2 uv=(pos.xy+pos.z*vec2(.18,.23))*4.;
+           vec2 d=abs(fract(uv-.5)-.5)/max(fwidth(uv),vec2(.001));
+           float edge=1.-smoothstep(.6,1.8,min(d.x,d.y));
+           gl_FragColor=vec4(mix(vec3(.91,.92,1.),vec3(.16,.22,.85),edge),1.);
+         }`
+     });
+     bust.traverse(o=>{if(o.isMesh)o.material=surface});
+     preview.render(bust,view);
+     const overlay=mesh.getContext('2d');
+     overlay.globalAlpha=.85;
+     overlay.drawImage(preview.domElement,0,0);
+     surface.dispose();
+     wire.dispose();
+     preview.dispose();
+   }
+   comparison.addEventListener('change',captureComparison);
+   try{captureComparison()}catch(error){console.warn("Comparison unavailable",error)}
    size();onScroll(0,p);render(ease(.235,.345,p));
    function tick(now){
      const elapsed=(now-blinkAt)/1000;
