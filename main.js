@@ -620,3 +620,13 @@ pick('.address button').onclick = async event => {
  document.fonts.ready.then(layout);
  layout();
 }
+
+const badge=document.querySelector('.lanyard');
+badge.addEventListener('click',()=>{
+  const showDetails=badge.getAttribute('aria-expanded')!=='true';
+  badge.setAttribute('aria-expanded',String(showDetails));
+  badge.querySelector('.badge-back').setAttribute('aria-hidden',String(!showDetails));
+  badge.querySelector('.badge-front').setAttribute('aria-hidden',String(showDetails));
+  badge.querySelector('.flip-hint').textContent=showDetails?'flip back':'flip me';
+  badge.setAttribute('aria-describedby',showDetails?'badge-details':'');
+});
