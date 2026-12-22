@@ -211,14 +211,16 @@ pick('.address button').onclick = async event => {
  });
  let rendered=-1,model=null,phase=0,lastTime=0,hover=false;
  const ring=find('.orbit-ring');
+ const cubeHover=matchMedia('(min-width:768px) and (hover:hover) and (pointer:fine)');
  for(const {el} of cards){
    const measure=()=>{
      const rect=el.querySelector('.front').getBoundingClientRect();
      el.querySelector('.tool-selection span').textContent=Math.round(rect.width)+' × '+Math.round(rect.height);
    };
-   el.onpointerenter=e=>{if(e.pointerType==='mouse'){hover=true;measure()}};
-   el.querySelector('.tool-cube').ontransitionend=()=>{if(el.matches(':hover'))measure()};
-   el.onpointerleave=()=>{hover=false;wake()};
+   el.onpointerenter=e=>{if(e.pointerType==='mouse' && cubeHover.matches){el.classList.add('is-hovered');hover=true;measure()}};
+   el.querySelector('.tool-cube').ontransitionend=()=>{if(el.classList.contains('is-hovered'))measure()};
+   el.onpointerleave=el.onpointercancel=()=>{if(el.classList.contains('is-hovered')){el.classList.remove('is-hovered');hover=false;wake()}};
+   cubeHover.addEventListener('change',el.onpointerleave);
  }
  async function portraits(){
    const THREE=await import('three');
@@ -495,7 +497,7 @@ pick('.address button').onclick = async event => {
      el.style.transform=place(x+radius*side,center+rise*(depth-.22*side),.88+.145*depth);
      el.style.zIndex=depth>=0?5:1;
      el.style.opacity=1-ease(.155,.23,p);
-     el.style.pointerEvents=p>.155?'none':'auto';
+     el.style.pointerEvents=!cubeHover.matches || p>.155?'none':'auto';
    }
  }
  function wake(){
