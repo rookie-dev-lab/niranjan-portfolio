@@ -9,9 +9,9 @@
 <link rel="icon" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..700&amp;family=Caveat:wght@400&amp;family=Instrument+Serif:ital@1&amp;family=JetBrains+Mono:wght@400&amp;family=Schibsted+Grotesk:wght@400;500;600;700&amp;display=swap">
-<link rel="stylesheet" href="styles.css?v=badge804">
+<link rel="stylesheet" href="styles.css?v=mobile819">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js","core":"./vendor/three.core.js","loader":"./vendor/GLTFLoader.js","utils":"./vendor/BufferGeometryUtils.js"}}</script>
-<script type="module" src="main.js?v=badge804"></script>
+<script type="module" src="main.js?v=mobile819"></script>
 <style>
 .avatars { position:relative; color:#191919 }
 .avatars summary,.avatars li { display:flex; align-items:center; gap:2px }
@@ -122,114 +122,6 @@ footer.canvas-end {
   .end-meta>span span:last-child { display:block }
 }
 @media(max-width:365px) { .end-links .end-cv { font-size:12px; gap:4px; min-width:0 } }
-/* About */
-.profile { --blue:#3b4bf2; --ink:#19191e; padding:68px 0 72px; color:var(--ink); font:400 16px/1.5 "Schibsted Grotesk",sans-serif; container-type:inline-size }
-.profile :is(h3,h4,p,ul,ol,li) { margin:0; padding:0; list-style:none }
-.profile svg { width:20px; height:20px; flex:none }
-.profile-intro,.profile-info { display:grid; grid-template-columns:minmax(0,1fr) 41.6667%; column-gap:4.5833%; align-items:center }
-.profile-intro { grid-template-rows:repeat(4,auto); row-gap:24px; align-content:space-between }
-.profile-photo {
-  grid-column:2; grid-row:1/5; width:96%; justify-self:center;
-  position:relative; outline:1px solid var(--blue);
-  background:radial-gradient(ellipse at 50% 54%, #686cff16, transparent 70%);
-}
-.profile-photo img {
-  display:block; width:100%; height:auto;
-  filter:saturate(.85) contrast(.96);
-  -webkit-mask-image:linear-gradient(black 76%, transparent 100%);
-  mask-image:linear-gradient(black 76%, transparent 100%);
-}
-.profile-photo i {
-  position:absolute; width:7px; height:7px; box-sizing:border-box;
-  border:1px solid var(--blue); background:white; pointer-events:none;
-}
-.profile-photo i:nth-of-type(odd) { left:-4px }
-.profile-photo i:nth-of-type(even) { right:-4px }
-.profile-photo i:nth-of-type(-n+2) { top:-4px }
-.profile-photo i:nth-of-type(n+3) { bottom:-4px }
-.profile-photo .photo-size {
-  position:absolute; top:calc(100% + 6px); left:50%; transform:translateX(-50%);
-  white-space:nowrap; color:white; background:var(--blue); border-radius:3px;
-  padding:2px 6px; font:500 11px/14px "JetBrains Mono",monospace;
-  pointer-events:none; user-select:none;
-}
-.photo-size:empty { display:none }
-.profile h2 { font-size:min(6.667cqw,80px); line-height:1.2; letter-spacing:-.02em }
-.profile h2 em { font:italic 400 1.1em/1 var(--typography-font-editorial); color:var(--blue); letter-spacing:0 }
-.profile .profile-lead { font:700 2.833cqw/1.16 "Bricolage Grotesque",sans-serif; letter-spacing:-.02em; text-wrap:balance }
-.profile-story { color:#595968; font-size:clamp(16px,1.58cqw,19px); line-height:1.58 }
-.profile-story strong { font-weight:600; color:var(--blue) }
-.make { display:flex; gap:4cqw; align-items:center; text-transform:uppercase }
-.make>span { font:14px "JetBrains Mono",monospace; color:#595968; letter-spacing:.1em; white-space:nowrap }
-.reel { display:grid; justify-items:start; min-width:0 }
-.reel button { padding:0 15px; height:4.67cqw; position:relative; white-space:nowrap; text-transform:uppercase; font:700 3.6cqw/1 "Schibsted Grotesk",sans-serif; letter-spacing:-.04em; color:#a6a6af }
-.reel button:hover { color:#686879 }
-.reel [aria-pressed=true] { color:var(--ink) }
-.reel [aria-pressed=true]::after { content:"";position:absolute;inset:2px 0;pointer-events:none;
-  --edge:linear-gradient(var(--blue) 0 0);
-  background:var(--edge) left top,var(--edge) left top,var(--edge) right top,var(--edge) right top,var(--edge) left bottom,var(--edge) left bottom,var(--edge) right bottom,var(--edge) right bottom;
-  background-size:11px 2px,2px 11px;background-repeat:no-repeat }
-.profile-info { margin-top:44px; column-gap:5%; align-items:start }
-.practice { padding-top:8px }
-.practice h3 { display:flex; align-items:center; gap:12px; font-size:19px; font-weight:600 }
-.practice h3::after { content:""; height:1px; background:#dcdde4; flex:1 }
-.practice ul { display:flex; flex-wrap:wrap; gap:10px 9px; margin-top:16px }
-.practice ul+h3 { margin-top:40px }
-.practice li { display:flex; align-items:center; gap:8px; background:white; border-radius:8px; padding:9px 13px; line-height:22px; box-shadow:inset 0 0 0 1px #dcdde5 }
-.practice .areas li { background:#e9eaf3; border-radius:24px; box-shadow:none }
-.practice svg { width:16px; height:16px; color:#757586 }
-.practice li.is-focus svg { color:var(--blue) }
-.career { background:white; border-radius:18px; border:1px solid #eeeef2; box-shadow:0 6px 14px #1515220a,0 2px 4px #15152207 }
-.career>div,.career li>div { display:flex; align-items:center; justify-content:space-between }
-.career>div { padding:0 18px 0 24px; height:60px; border-bottom:1px solid #eeeef2 }
-.career :is(h3,h4) { font-size:16px; line-height:22px; font-weight:600 }
-.career button { display:grid; place-items:center; width:44px; height:44px; border-radius:8px; color:#545460 }
-.career button:hover { background:#f0f0f6 }
-.career [aria-expanded=true] svg { transform:rotate(45deg) }
-#next-version[hidden] { display:none }
-#next-version::before { border-color:var(--blue) }
-#next-version>div { color:var(--blue) }
-#next-version b { background:#eceeff; color:var(--blue) }
-#next-version .contact-line { display:flex; flex-wrap:wrap; align-items:center; gap:4px; color:var(--blue); font-weight:600; font-size:clamp(12px,3.6vw,14px) }
-#next-version a { overflow-wrap:anywhere }
-#next-version a:hover { text-decoration:underline }
-#next-version button { color:inherit }
-#next-version [role=status] { display:block; font-size:12px; color:var(--blue) }
-.career ol { padding:8px 24px 12px }
-.career li { position:relative; padding:16px 0 16px 40px }
-.career li::before { content:"";position:absolute; left:0;top:20px;width:12px;height:12px;box-sizing:border-box;border-radius:50%;border:2px solid var(--ink);background:white;z-index:1 }
-.career li:not(:last-child)::after { content:"";position:absolute;left:5px;top:26px;bottom:-26px;width:2px;background:#e3e3ea }
-.career li>div { height:18px; font:10px "JetBrains Mono",monospace; letter-spacing:.06em; color:#70707e;text-transform:uppercase; gap:8px; justify-content:start }
-.career li span { margin-left:auto;color:#70707e }
-.career li.current::before,.career li b { background:var(--blue);border-color:var(--blue) }
-.career li.current>div { color:var(--blue) }
-.career li b { font-size:9px; font-weight:400; color:white; border-radius:12px;padding:2px 7px }
-.career li h4 { margin:6px 0 }
-.career p { color:#595968; font-size:14px;line-height:21px }
-
-@media(max-width:1000px){
- .profile-intro,.profile-info { grid-template-columns:100%; gap:24px }
- .profile-intro { grid-template-rows:auto }
- .profile-photo { grid-area:3/1; margin-bottom:16px; max-width:460px; justify-self:center }
- .profile h2 { font-size:clamp(46px,15.5cqw,70px) }
- .profile .profile-lead { font-size:clamp(22px,7.14cqw,32px); text-wrap:initial }
- .make { gap:10px }
- .make>span { font-size:11px }
- .reel button { font-size:min(6.65cqw,36px); height:clamp(36px,10.28cqw,52px); padding-inline:9px }
- .profile-info { margin-top:38px; gap:36px }
- .practice { padding:0 }
- .practice ul { gap:8px 7px; margin-top:12px }
- .practice ul+h3 { margin-top:26px }
- .practice li { font-size:14px; gap:6px; padding:8px 10px }
-}
-@media(max-width:740px){
- .wrap.profile { width:calc(100% - 40px); padding:44px 0 48px }
- .career>div { padding:0 10px 0 16px }
- .career ol { padding-inline:16px }
- .career li { padding-left:36px }
-
-
-}
 </style>
 </head>
 <body class="ui-background" id="home">
@@ -482,9 +374,11 @@ footer.canvas-end {
   <div class="st-count"><span>1 / 6</span> · Swipe →</div>
 </section>
   <section class="wrap profile" id="about" aria-labelledby="profile-title">
+    <div class="profile-intro"><h2 id="profile-title">About <em>me.</em></h2></div>
     <div class="about-badge">
       <div class="about-copy">
         <p>Hi, I’m Niranjan. An AI product designer who works fast and still checks every detail.</p>
+        <p class="mobile-bio">I design apps, dashboards and websites at Coco Grid. AI helps me try more ideas in less time, and <span>I make the final call.</span></p>
         <p>I design apps, dashboards and websites at Coco Grid. <span>AI is part of how I work.</span> It helps me try more ideas and reach a working screen in less time.</p>
         <p>But fast isn’t the same as good. AI doesn’t know why someone stops at a button or gives up on a form. So I watch where people hesitate, and <span>I make the final call.</span></p>
       </div>
@@ -512,57 +406,6 @@ footer.canvas-end {
         <svg class="flip-arrow" viewBox="0 0 60 44" aria-hidden="true"><path d="M54 4Q50 32 8 32M18 23 7 32 18 40" fill="none" stroke="currentColor" stroke-width="2"/></svg>
       </button>
     </div>
-    <div class="profile-intro">
-      <h2 id="profile-title">About <em>me.</em></h2>
-      <p class="profile-lead">I’m a product designer. I use AI to turn rough ideas into prototypes people can try, question and improve.</p>
-      <div class="profile-photo">
-        <img src="assets/niranjan-about.png" width="500" height="625" loading="lazy" alt="Niranjan Reddy wearing pink neon glasses">
-        <i aria-hidden="true"></i><i aria-hidden="true"></i>
-        <i aria-hidden="true"></i><i aria-hidden="true"></i>
-        <span class="photo-size" aria-hidden="true"></span>
-      </div>
-      <div class="make" role="group" aria-label="I make">
-        <span>I make</span>
-        <div class="reel">
-          <button type="button" aria-pressed="false">3D visuals</button>
-          <button type="button" aria-pressed="true">Digital products</button>
-          <button type="button" aria-pressed="false">Prototypes</button>
-        </div>
-      </div>
-      <p class="profile-story">In 3D, I learned how much <strong>a small change in timing</strong> can affect the way something feels. I still think about that when I design a menu or a booking flow. AI helps me try more ideas. I decide what stays by watching <strong>where people hesitate.</strong></p>
-    </div>
-    <div class="profile-info">
-      <div class="practice">
-        <h3>Disciplines</h3>
-        <ul><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 16l5 5M18 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/></svg>User research</li>
-          <li class="is-focus"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3l16 9-7 2-3 7z"/></svg>Interaction design</li>
-          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l4 4-4 4-4-4zM6 8l4 4-4 4-4-4zM18 8l4 4-4 4-4-4zM12 14l4 4-4 4-4-4z"/></svg>Design systems</li>
-          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h5v5H4zM15 15h5v5h-5zM9 6h5a4 4 0 0 1 4 4v4"/></svg>Prototyping</li>
-          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></svg>3D & motion</li>
-          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3Q10 11 2 12Q10 13 10 21Q11 13 19 12Q11 11 10 3ZM19 2v6M16 5h6"/></svg>AI-assisted design</li>
-          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l5-1L21 7l-4-4L4 16zM14 6l4 4"/></svg>Visual design</li>
-          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v5H9zM3 16h6v5H3zM15 16h6v5h-6zM12 8v4M6 16v-4h12v4"/></svg>Information architecture</li>
-          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18"/></svg>Design to code</li></ul>
-        <h3>Product areas</h3>
-        <ul class="areas"><li>SaaS platforms</li><li>Travel & booking</li><li>Healthcare</li><li>B2B workflows</li><li>Web templates</li><li>Idea management</li><li>Rewards platforms</li><li>Enterprise software</li><li>Brand & social media</li></ul>
-      </div>
-      <div class="career">
-        <div><h3>Version history</h3><button type="button" aria-label="Show next version" aria-expanded="false" aria-controls="next-version"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></svg></button></div>
-        <ol>
-          <li id="next-version" hidden>
-            <div>V4 <b>Next</b></div>
-            <h4>Let’s work together.</h4>
-            <p>Have something in mind? Ping me 👋</p>
-            <p class="contact-line"><a href="mailto:niranjanuiuxdesigner@gmail.com">niranjanuiuxdesigner@gmail.com</a><button type="button" aria-label="Copy email address"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2zM15 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"/></svg></button></p>
-            <span role="status"></span>
-          </li>
-          <li class="current"><div>V3 <b>Current</b><span>Oct 2023 → Now</span></div><h4>UX/UI Designer · Coco Grid</h4><p>I design flows for SaaS and travel products, build UI kits and turn prototypes into HTML and CSS.</p></li>
-          <li><div>V2 <span>Apr 2022 – Jan 2023</span></div><h4>3D Artist · Blackcat Media &amp; Broadcast</h4><p>I created 3D assets and social media content to promote the show “The Tales of Panch Tantra”.</p></li>
-          <li><div>V1 <span>Jul 2021 – Mar 2022</span></div><h4>Freelance Designer</h4><p>I designed a collection of 3D NFTs called “Masked Men”.</p></li>
-        </ol>
-      </div>
-    </div>
-
   </section>
 </main>
 <footer id="contact" class="canvas-end" aria-label="Contact Niranjan Reddy">
@@ -639,74 +482,6 @@ footer.canvas-end {
       people.querySelector('summary').focus();
     }
   });
-}
-</script>
-<script>
-{
-  const profile = document.querySelector('#about');
-  const portrait = profile.querySelector('.profile-photo img');
-  const dimensions = profile.querySelector('.photo-size');
-  function measurePortrait() {
-    dimensions.textContent = portrait.offsetWidth + ' × ' + portrait.offsetHeight;
-  }
-  measurePortrait();
-  if ('ResizeObserver' in window) new ResizeObserver(measurePortrait).observe(portrait);
-  else window.addEventListener('resize', measurePortrait);
-  const reel = profile.querySelector('.reel');
-  const skills = profile.querySelectorAll('.practice ul:first-of-type li');
-  function choose(item) {
-    const buttons = [...reel.children];
-    const index = buttons.indexOf(item);
-    if (index < 0 || index === 1) return;
-    const before = buttons.map(b => b.getBoundingClientRect().top);
-    if (index === 0) reel.prepend(buttons[2]);
-    else reel.append(buttons[0]);
-    buttons.forEach((button, i) => {
-      button.setAttribute('aria-pressed',String(button === item));
-      const dy = before[i] - button.getBoundingClientRect().top;
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && Math.abs(dy) < button.offsetHeight * 1.5)
-        button.animate([{transform:'translateY('+dy+'px)'},{transform:'translateY(0)'}],{duration:260,easing:'ease-out'});
-    });
-    const selected = {'Digital products':1,'Prototypes':3,'3D visuals':4}[item.textContent];
-    skills.forEach((skill,i) => skill.classList.toggle('is-focus',i===selected));
-    item.focus({preventScroll:true});
-  }
-  reel.addEventListener('click',e=>choose(e.target.closest('button')));
-  reel.addEventListener('keydown',e=>{
-    if (e.key==='ArrowDown'||e.key==='ArrowUp') {
-      e.preventDefault();
-      choose(reel.children[e.key==='ArrowDown'?2:0]);
-    }
-  });
-  const next = profile.querySelector('#next-version');
-  const toggle = profile.querySelector('[aria-controls="next-version"]');
-  const feedback = next.querySelector('[role=status]');
-  toggle.onclick = () => {
-    next.hidden = !next.hidden;
-    toggle.setAttribute('aria-expanded', String(!next.hidden));
-    toggle.setAttribute('aria-label', next.hidden ? 'Show next version' : 'Hide next version');
-    feedback.textContent = '';
-  };
-  toggle.closest('.career').addEventListener('keydown', e => {
-    if (e.key === 'Escape' && !next.hidden) {
-      toggle.click();
-      toggle.focus({preventScroll:true});
-    }
-  });
-  next.querySelector('button').onclick=async()=>{
-    const email=next.querySelector('a');
-    try {
-      await navigator.clipboard.writeText(email.textContent);
-      feedback.textContent='Email copied';
-    } catch {
-      const range=document.createRange();
-      range.selectNodeContents(email);
-      const selection=window.getSelection();
-      selection.removeAllRanges();
-      selection.addRange(range);
-      feedback.textContent='Email selected. Use Copy.';
-    }
-  };
 }
 </script>
 </body>

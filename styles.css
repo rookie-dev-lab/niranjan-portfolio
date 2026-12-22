@@ -1335,11 +1335,14 @@ body:has(.orbit){overflow-x:clip}
 .st-face>div canvas{opacity:.62}
 }
 
-/* About — desktop ID */
-.about-badge{display:none}
-@media(min-width:1000px){
+/* About — reversible ID */
+.profile{--blue:#3b4bf2;--ink:#19191e;color:var(--ink);container-type:inline-size;font-family:var(--typography-font-body)}
+.profile h2 em{font:italic 400 1.1em/1 var(--typography-font-editorial);color:var(--blue);letter-spacing:0}
+.about-copy p{margin:0}
+.profile .mobile-bio{display:none}
+.profile svg{display:block}
+
   .wrap.profile{padding:0;display:grid;grid-template-columns:100%}
-  .profile .profile-info,.profile .profile-intro>*:not(h2){display:none}
   .profile .profile-intro{display:block;position:relative}
   .profile .profile-intro h2{position:absolute;top:4.667cqw;margin:0;font-size:6cqw;line-height:1.2;letter-spacing:-.05em}
   .about-badge{display:block;position:relative;height:75cqw;grid-area:1/1;width:100%}
