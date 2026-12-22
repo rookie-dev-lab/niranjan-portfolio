@@ -406,10 +406,10 @@ pick('.address button').onclick = async event => {
    cards.forEach((c,i)=>{c.el.hidden=i>=count;});
    const small=mobile?Math.min(w*.96,h*.5):Math.min(w*.49,h*.58);
    const baseSize=Math.min(w*(w<=h?.80:.665),h*.94,(h-115)/.89);
-   const first=mobile?Math.min(w*1.19,h*.545):baseSize*1.12;
+   const last=Math.min(w*(mobile?1.57:.94),h*.97);
+   const first=mobile?last:baseSize*1.12;
    // Crop extra shoulder height when the hair would reach the fixed header.
    const crop=mobile?0:Math.max(0,120-h+first*.89);
-   const last=Math.min(w*(mobile?1.57:.94),h*.97);
    geometry=[first,small,last,crop];model?.size();
 
    nameRow.style.fontSize=reverseName.style.fontSize=Math.min((w-(mobile?40:Math.max(100,w*.14)))/7.9,first*.198)+'px';
@@ -488,7 +488,7 @@ pick('.address button').onclick = async event => {
    if(!active){hover=false;return}
    const radius=Math.min(w*(mobile?.373:.36),first*.86);
    const rise=mobile?Math.min(23,h*.026):Math.min(first*.105,h*.073);
-   const center=mobile?Math.max(.425*h,top+s*.075)+Math.min(10,h*.012):Math.max(112+Math.min(52,h*.058)+rise*1.03,top+s*.105)+Math.min(28,h*.03);
+   const center=mobile?Math.max(105+rise,top+s*.075)+Math.min(10,h*.012):Math.max(112+Math.min(52,h*.058)+rise*1.03,top+s*.105)+Math.min(28,h*.03);
    for(let i=0;i<count;i++){
      const a=phase+i*2*Math.PI/count,depth=Math.sin(a),side=Math.cos(a);
      const el=cards[i].el;

@@ -1395,3 +1395,4 @@ body:has(.orbit){overflow-x:clip}
   .lanyard svg.flip-arrow{top:10cqw;right:-7cqw;width:16cqw;height:auto}
 }
 @media(prefers-reduced-motion:reduce){.badge-turn{transition:none}}
+@media(max-width:767px){.name-reverse .orbit-intro{color:white}}
