@@ -210,7 +210,7 @@ choices('.steps button', index => {
      const rect=el.querySelector('.front').getBoundingClientRect();
      el.querySelector('.tool-selection span').textContent=Math.round(rect.width)+' × '+Math.round(rect.height);
    };
-   el.onpointerenter=e=>{if(e.pointerType==='mouse' && cubeHover.matches){el.classList.add('is-hovered');hover=true;measure()}};
+   el.onpointerenter=e=>{if(e.pointerType==='mouse' && cubeHover.matches && el.style.pointerEvents==='auto'){el.classList.add('is-hovered');hover=true;measure()}};
    el.querySelector('.tool-cube').ontransitionend=()=>{if(el.classList.contains('is-hovered'))measure()};
    el.onpointerleave=el.onpointercancel=()=>{if(el.classList.contains('is-hovered')){el.classList.remove('is-hovered');hover=false;wake()}};
    cubeHover.addEventListener('change',el.onpointerleave);
@@ -480,7 +480,10 @@ choices('.steps button', index => {
    }
    const active=p<.23&&!reduce.matches;
    ring.hidden=!active;
-   if(!active){hover=false;return}
+   if(!active){
+     if(hover) for(const {el} of cards) el.onpointerleave();
+     return;
+   }
    const radius=Math.min(w*(mobile?.373:.36),first*.86);
    const rise=mobile?Math.min(23,h*.026):Math.min(first*.105,h*.073);
    const center=mobile?Math.max(105+rise,top+s*.075)+Math.min(10,h*.012):Math.max(112+Math.min(52,h*.058)+rise*1.03,top+s*.105)+Math.min(28,h*.03);
@@ -490,7 +493,14 @@ choices('.steps button', index => {
      el.style.transform=place(x+radius*side,center+rise*(depth-.22*side),.88+.145*depth);
      el.style.zIndex=depth>=0?5:1;
      el.style.opacity=1-ease(.155,.23,p);
-     el.style.pointerEvents=!cubeHover.matches || p>.155?'none':'auto';
+     // Rear cubes stay behind the portrait even when the pointer crosses them.
+     const interactive=depth>=0 && cubeHover.matches && p<=.155;
+     if(!interactive && el.classList.contains('is-hovered')) el.onpointerleave();
+     el.style.pointerEvents=interactive?'auto':'none';
+     const swing=phase*3+i*2.4;
+     el.style.setProperty('--pitch',(-16+6*Math.sin(swing)).toFixed(2)+'deg');
+     el.style.setProperty('--yaw',(9*Math.cos(phase*2+i*1.7)).toFixed(2)+'deg');
+     el.style.setProperty('--roll',(4*Math.sin(phase*2+i)).toFixed(2)+'deg');
    }
  }
  function wake(){
