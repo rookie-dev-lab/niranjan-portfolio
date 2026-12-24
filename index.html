@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..700&amp;family=Caveat:wght@400&amp;family=Instrument+Serif:ital@1&amp;family=JetBrains+Mono:wght@400&amp;family=Schibsted+Grotesk:wght@400;500;600;700&amp;display=swap">
 <link rel="stylesheet" href="styles.css?v=glass24b">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js","core":"./vendor/three.core.js","loader":"./vendor/GLTFLoader.js","utils":"./vendor/BufferGeometryUtils.js"}}</script>
-<script type="module" src="main.js?v=cube823"></script>
+<script type="module" src="main.js?v=routes24"></script>
 <style>
 .ui-header .menu-cta { display:none }
 @media (max-width:1247px) {
@@ -100,9 +100,9 @@ footer.canvas-end {
 <header class="glass-header">
   <a class="glass-brand" href="/"><span>NR</span>Niranjan Reddy</a>
   <nav aria-label="Main">
-    <a data-page="work" href="#work">Work</a>
-    <a data-page="services" href="#how-i-work">Services</a>
-    <a data-page="labs" href="#labs">Labs</a>
+    <a data-page="work" href="/work">Work</a>
+    <a data-page="services" href="/services">Services</a>
+    <a data-page="labs" href="/labs">Labs</a>
   </nav>
   <div class="glass-actions">
     <span class="glass-avatar" tabindex="0" role="img" aria-label="Niranjan">N<span aria-hidden="true">Niranjan</span></span>
@@ -130,8 +130,9 @@ footer.canvas-end {
   <a class="identity t-label-s" href="#home" aria-label="Niranjan Reddy, home"><b>NR</b><span class="identity-name" aria-hidden="true">Niranjan Reddy</span></a>
   <button class="toggle" aria-controls="menu" aria-expanded="false">Menu</button>
   <nav id="menu" aria-label="Main">
-    <a class="ui-menu-item t-mono-eyebrow" href="#work">Work<span class="ui-selection t-mono-micro" aria-hidden="true">80 × 32</span></a>
-    <a class="ui-menu-item t-mono-eyebrow" href="#labs">Labs<span class="ui-selection t-mono-micro" aria-hidden="true">80 × 32</span></a>
+    <a class="ui-menu-item t-mono-eyebrow" data-page="work" href="/work">Work<span class="ui-selection t-mono-micro" aria-hidden="true">80 × 32</span></a>
+    <a class="ui-menu-item t-mono-eyebrow" data-page="services" href="/services">Services<span class="ui-selection t-mono-micro" aria-hidden="true">80 × 32</span></a>
+    <a class="ui-menu-item t-mono-eyebrow" data-page="labs" href="/labs">Labs<span class="ui-selection t-mono-micro" aria-hidden="true">80 × 32</span></a>
     <a class="ui-menu-item t-mono-eyebrow" href="#about">About<span class="ui-selection t-mono-micro" aria-hidden="true">80 × 32</span></a>
     <a class="ui-menu-item t-mono-eyebrow" href="#contact">Contact<span class="ui-selection t-mono-micro" aria-hidden="true">80 × 32</span></a>
     <a class="button menu-cta" href="#contact">Get in touch →</a>
@@ -441,7 +442,7 @@ footer.canvas-end {
   const page = location.pathname.replace(/\/index\.html$/, '/').split('/')[1].replace(/\.html$/, '');
   if (!page) desktop.querySelector('.glass-brand').href = '#home';
   const section = /^(case-study|case-studies)$/.test(page) ? 'work' : page;
-  for (const link of desktop.querySelectorAll('nav a')) {
+  for (const link of document.querySelectorAll('header nav [data-page]')) {
     if (link.dataset.page === section) link.setAttribute('aria-current', 'page');
   }
   const header = document.querySelector('.ui-header');

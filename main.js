@@ -92,15 +92,24 @@ document.addEventListener('keydown', event => {
     toggle.focus();
   }
 });
-function currentPage() {
-  for (const link of menu.querySelectorAll('a')) {
-    if (link.hash === (location.hash || '#home')) link.setAttribute('aria-current', 'location');
-    else link.removeAttribute('aria-current');
-  }
-}
-window.addEventListener('hashchange', currentPage);
-currentPage();
 
+pick('.address button').onclick = async event => {
+  const address = event.currentTarget;
+  const status = pick('.message [role=status]');
+  try {
+    await navigator.clipboard.writeText(address.textContent);
+    status.textContent = 'EMAIL COPIED';
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents(address);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    status.textContent = 'EMAIL SELECTED — USE COPY';
+  }
+};
+
+if (pick('.orbit')) {
 // Home
 const projectDialog = pick('#work dialog');
 const workPanels = document.querySelectorAll('.work-panel');
@@ -138,22 +147,6 @@ choices('.steps button', index => {
   }
   pick('figcaption').textContent = captions[index];
 });
-
-pick('.address button').onclick = async event => {
-  const address = event.currentTarget;
-  const status = pick('.message [role=status]');
-  try {
-    await navigator.clipboard.writeText(address.textContent);
-    status.textContent = 'EMAIL COPIED';
-  } catch {
-    const range = document.createRange();
-    range.selectNodeContents(address);
-    const selection = window.getSelection();
-    selection.removeAllRanges();
-    selection.addRange(range);
-    status.textContent = 'EMAIL SELECTED — USE COPY';
-  }
-};
 
 // Home banner. Both render layers share one portrait transform.
 {
@@ -632,3 +625,5 @@ badge.addEventListener('click',()=>{
   badge.querySelector('.flip-hint').textContent=showDetails?'flip back':'flip me';
   badge.setAttribute('aria-describedby',showDetails?'badge-details':'');
 });
+
+}
