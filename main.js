@@ -603,7 +603,7 @@ choices('.steps button', index => {
  function layout(){
    section.classList.remove("is-pinned");
    if(!desktop.matches)return;
-   section.style.setProperty('--fit',Math.min(pin.clientWidth/1440,pin.clientHeight/900,1));
+   section.style.setProperty('--fit',Math.min(pin.clientWidth/1440,(pin.clientHeight-(innerWidth>=1000?144:0))/900,1));
    if(reduced.matches)show(stops[Math.max(0,current)]);
    else sync();
  }
@@ -682,7 +682,7 @@ if (homeBanner) {
   }
   function track() {
     if (!enabled.matches) return;
-    const next = starts.findLastIndex(top=>scrollY+1>=top);
+    const next = starts.findLastIndex(top=>scrollY+innerHeight*.5>=top);
     if(next===active) return;
     active=next;
     buttons.forEach((button,i)=>{
@@ -695,12 +695,9 @@ if (homeBanner) {
     bar.hidden=!enabled.matches;
     if(bar.hidden) return;
     const bottom=document.documentElement.scrollHeight-innerHeight;
-    starts=sections.map(([title],i)=>{
-      if(!i) return 0;
-      // Measure the sticky process heading relative to its unpinned start.
-      const pin=title.closest('.method-pin');
-      const offset=pin ? pin.parentElement.getBoundingClientRect().top-pin.getBoundingClientRect().top : 0;
-      return Math.min(bottom,scrollY+title.getBoundingClientRect().top+offset-128);
+    starts=sections.map(([title])=>{
+      const fold=title.closest('section,footer');
+      return Math.min(bottom,scrollY+fold.getBoundingClientRect().top);
     });
     track();
   }
