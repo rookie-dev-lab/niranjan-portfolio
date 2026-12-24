@@ -699,7 +699,21 @@ if (homeBanner) {
   });
   bar.style.height = (56 + (ticks.length-1)*10)+'px';
   document.querySelector('main').before(bar);
-  let starts=[], active=-1;
+  let starts=[], active=-1, scrollPosition=0;
+  const maxTickWidth=20;
+
+  function drawTicks(position) {
+    const highlighted = reduced.matches ? active*4 : Math.round(position);
+    ticks.forEach((tick,i)=>{
+      const base = i%4===0 ? 14 : 6;
+      const strength = Math.exp(-(((i-position)/2.2)**2));
+      const width = reduced.matches
+        ? (i===highlighted ? maxTickWidth : base)
+        : base+(maxTickWidth-base)*strength;
+      tick.style.width = width+'px';
+      tick.classList.toggle('scroll-tick',i===highlighted);
+    });
+  }
   function track() {
     if (!enabled.matches || !starts.length) return;
     const y = scrollY;
@@ -707,8 +721,8 @@ if (homeBanner) {
     const next = Math.min(previous+1,starts.length-1);
     const distance = starts[next]-starts[previous];
     const progress = distance>0 ? Math.max(0,Math.min(1,(y-starts[previous])/distance)) : 0;
-    const position = (previous+progress)*4;
-    const current = Math.round(position/4);
+    scrollPosition = (previous+progress)*4;
+    const current = Math.round(scrollPosition/4);
     if(current!==active){
       active=current;
       buttons.forEach((button,i)=>{
@@ -716,15 +730,15 @@ if (homeBanner) {
         else button.removeAttribute('aria-current');
       });
     }
-    const highlighted = reduced.matches ? active*4 : Math.round(position);
-    ticks.forEach((tick,i)=>{
-      const long = i%4===0;
-      const base = long ? 14 : 6;
-      const extra = reduced.matches ? 0 : (long?15:17)*Math.exp(-(((i-position)/2.2)**2));
-      tick.style.width = (reduced.matches && i===highlighted ? 20 : base+extra)+'px';
-      tick.classList.toggle('scroll-tick',i===highlighted);
-    });
+    drawTicks(scrollPosition);
   }
+  bar.addEventListener('pointermove', event=>{
+    if (event.pointerType!=='mouse' || reduced.matches) return;
+    const position = (event.clientY-bar.getBoundingClientRect().top-28)/10;
+    drawTicks(Math.max(0,Math.min(ticks.length-1,position)));
+  });
+  bar.addEventListener('pointerleave',()=>drawTicks(scrollPosition));
+  bar.addEventListener('pointercancel',()=>drawTicks(scrollPosition));
   function measure() {
     bar.hidden=!enabled.matches;
     if(bar.hidden) return;
