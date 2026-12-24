@@ -197,6 +197,8 @@ choices('.steps button', index => {
    return {el,cube,pointer:null,leanX:0,leanY:0};
  });
  let rendered=-1,model=null,phase=0,lastTime=0;
+ let entranceStart=null, renderedEntrance=0;
+ const entranceDuration=720;
  const ring=find('.orbit-ring');
  const cubeHover=matchMedia('(min-width:768px) and (hover:hover) and (pointer:fine)');
  for(const card of cards){
@@ -380,6 +382,9 @@ choices('.steps button', index => {
      }
    }
    model={size,render,onScroll,tick};
+   if(!reduce.matches && (!location.hash || location.hash==='#home') && Math.abs(scrollY-start)<=2){
+     entranceStart=performance.now();
+   }
    wake();
    canvas.hidden=copy.hidden=false;
    root.classList.add('has-model');
@@ -431,20 +436,32 @@ choices('.steps button', index => {
    model?.onScroll(p,next);
    p=next;
  }
- function draw(){
+ function draw(now=performance.now()){
    if(!geometry)return;
    const [first,small,last,crop]=geometry;
    const travel=ease(.18,.4,p), grow=ease(.68,.86,p);
    const s=mix(mix(first,small,travel),last,grow);
    const x=mix(mix(w/2,w-small*.34-w*(mobile?.035:.025),travel),w/2,grow);
    const top=h-s*.942-mix(-crop,0,travel)+s*.035*travel*(1-grow),eyes=top+s*.42;
-   if(rendered!==p){
+   // Move the portrait and its text mask together during the opening reveal.
+   let entranceOffset=0;
+   if(entranceStart!==null){
+     if(reduce.matches || Math.abs(scrollY-start)>2 || now>=entranceStart+entranceDuration){
+       entranceStart=null;
+     }else{
+       const remaining=1-clamp((now-entranceStart)/entranceDuration);
+       entranceOffset=Math.max(0,h-top)*remaining**3;
+     }
+   }
+   if(rendered!==p || renderedEntrance!==entranceOffset){
    rendered=p;
-   const position=place(x-s/2,top,s/800);
+   renderedEntrance=entranceOffset;
+   const portraitTop=top+entranceOffset;
+   const position=place(x-s/2,portraitTop,s/800);
    for(const person of people)person.style.transform=position;
    if(p<.32){
      reverseName.style.maskSize=s+'px '+s+'px';
-     reverseName.style.maskPosition='calc(50% + '+(x-w/2)+'px) calc(50% + '+(top+s/2-nameY)+'px)';
+     reverseName.style.maskPosition='calc(50% + '+(x-w/2)+'px) calc(50% + '+(portraitTop+s/2-nameY)+'px)';
    }
    letters.forEach((l,i)=>l.style.transform=reverseLetters[i].style.transform='translateY('+(-112*ease(.147+i*.006,.235+i*.006,p))+'%)');
    for(const row of [nameRow,reverseName])row.lastElementChild.style.opacity=1-ease(.13,.19,p);
@@ -511,7 +528,7 @@ choices('.steps button', index => {
      if(p!==targetProgress)advance(dt);
      const visibleNow=!document.hidden&&scrollY<start+span+h;
      if(visibleNow)model?.tick(time);
-     if(rendered!==p||p<.23)draw();
+     if(rendered!==p||p<.23)draw(time);
      if(p!==targetProgress||(visibleNow&&!reduce.matches&&(model||p<.23)))wake();
    });
  }
