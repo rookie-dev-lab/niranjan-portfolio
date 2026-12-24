@@ -778,3 +778,476 @@ if (homeBanner) {
   document.fonts.ready.then(measure);
   measure();
 }
+
+// The contact footer loads its physics engine when it approaches the viewport.
+const playground = document.querySelector('.end-playground');
+if (playground) {
+  const loadFooter = new IntersectionObserver(([entry], observer) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    const script = document.createElement('script');
+    script.src = new URL('./vendor/matter.min.js', import.meta.url).href;
+    script.addEventListener('load', () => {
+      document.fonts.load('700 140px "Bricolage Grotesque"').then(() => startFooter(playground, window.Matter));
+    }, {once:true});
+    document.head.append(script);
+  }, {rootMargin:'240px'});
+  loadFooter.observe(playground);
+}
+
+function startFooter(box, {Engine, Bodies, Body, Composite, Sleeping, Constraint, Vertices}) {
+  const layer = box.querySelector('.end-letters');
+  const measurements = box.querySelector('.end-measurements');
+  const toggle = box.querySelector('.end-switch');
+  const heading = box.querySelector('.end-instructions strong');
+  const instructions = box.querySelector('.end-instructions p');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const phone = matchMedia('(max-width:719px)');
+  const engine = Engine.create({enableSleeping:true});
+  engine.gravity.y = 1.5;
+  const inset = 24;
+  const frameTime = 1000 / 60;
+  const fontProbe = document.createElement('canvas').getContext('2d');
+  let letters = [], rows = [], width = 0, height = 0;
+  let tidy = false, dropped = false, visible = false, drag = null;
+  let flight = null, frame = 0, previous = 0, elapsed = 0, physicsTime = 0;
+  const clamp = (value, min, max) => Math.max(min,Math.min(max,value));
+  const font = size => '700 '+size+'px "Bricolage Grotesque"';
+  const element = (className, parent) => {
+    const node = document.createElement('div');
+    node.className = className;
+    parent.append(node);
+    return node;
+  };
+  const pixels = (node, values) => {
+    for (const [property,value] of Object.entries(values)) node.style[property] = value+'px';
+  };
+
+  function handles(node) {
+    for (const left of ['0%','100%']) for (const top of ['0%','100%']) {
+      const handle = element('end-handle',node);
+      Object.assign(handle.style,{left,top});
+    }
+  }
+
+  function glyphMetrics(character, size) {
+    fontProbe.font = font(size);
+    const metrics = fontProbe.measureText(character);
+    return {
+      left:metrics.actualBoundingBoxLeft,
+      ascent:metrics.actualBoundingBoxAscent,
+      width:metrics.actualBoundingBoxLeft+metrics.actualBoundingBoxRight,
+      height:metrics.actualBoundingBoxAscent+metrics.actualBoundingBoxDescent
+    };
+  }
+
+  function createGlyph(character, size, x, y) {
+    const metrics = glyphMetrics(character,size);
+    const canvas = document.createElement('canvas');
+    const resolution = Math.min(devicePixelRatio || 1,2);
+    canvas.width = Math.ceil(metrics.width*resolution);
+    canvas.height = Math.ceil(metrics.height*resolution);
+    const context = canvas.getContext('2d',{willReadFrequently:true});
+    context.scale(resolution,resolution);
+    context.font = font(size);
+    context.fillStyle = '#18181d';
+    context.fillText(character,metrics.left,metrics.ascent);
+    const ink = context.getImageData(0,0,canvas.width,canvas.height).data;
+    // One convex outline per glyph keeps contacts stable as a curved edge rolls.
+    const points=[];
+    for(let row=0;row<canvas.height;row++){
+      let first=-1,last=-1;
+      for(let col=0;col<canvas.width;col++){
+        if(ink[(row*canvas.width+col)*4+3]<100) continue;
+        if(first<0) first=col;
+        last=col;
+      }
+      if(first<0) continue;
+      for(const px of [first,last+1]) for(const py of [row,row+1]){
+        points.push({x:px/resolution-metrics.width/2,y:py/resolution-metrics.height/2});
+      }
+    }
+    const hull=Vertices.hull(points);
+    const centre=Vertices.centre(hull);
+    const body=Bodies.fromVertices(x+centre.x,y+centre.y,[hull],{
+      restitution:.25,friction:.5,frictionAir:.012,density:.0012,sleepThreshold:45
+    });
+    Body.setCentre(body,{x,y});
+    Composite.add(engine.world,body);
+    const node = element('end-letter',layer);
+    pixels(node,{width:metrics.width,height:metrics.height});
+    node.append(canvas);
+    handles(element('end-letter-outline',node));
+    const letter = {body,node,...metrics,target:null};
+    node.addEventListener('pointerdown',event=>grab(event,letter));
+    return letter;
+  }
+
+  function render() {
+    for (const {body,node,width,height} of letters) {
+      node.style.transform = 'translate3d('+(body.position.x-width/2)+'px,'+
+        (body.position.y-height/2)+'px,0) rotate('+body.angle+'rad)';
+    }
+  }
+
+  // Guard against fast throws crossing a wall. Normal contacts use Matter alone.
+  function inside({body}) {
+    let left=Infinity,right=-Infinity,top=Infinity,bottom=-Infinity;
+    for(const {x,y} of body.vertices){
+      left=Math.min(left,x);
+      right=Math.max(right,x);
+      top=Math.min(top,y);
+      bottom=Math.max(bottom,y);
+    }
+    const dx=Math.max(0,inset-left)+Math.min(0,width-inset-right);
+    const dy=Math.max(0,inset-top)+Math.min(0,height-inset-bottom);
+    if(dx || dy) Body.translate(body,{x:dx,y:dy});
+  }
+
+  function makeRows() {
+    const textRows=phone.matches?['Niranjan','Reddy']:['Niranjan Reddy'];
+    const gap=phone.matches?8:16;
+    const wordGap=48;
+    const entries=textRows.map(text=>Array.from(text.replace(' ','')).map((character,i)=>({
+      character,gap:i===0?0:(!phone.matches && i===8?wordGap:gap)
+    })));
+    const atFullSize=entries.map(row=>row.map(item=>glyphMetrics(item.character,140)));
+    const maxFont=Math.min(phone.matches?78:140,...entries.map((row,i)=>{
+      const gaps=row.reduce((sum,item)=>sum+item.gap,0);
+      const ink=atFullSize[i].reduce((sum,item)=>sum+item.width,0);
+      return Math.max(1,width-2*inset-gaps)*140/ink;
+    }));
+    return entries.map(row=>{
+      const glyphs=row.map(item=>({...item,...glyphMetrics(item.character,maxFont),size:maxFont}));
+      return {
+        glyphs,
+        width:glyphs.reduce((sum,item)=>sum+item.width+item.gap,0),
+        ascent:Math.max(...glyphs.map(item=>item.ascent)),
+        descent:Math.max(...glyphs.map(item=>item.height-item.ascent))
+      };
+    });
+  }
+
+  function layout() {
+    const oldWidth=width, oldHeight=height;
+    width=box.clientWidth;
+    height=box.clientHeight;
+    if(!width || !height || (oldWidth===width && oldHeight===height && letters.length)) return;
+    const previousLetters=letters.map(({body})=>({
+      x:body.position.x/oldWidth,y:body.position.y/oldHeight,angle:body.angle
+    }));
+    release(null,false);
+    flight=null;
+    Composite.clear(engine.world,false);
+    layer.replaceChildren();
+    letters=[];
+    const plans=makeRows(),rowGap=20;
+    const nameHeight=plans.reduce((sum,row)=>sum+row.ascent+row.descent,0)+rowGap*(plans.length-1);
+    let rowY=(height-nameHeight)/2;
+    rows=plans.map(plan=>{
+      let left=(width-plan.width)/2;
+      const group=plan.glyphs.map(glyph=>{
+        left+=glyph.gap;
+        const x=left+glyph.width/2;
+        const y=rowY+plan.ascent-glyph.ascent+glyph.height/2;
+        const letter=createGlyph(glyph.character,glyph.size,x,y);
+        letter.target={x,y};
+        left+=glyph.width;
+        const old=previousLetters[letters.length];
+        letters.push(letter);
+        if(!tidy && old && dropped && !reduced.matches){
+          Body.setPosition(letter.body,{x:old.x*width,y:old.y*height});
+          Body.setAngle(letter.body,old.angle);
+          inside(letter);
+        }
+        return letter;
+      });
+      rowY+=plan.ascent+plan.descent+rowGap;
+      return group;
+    });
+    const wall={isStatic:true,friction:.5};
+    const edge=inset+1-50;
+    Composite.add(engine.world,[
+      Bodies.rectangle(width/2,height-edge,width+200,100,wall),
+      Bodies.rectangle(width/2,edge,width+200,100,wall),
+      Bodies.rectangle(edge,height/2,100,height+200,wall),
+      Bodies.rectangle(width-edge,height/2,100,height+200,wall)
+    ]);
+    if(tidy) showMeasurements();
+    else if(reduced.matches) makePile(false);
+    else if(!dropped) prepareDrop();
+    render();
+    wake();
+  }
+
+  function prepareDrop() {
+    letters.forEach((letter,i)=>{
+      const {body,target,height:letterHeight}=letter;
+      Body.setPosition(body,{x:target.x+(i%2?6:-6),y:inset+letterHeight/2+12+(i%4)*12});
+      Body.setAngle(body,(i%3-1)*.17);
+      Body.setVelocity(body,{x:(i*5%7-3)*.85,y:0});
+      Body.setAngularVelocity(body,(i*11%7-3)*.026);
+      inside(letter);
+    });
+  }
+
+  function makePile(moving) {
+    measurements.classList.remove('is-visible');
+    letters.forEach((letter,i)=>{
+      const {body,target,height:letterHeight}=letter;
+      const angle=(i%2?1:-1)*(.13+Math.random()*.65);
+      if(moving){
+        Sleeping.set(body,false);
+        Body.setVelocity(body,{x:(Math.random()-.5)*5,y:-6-Math.random()*4});
+        Body.setAngularVelocity(body,(Math.random()-.5)*.12);
+      }else{
+        Body.setPosition(body,{x:target.x,y:height-inset-letterHeight/2-(i%3)*7});
+        Body.setAngle(body,angle);
+        Body.setVelocity(body,{x:0,y:0});
+        Body.setAngularVelocity(body,0);
+        inside(letter);
+      }
+    });
+  }
+
+  function tag(value,x,y) {
+    const node=element('end-tag',measurements);
+    node.textContent=Math.round(value);
+    pixels(node,{left:x,top:y});
+  }
+  function mark(className,left,top,width,height) {
+    const node=element(className,measurements);
+    pixels(node,{left,top,width,height});
+    return node;
+  }
+
+  function showMeasurements() {
+    measurements.replaceChildren();
+    const left=Math.min(...letters.map(l=>l.target.x-l.width/2))-16;
+    const right=Math.max(...letters.map(l=>l.target.x+l.width/2))+16;
+    const top=Math.min(...letters.map(l=>l.target.y-l.height/2))-16;
+    const bottom=Math.max(...letters.map(l=>l.target.y+l.height/2))+16;
+    handles(mark('end-measure-box',left,top,right-left,bottom-top));
+    rows.forEach(row=>{
+      const rowTop=phone.matches?Math.min(...row.map(l=>l.target.y-l.height/2))-8:top;
+      const rowBottom=phone.matches?Math.max(...row.map(l=>l.target.y+l.height/2))+8:bottom;
+      row.slice(1).forEach((letter,i)=>{
+        const start=row[i].target.x+row[i].width/2;
+        const gap=letter.target.x-letter.width/2-start;
+        mark('end-gap',start,rowTop,gap,rowBottom-rowTop);
+        if(!phone.matches) tag(gap,start+gap/2,bottom+20);
+      });
+    });
+    if(!phone.matches){
+      mark('end-guide',0,height/2,left,1);
+      mark('end-guide',right,height/2,width-right,1);
+      mark('end-guide',width/2,0,1,top);
+      mark('end-guide',width/2,bottom,1,height-bottom);
+      tag(left,left/2,height/2);
+      tag(width-right,(right+width)/2,height/2);
+      tag(top,width/2,top/2);
+      tag(height-bottom,width/2,(bottom+height)/2);
+    }
+    measurements.classList.add('is-visible');
+  }
+
+  function land(letter) {
+    Body.setPosition(letter.body,letter.target);
+    Body.setAngle(letter.body,0);
+    Body.setVelocity(letter.body,{x:0,y:0});
+    Body.setAngularVelocity(letter.body,0);
+  }
+
+  function flyToLayout(group, stagger) {
+    measurements.classList.remove('is-visible');
+    if(reduced.matches){
+      group.forEach(land);
+      flight=null;
+      showMeasurements();
+      render();
+    }else{
+      elapsed=0;
+      flight=group.map(({body,target},i)=>({
+        body,target,start:{...body.position},angle:Math.atan2(Math.sin(body.angle),Math.cos(body.angle)),delay:stagger*i
+      }));
+      wake();
+    }
+  }
+
+  function overshoot(progress) {
+    // Invert x for cubic-bezier(.34, 1.4, .64, 1) and evaluate y.
+    let low=0, high=1;
+    for(let i=0;i<12;i++){
+      const t=(low+high)/2, inverse=1-t;
+      const x=3*inverse*inverse*t*.34+3*inverse*t*t*.64+t**3;
+      if(x<progress) low=t; else high=t;
+    }
+    const t=(low+high)/2, inverse=1-t;
+    return 3*inverse*inverse*t*1.4+3*inverse*t*t+t**3;
+  }
+
+  toggle.onclick=()=>{
+    release(null,false);
+    tidy=!tidy;
+    dropped=true;
+    toggle.setAttribute('aria-checked',String(tidy));
+    heading.textContent=tidy?'Then I tidy it up.':'Every project starts like this.';
+    instructions.textContent=tidy?'Switch it off to break it again.':'Grab a letter and throw it. Then switch on Auto layout.';
+    if(tidy) flyToLayout(letters,28);
+    else {
+      flight=null;
+      makePile(!reduced.matches);
+      render();
+      wake();
+    }
+  };
+
+  function grab(event,letter) {
+    if(reduced.matches || drag || flight || event.button!==0) return;
+    event.preventDefault();
+    const rect=box.getBoundingClientRect();
+    const x=event.clientX-rect.left-box.clientLeft;
+    const y=event.clientY-rect.top-box.clientTop;
+    drag={letter,id:event.pointerId,x,y,offsetX:letter.body.position.x-x,offsetY:letter.body.position.y-y,
+      last:event.timeStamp,vx:0,vy:0};
+    dropped=true;
+    Sleeping.set(letter.body,false);
+    if(!tidy){
+      drag.spring=Constraint.create({
+        pointA:{x,y},bodyB:letter.body,pointB:{x:-drag.offsetX,y:-drag.offsetY},
+        length:0,stiffness:.12,damping:.12
+      });
+      Composite.add(engine.world,drag.spring);
+    }
+    letter.node.classList.add('is-held');
+    letter.node.setPointerCapture(event.pointerId);
+    measurements.classList.remove('is-visible');
+    wake();
+  }
+
+  function move(event) {
+    if(!drag || event.pointerId!==drag.id) return;
+    const rect=box.getBoundingClientRect();
+    const x=event.clientX-rect.left-box.clientLeft, y=event.clientY-rect.top-box.clientTop;
+    if(drag.spring) drag.spring.pointA={x:clamp(x,inset,width-inset),y:clamp(y,inset,height-inset)};
+    const dt=Math.max(8,event.timeStamp-drag.last);
+    drag.vx=(x-drag.x)*frameTime/dt;
+    drag.vy=(y-drag.y)*frameTime/dt;
+    Object.assign(drag,{x,y,last:event.timeStamp});
+  }
+
+  function release(event,animate=true,throwLetter=false) {
+    if(!drag || (event && event.pointerId!==drag.id)) return;
+    const {letter,id,vx,vy,last}=drag;
+    if(drag.spring) Composite.remove(engine.world,drag.spring);
+    drag=null;
+    letter.node.classList.remove('is-held');
+    if(letter.node.hasPointerCapture(id)) letter.node.releasePointerCapture(id);
+    if(!animate) return;
+    if(tidy) flyToLayout([letter],0);
+    else {
+      const speed=throwLetter && event.timeStamp-last<100?Math.hypot(vx,vy):0;
+      const scale=speed?Math.min(1,26/speed):0;
+      Sleeping.set(letter.body,false);
+      Body.setVelocity(letter.body,{x:vx*scale,y:vy*scale});
+      Body.setAngularVelocity(letter.body,clamp(vx*scale*.009,-.22,.22));
+      wake();
+    }
+  }
+
+  layer.addEventListener('pointermove',move);
+  window.addEventListener('pointerup',event=>release(event,true,true));
+  window.addEventListener('pointercancel',event=>release(event));
+  layer.addEventListener('lostpointercapture',event=>release(event));
+  window.addEventListener('blur',()=>release());
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden) pause();
+    else wake();
+  });
+
+  function pause() {
+    release(null,false);
+    if(tidy && !flight) {
+      letters.forEach(land);
+      showMeasurements();
+      render();
+    }
+    cancelAnimationFrame(frame);
+    frame=0;
+    previous=0;
+    physicsTime=0;
+  }
+
+  function wake() {
+    if(!frame && visible && !document.hidden && !reduced.matches) frame=requestAnimationFrame(update);
+  }
+
+  function update(now) {
+    frame=0;
+    if(!visible || document.hidden || reduced.matches) return;
+    const dt=previous?Math.min(34,now-previous):frameTime;
+    previous=now;
+    if(flight){
+      elapsed+=dt;
+      let done=true;
+      for(const {body,start,target,angle,delay} of flight){
+        const progress=clamp((elapsed-delay)/520,0,1);
+        const t=progress===0||progress===1?progress:overshoot(progress);
+        Body.setPosition(body,{x:start.x+(target.x-start.x)*t,y:start.y+(target.y-start.y)*t});
+        Body.setAngle(body,angle*(1-t));
+        if(progress<1) done=false;
+      }
+      letters.forEach(letter=>inside(letter));
+      if(done){
+        flight=null;
+        letters.forEach(land);
+        showMeasurements();
+      }
+    }else{
+      if(drag && tidy){
+        const {letter,x,y,offsetX,offsetY}=drag;
+        Body.setPosition(letter.body,{x:x+offsetX,y:y+offsetY});
+        inside(letter);
+      }
+      if(!tidy){
+        const step=frameTime/2;
+        physicsTime+=dt;
+        while(physicsTime>=step){
+          for(const {body} of letters){
+            const speed=Math.hypot(body.velocity.x,body.velocity.y);
+            if(speed>26) Body.setVelocity(body,{x:body.velocity.x*26/speed,y:body.velocity.y*26/speed});
+          }
+          Engine.update(engine,step);
+          letters.forEach(inside);
+          physicsTime-=step;
+        }
+      }
+    }
+    render();
+    if(flight || drag || (!tidy && letters.some(({body})=>!body.isSleeping))) wake();
+    else {previous=0;physicsTime=0}
+  }
+
+  new ResizeObserver(layout).observe(box);
+  new IntersectionObserver(([entry])=>{
+    visible=entry.isIntersecting;
+    if(visible){
+      dropped=true;
+      wake();
+    }else pause();
+  }).observe(box);
+  reduced.addEventListener('change',()=>{
+    pause();
+    flight=null;
+    if(tidy){
+      letters.forEach(land);
+      showMeasurements();
+    }else if(reduced.matches) makePile(false);
+    else letters.forEach(({body})=>Sleeping.set(body,false));
+    render();
+    wake();
+  });
+  layout();
+  box.classList.add('is-ready');
+  toggle.disabled=false;
+}
