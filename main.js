@@ -191,7 +191,6 @@ choices('.steps button', index => {
    for(const face of ['front','right','top','left','bottom','back']){
      const panel=document.createElement('span');panel.className=face;
      if(face==='front')panel.append(logo);
-     if(face==='left'||face==='right')panel.append(logo.cloneNode());
      cube.append(panel);
    }
    el.append(cube);find('.orbit-ring').append(el);
@@ -493,12 +492,12 @@ choices('.steps button', index => {
      el.style.pointerEvents=interactive?'auto':'none';
      // Keep the orbit running. Pointer lean only affects the cube inside it.
      const dx=card.pointer?card.pointer.x-cx:0,dy=card.pointer?card.pointer.y-cy:0;
-     card.leanX+=(Math.max(-10,Math.min(10,-dy*.24))-card.leanX)*.16;
-     card.leanY+=(Math.max(-12,Math.min(12,dx*.28))-card.leanY)*.16;
-     const turn=phase*(2.4+i*.23)*(i%2?-1:1)+i*2.1;
-     const yaw=35*Math.sin(turn)+card.leanY;
-     const pitch=-5+19*Math.cos(turn*.79+i)+card.leanX;
-     const roll=6*Math.sin(turn*.62+i);
+     card.leanX+=(Math.max(-2,Math.min(2,-dy*.06))-card.leanX)*.16;
+     card.leanY+=(Math.max(-3,Math.min(3,dx*.08))-card.leanY)*.16;
+     const turn=phase*(1.25+i*.12)*(i%2?-1:1)+i*2.1;
+     const yaw=(-20*side)+5*Math.sin(turn)+card.leanY;
+     const pitch=-16+3*Math.cos(turn*.79+i)+card.leanX;
+     const roll=2*Math.sin(turn*.62+i);
      cube.style.transform='rotateZ('+roll.toFixed(2)+'deg) rotateX('+pitch.toFixed(2)+'deg) rotateY('+yaw.toFixed(2)+'deg)';
    }
  }
