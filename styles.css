@@ -1495,6 +1495,9 @@ body:has(.orbit){overflow-x:clip}
   main > .wrap.work .section-head { margin-bottom:clamp(20px,3svh,36px) }
   main > .wrap.work h2 { font-size:clamp(48px,7.5svh,80px) }
   main > .wrap.studio .st-heading { margin-bottom:24px }
+  .profile .profile-intro h2 { line-height:1.04 }
+  .profile .profile-intro h2 em { font-size:6.67cqw }
+  .profile .about-copy { top:calc(4.667cqw + 6.67cqw * 1.04 + 24px) }
   main > .wrap.profile {
     padding-block:96px 24px; align-content:center;
   }
