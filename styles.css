@@ -981,8 +981,13 @@ body:has(.orbit){overflow-x:clip}
 .tool-cube{position:relative;transform-style:preserve-3d;width:100%;height:100%;pointer-events:none}
 .tool-cube span{position:absolute;inset:0;border:0;border-radius:0;background:#e1e3ee;backface-visibility:hidden}
 /* Overlap adjacent faces to seal subpixel gaps during rotation. */
-.tool-cube > span{inset:-.5px;display:grid;place-items:center}
-.tool-cube .front{background:linear-gradient(135deg,#fff 45%,#f8f9ff);transform:translateZ(calc(var(--tile) / 2));display:grid;place-items:center;box-shadow:0 6px 14px #1313340d}
+/* A shallow bevel catches light without opening gaps between the faces. */
+.tool-cube > span{
+ inset:-.5px;display:grid;place-items:center;
+ --face-bevel:inset 0 1px 1px rgb(255 255 255 / .65),inset 0 -1px 1px rgb(28 35 67 / .12);
+ box-shadow:var(--face-bevel);
+}
+.tool-cube .front{background:linear-gradient(135deg,#fff 45%,#f8f9ff);transform:translateZ(calc(var(--tile) / 2));display:grid;place-items:center;box-shadow:var(--face-bevel),0 6px 14px #1313340d}
 .tool-cube .left,.tool-cube .right{background:linear-gradient(135deg,#f1f2fa,#dce0ed)}
 .tool-cube img{width:60%;height:60%;object-fit:contain}
 .tool-cube .top{transform:rotateX(90deg) translateZ(calc(var(--tile)/2));background:#fdfdff}
