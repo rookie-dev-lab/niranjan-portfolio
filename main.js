@@ -198,7 +198,7 @@ choices('.steps button', index => {
  });
  let rendered=-1,model=null,phase=0,lastTime=0;
  let entranceStart=null, renderedEntrance=0;
- const entranceDuration=720;
+ const entranceDuration=1400;
  const ring=find('.orbit-ring');
  const cubeHover=matchMedia('(min-width:768px) and (hover:hover) and (pointer:fine)');
  for(const card of cards){
@@ -449,8 +449,8 @@ choices('.steps button', index => {
      if(reduce.matches || Math.abs(scrollY-start)>2 || now>=entranceStart+entranceDuration){
        entranceStart=null;
      }else{
-       const remaining=1-clamp((now-entranceStart)/entranceDuration);
-       entranceOffset=Math.max(0,h-top)*remaining**3;
+       const remaining=1-ease(0,entranceDuration,now-entranceStart);
+       entranceOffset=Math.max(0,h-top)*remaining;
      }
    }
    if(rendered!==p || renderedEntrance!==entranceOffset){
