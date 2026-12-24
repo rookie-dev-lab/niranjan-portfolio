@@ -1502,9 +1502,3 @@ body:has(.orbit){overflow-x:clip}
     background-clip:padding-box;
   }
 }
-@media (min-width:1000px) and (prefers-reduced-motion:no-preference) {
-  html:has(main > .orbit) { scroll-snap-type:y proximity }
-  main:has(> .orbit) > section,body:has(main > .orbit) footer.canvas-end {
-    scroll-snap-align:start;
-  }
-}

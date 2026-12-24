@@ -707,6 +707,27 @@ if (homeBanner) {
   bar.onfocusout=()=>{focused=-1;magnify()};
   enabled.addEventListener('change',measure);
   reduced.addEventListener('change',magnify);
+  // Native proximity snapping can pull the page across a large part of the viewport.
+  const snapDesktop = matchMedia('(min-width:1000px) and (prefers-reduced-motion:no-preference)');
+  function settleAtEdge() {
+    if (!snapDesktop.matches) return;
+    for (const [title] of sections) {
+      const distance = title.closest('section,footer').getBoundingClientRect().top;
+      if (Math.abs(distance) <= 24 && Math.abs(distance) > 1) {
+        window.scrollBy({top:distance,behavior:'smooth'});
+        break;
+      }
+    }
+  }
+  if ('onscrollend' in document) {
+    document.addEventListener('scrollend',settleAtEdge);
+  } else {
+    let settleTimer;
+    window.addEventListener('scroll',()=>{
+      clearTimeout(settleTimer);
+      settleTimer=setTimeout(settleAtEdge,150);
+    },{passive:true});
+  }
   window.addEventListener('scroll',track,{passive:true});
   window.addEventListener('resize',measure);
   new ResizeObserver(measure).observe(document.body);
