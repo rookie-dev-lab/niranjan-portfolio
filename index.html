@@ -98,6 +98,16 @@ footer.canvas-end {
   .end-meta>span span:last-child { display:block }
 }
 @media(max-width:365px) { .end-links .end-cv { font-size:12px; gap:4px; min-width:0 } }
+body:has(main > .orbit) footer.canvas-end {
+  width:100%; min-height:100svh; margin:0; border:0; border-radius:0;
+  align-content:space-evenly; padding-block:clamp(100px,13svh,128px) 32px;
+}
+@media(min-width:1000px) {
+  body:has(main > .orbit) footer.canvas-end {
+    padding-inline:calc((100% - var(--home-column)) / 2);
+    gap:clamp(24px,4svh,50px);
+  }
+}
 </style>
 </head>
 <body class="ui-background" id="home">
