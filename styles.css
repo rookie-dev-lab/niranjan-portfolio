@@ -1396,3 +1396,55 @@ body:has(.orbit){overflow-x:clip}
 }
 @media(prefers-reduced-motion:reduce){.badge-turn{transition:none}}
 @media(max-width:767px){.name-reverse .orbit-intro{color:white}}
+
+/* Desktop navigation. Keep the existing compact menu below the fit threshold. */
+.glass-header { display:none }
+@media (min-width:880px) {
+  html { scroll-padding-top:112px }
+  .ui-header { display:none }
+  .glass-header {
+    position:fixed; z-index:50; top:24px; left:50%; transform:translateX(-50%);
+    box-sizing:border-box; width:min(1040px,calc(100% - 48px)); height:72px;
+    padding:8px 12px; border-radius:100px; background:rgb(255 255 255 / .7);
+    -webkit-backdrop-filter:blur(24px); backdrop-filter:blur(24px);
+    box-shadow:0 14px 36px #0d0f331a,inset 1px 1.5px 1px #fffffff2,inset -1px -1.5px 1px #fff9,inset 0 0 18px #ffffff8c;
+    display:grid; grid-template-columns:1fr auto 1fr; align-items:center;
+    color:#18181d; font:600 16px/24px "Schibsted Grotesk",sans-serif; white-space:nowrap;
+  }
+  .glass-header :is(a,nav,.glass-actions) { display:flex; align-items:center; border-radius:100px }
+  .glass-header a { height:48px; box-sizing:border-box }
+  .glass-brand { justify-self:start; gap:12px }
+  .glass-brand span { display:grid; place-items:center; width:48px; height:48px; border-radius:50%; background:#18181d; color:white }
+  .glass-header nav { gap:4px }
+  .glass-header nav a { padding:12px 20px }
+  .glass-header nav [aria-current] {
+    color:#3b4bf2; background:#fffc;
+    box-shadow:0 4px 10px #0d0f331f,inset 1px 1.5px 1px #fffffff2,inset -1px -1.5px 1px #fff9,inset 0 0 8px #ffffff8c;
+  }
+  .glass-actions { justify-self:end }
+  .glass-actions a {
+    margin-left:16px; padding:12px 24px; background:#3b4bf2; color:white;
+    box-shadow:0 6px 16px #0d0f332e,inset 0 1.5px 1px #ffffff73,inset 0 -6px 12px #ffffff24;
+  }
+  .glass-avatar {
+    position:relative; display:grid; place-items:center; width:30px; height:30px; border-radius:50%;
+    background:#3b4bf2; box-shadow:inset 0 0 0 2px white; color:white; font-size:12px; line-height:16px;
+  }
+  .glass-avatar + .glass-avatar { margin-left:-8px; background:#18181d }
+  .glass-avatar span {
+    position:absolute; top:59px; left:50%; transform:translateX(-50%); background:inherit;
+    padding:3px 8px; border-radius:4px; opacity:0; pointer-events:none;
+  }
+  .glass-avatar:focus-visible span { opacity:1 }
+  .glass-header :focus-visible { outline:3px solid #18181d; outline-offset:2px }
+  @media (hover:hover) and (pointer:fine) {
+    .glass-avatar:hover span { opacity:1 }
+    .glass-actions:has(.glass-avatar:hover) .glass-avatar:not(:hover) span { opacity:0 }
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    .glass-avatar span { transition:opacity 150ms ease-out }
+  }
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+    .glass-header { background:rgb(255 255 255 / .95) }
+  }
+}
