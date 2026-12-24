@@ -699,29 +699,31 @@ if (homeBanner) {
   });
   bar.style.height = (56 + (ticks.length-1)*10)+'px';
   document.querySelector('main').before(bar);
-  let starts=[], active=-1, pointer=null, focused=-1;
-  function magnify() {
-    const y = pointer ?? (focused<0 ? null : focused*40);
-    const nearest = y===null ? -1 : Math.max(0,Math.min(buttons.length-1,Math.round(y/40)));
-    bar.classList.toggle('expanded',nearest>=0);
-    buttons.forEach((button,i)=>button.classList.toggle('nearest',i===nearest));
-    ticks.forEach((tick,i)=>{
-      const small = i%4!==0;
-      const base = small ? 6 : i===active*4 ? 20 : 14;
-      const extra = y===null || reduced.matches ? 0 : (small?16:22)*Math.exp(-(((i*10-y)/22)**2));
-      tick.style.width = (i===nearest*4 && !reduced.matches ? 36 : Math.min(36,base+extra))+'px';
-    });
-  }
+  let starts=[], active=-1;
   function track() {
-    if (!enabled.matches) return;
-    const next = starts.findLastIndex(top=>scrollY+innerHeight*.5>=top);
-    if(next===active) return;
-    active=next;
-    buttons.forEach((button,i)=>{
-      if(i===active) button.setAttribute('aria-current','location');
-      else button.removeAttribute('aria-current');
+    if (!enabled.matches || !starts.length) return;
+    const y = scrollY;
+    const previous = Math.max(0,starts.findLastIndex(top=>y>=top-1));
+    const next = Math.min(previous+1,starts.length-1);
+    const distance = starts[next]-starts[previous];
+    const progress = distance>0 ? Math.max(0,Math.min(1,(y-starts[previous])/distance)) : 0;
+    const position = (previous+progress)*4;
+    const current = Math.round(position/4);
+    if(current!==active){
+      active=current;
+      buttons.forEach((button,i)=>{
+        if(i===active) button.setAttribute('aria-current','location');
+        else button.removeAttribute('aria-current');
+      });
+    }
+    const highlighted = reduced.matches ? active*4 : Math.round(position);
+    ticks.forEach((tick,i)=>{
+      const long = i%4===0;
+      const base = long ? 14 : 6;
+      const extra = reduced.matches ? 0 : (long?15:17)*Math.exp(-(((i-position)/2.2)**2));
+      tick.style.width = (reduced.matches && i===highlighted ? 20 : base+extra)+'px';
+      tick.classList.toggle('scroll-tick',i===highlighted);
     });
-    magnify();
   }
   function measure() {
     bar.hidden=!enabled.matches;
@@ -733,12 +735,8 @@ if (homeBanner) {
     });
     track();
   }
-  bar.onpointermove=e=>{pointer=e.clientY-bar.getBoundingClientRect().top-28;focused=-1;magnify()};
-  bar.onpointerleave=()=>{pointer=null;magnify()};
-  bar.onfocusin=e=>{if(e.target.matches(':focus-visible')){pointer=null;focused=buttons.indexOf(e.target);magnify()}};
-  bar.onfocusout=()=>{focused=-1;magnify()};
   enabled.addEventListener('change',measure);
-  reduced.addEventListener('change',magnify);
+  reduced.addEventListener('change',track);
   // Native proximity snapping can pull the page across a large part of the viewport.
   const snapDesktop = matchMedia('(min-width:1000px) and (prefers-reduced-motion:no-preference)');
   function settleAtEdge() {
