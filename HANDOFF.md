@@ -1,11 +1,11 @@
 # Portfolio handoff
 
 - **Publish** — GitHub Pages serves the root of `dev` in `rookie-dev-lab/niranjan-portfolio`. Pushing there updates https://niranjanreddy.in/ automatically. No build. Keep `CNAME` and allow for Pages caching.
-- **Local** — From `/Users/niranjan/Documents/Portfolio/header-preview-dec24` (the active repo, despite its name), run `python3 -m http.server 8975 --bind 127.0.0.1`. Open http://127.0.0.1:8975/. The parent folder is an older checkout.
-- **Sources** — [Figma](https://www.figma.com/design/CAeKJKEzHc9yAmgtDuXpdA/Portfolio?node-id=138-1229) has Home under VIsuals and components under UI Kit. On Niranjan’s Mac, `/Users/niranjan/Documents/Codex/2026-12-13/new-chat-5/outputs/` contains `Orbit12.blend`, the matching `Orbit12.glb`, `Orbit12-Codex.zip` and `Orbit12-Smooth.patch`. The site uses `assets/Orbit12.glb`. Transfer the Blender source separately.
+- **Local** — From `/Users/niranjan/Documents/Portfolio`, run `python3 -m http.server 8975 --bind 127.0.0.1`. Open http://127.0.0.1:8975/. Earlier versions are in `old files/`, which is not in git.
+- **Sources** — [Figma](https://www.figma.com/design/CAeKJKEzHc9yAmgtDuXpdA/Portfolio?node-id=138-1229) has Home under VIsuals and components under UI Kit. On Niranjan’s Mac, `/Users/niranjan/Documents/Codex/2026-12-13/new-chat-5/outputs/` contains `Orbit12.blend`, the matching `Orbit12.glb`, `Orbit12-Codex.zip` and `Orbit12-Smooth.patch`. The site uses `assets/models/Orbit12.glb`. Transfer the Blender source separately.
 - **Unfinished** — Work, Services and Labs have empty main areas. Home projects are previews. The glass header is a CSS approximation. Retest the new footer on physical touch devices. Rectangle clamps fought the physics engine and made letters jump. The current implementation uses convex glyph outlines and spring dragging.
 
-## Fragile behaviour in main.js and styles.css
+## Fragile behaviour in js/main.js and css/styles.css
 
 - **Portrait** — Both colour layers and the name mask share one transform. Slowing the entrance alone still caused a flash. Start below the viewport before the first render. Preserve GLB animation tracks, camera crop and cached silhouettes.
 - **Orbit** — Cube depth switches around the head. Orbit position and local tilt are separate so pointer movement cannot interrupt the path. Keep one logo per cube and check touch for sticky hover.

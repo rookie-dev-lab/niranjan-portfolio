@@ -1,9 +1,46 @@
 # Niranjan Reddy — Portfolio
 
-Static HTML, CSS and JavaScript. No build step. Serve the repository root with a static server, for example `python3 -m http.server 8000`.
+Static HTML, CSS and JavaScript. No build step.
 
-[Home design](https://www.figma.com/design/CAeKJKEzHc9yAmgtDuXpdA/Portfolio?node-id=138-1229)
+## Structure
 
-Keep all CSS in styles.css in this order: Figma variables, text styles, reusable UI kit, then rules grouped by page. Keep all scripts in main.js. Use new branches from dev for major changes and merge back into dev after testing.
+```
+index.html               Home
+work/index.html          Work page      (address: /work)
+services/index.html      Services page  (address: /services)
+labs/index.html          Labs page      (address: /labs)
 
-The first process board is HTML. Steps 2–4 use static Figma exports in assets/step-1.png through step-3.png. Project titles are previews pending case studies. Fonts load from Google Fonts. No animation or 3D runtime.
+css/styles.css           All styles
+js/main.js               All scripts
+js/vendor/               Libraries made by others: three.js, Matter.js. Do not edit
+
+images/                  Pictures used on the site
+  tools/                 Logos on the cubes around the portrait
+  process/               How I work, phone steps
+  labs/                  More than screens
+assets/                  Other files
+  models/Orbit12.glb     3D portrait
+  Niranjan-Reddy-CV.pdf  CV. Keep this path, people may have the link
+
+favicon.svg, CNAME       Must stay in the root
+HANDOFF.md               How publishing works, unfinished parts, fragile parts
+```
+
+`old files/` exists only on Niranjan's Mac. Git ignores it.
+
+## Run locally
+
+```
+python3 -m http.server 8975 --bind 127.0.0.1
+```
+
+Then open http://127.0.0.1:8975/
+
+## Rules
+
+- Keep all CSS in `css/styles.css` in this order: Figma variables, text styles, reusable UI kit, then rules grouped by page.
+- Keep all scripts in `js/main.js`.
+- After changing CSS or JavaScript, change the `?v=` text in every HTML page, so browsers load the new file.
+- `dev` is the live site. Make bigger changes on a new branch and merge after testing.
+
+[Home design in Figma](https://www.figma.com/design/CAeKJKEzHc9yAmgtDuXpdA/Portfolio?node-id=138-1229)

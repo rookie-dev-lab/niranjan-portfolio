@@ -837,7 +837,7 @@ footer h2 { margin-top:28px; font-size:7.35cqw }
 .st-face{position:absolute;top:30px;left:104px;width:264px;aspect-ratio:1;--cut:50%}
 .st-face img,.st-face>div,.st-face input{position:absolute;inset:0;width:100%;height:100%;margin:0}
 .st-face>div{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
-.st-face>div:after{content:"";position:absolute;inset:0;background:linear-gradient(#747aff99 1px,transparent 1px),linear-gradient(90deg,#747aff99 1px,transparent 1px);background-size:15px 15px;mask:url(assets/labs-mesh.svg) center/contain no-repeat}
+.st-face>div:after{content:"";position:absolute;inset:0;background:linear-gradient(#747aff99 1px,transparent 1px),linear-gradient(90deg,#747aff99 1px,transparent 1px);background-size:15px 15px;mask:url(../images/labs/labs-mesh.svg) center/contain no-repeat}
 .st-face i{position:absolute;left:var(--cut);height:100%;width:1px;background:var(--a)}
 .st-face i:after{content:"‹ ›";position:absolute;top:80%;left:0;transform:translate(-50%);width:24px;text-align:center;font:16px/22px sans-serif;border:2px solid white;background:var(--a);color:white;border-radius:50%}
 .st-face input{opacity:0;cursor:ew-resize;touch-action:pan-y}

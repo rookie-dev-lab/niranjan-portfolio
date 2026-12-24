@@ -142,7 +142,7 @@ choices('.steps button', index => {
   pick('.board').hidden = index !== 0;
   image.hidden = index === 0;
   if (index) {
-    image.src = 'assets/step-' + index + '.png';
+    image.src = 'images/process/step-' + index + '.png';
     image.alt = ['','Sticky notes grouped into three problems','Revised analytics dashboard','Dashboard with developer annotations'][index];
   }
   pick('figcaption').textContent = captions[index];
@@ -185,7 +185,7 @@ choices('.steps button', index => {
  }
  const cards=apps.map(([name,file])=>{
    const el=document.createElement('div'),logo=new Image();
-   logo.alt='';logo.src='assets/apps/'+file;el.className='orbit-card';
+   logo.alt='';logo.src='images/tools/'+file;el.className='orbit-card';
    const cube=document.createElement('div');
    cube.className='tool-cube';
    for(const face of ['front','right','top','left','bottom','back']){
@@ -215,7 +215,7 @@ choices('.steps button', index => {
    const THREE=await import('three');
    const {GLTFLoader}=await import('loader');
    const [canvas,copy]=stage.querySelectorAll('canvas');
-   const gltf=await new GLTFLoader().loadAsync('./assets/Orbit12.glb');
+   const gltf=await new GLTFLoader().loadAsync('./assets/models/Orbit12.glb');
    const scene=gltf.scene,camera=gltf.cameras[0],pivot=scene.getObjectByName('Orbit');
    // Keep the banner crop despite the wider studio camera.
    camera.position.y=1.986;
