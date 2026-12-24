@@ -191,29 +191,23 @@ choices('.steps button', index => {
    for(const face of ['front','right','top','left','bottom','back']){
      const panel=document.createElement('span');panel.className=face;
      if(face==='front')panel.append(logo);
+     if(face==='left'||face==='right')panel.append(logo.cloneNode());
      cube.append(panel);
    }
-   const caption=document.createElement('small');caption.textContent=name;
-   const selection=document.createElement('div');
-   selection.className='tool-selection';
-   selection.innerHTML='<i></i><i></i><i></i><i></i><span></span>';
-   const front=cube.querySelector('.front');
-   front.append(caption,selection);
    el.append(cube);find('.orbit-ring').append(el);
-   return {el};
+   return {el,cube,pointer:null,leanX:0,leanY:0};
  });
- let rendered=-1,model=null,phase=0,lastTime=0,hover=false;
+ let rendered=-1,model=null,phase=0,lastTime=0;
  const ring=find('.orbit-ring');
  const cubeHover=matchMedia('(min-width:768px) and (hover:hover) and (pointer:fine)');
- for(const {el} of cards){
-   const measure=()=>{
-     const rect=el.querySelector('.front').getBoundingClientRect();
-     el.querySelector('.tool-selection span').textContent=Math.round(rect.width)+' × '+Math.round(rect.height);
+ for(const card of cards){
+   const {el}=card;
+   el.onpointerenter=el.onpointermove=e=>{
+     if(e.pointerType==='mouse' && cubeHover.matches && el.style.pointerEvents==='auto'){
+       card.pointer={x:e.clientX,y:e.clientY};
+     }
    };
-   el.onpointerenter=e=>{if(e.pointerType==='mouse' && cubeHover.matches && el.style.pointerEvents==='auto'){el.classList.add('is-hovered');hover=true;measure()}};
-   el.querySelector('.tool-cube').ontransitionend=()=>{if(el.classList.contains('is-hovered'))measure()};
-   el.onpointerleave=el.onpointercancel=()=>{if(el.classList.contains('is-hovered')){el.classList.remove('is-hovered');hover=false;wake()}};
-   cubeHover.addEventListener('change',el.onpointerleave);
+   el.onpointerleave=el.onpointercancel=()=>{card.pointer=null};
  }
  async function portraits(){
    const THREE=await import('three');
@@ -481,7 +475,7 @@ choices('.steps button', index => {
    const active=p<.23&&!reduce.matches;
    ring.hidden=!active;
    if(!active){
-     if(hover) for(const {el} of cards) el.onpointerleave();
+     for(const card of cards) card.pointer=null;
      return;
    }
    const radius=Math.min(w*(mobile?.373:.36),first*.86);
@@ -489,18 +483,23 @@ choices('.steps button', index => {
    const center=mobile?Math.max(105+rise,top+s*.075)+Math.min(10,h*.012):Math.max(112+Math.min(52,h*.058)+rise*1.03,top+s*.105)+Math.min(28,h*.03);
    for(let i=0;i<count;i++){
      const a=phase+i*2*Math.PI/count,depth=Math.sin(a),side=Math.cos(a);
-     const el=cards[i].el;
-     el.style.transform=place(x+radius*side,center+rise*(depth-.22*side),.88+.145*depth);
+     const card=cards[i],{el,cube}=card;
+     const cx=x+radius*side,cy=center+rise*(depth-.22*side);
+     el.style.transform=place(cx,cy,.88+.145*depth);
      el.style.zIndex=depth>=0?5:1;
      el.style.opacity=1-ease(.155,.23,p);
-     // Rear cubes stay behind the portrait even when the pointer crosses them.
      const interactive=depth>=0 && cubeHover.matches && p<=.155;
-     if(!interactive && el.classList.contains('is-hovered')) el.onpointerleave();
+     if(!interactive) card.pointer=null;
      el.style.pointerEvents=interactive?'auto':'none';
-     const swing=phase*3+i*2.4;
-     el.style.setProperty('--pitch',(-16+6*Math.sin(swing)).toFixed(2)+'deg');
-     el.style.setProperty('--yaw',(9*Math.cos(phase*2+i*1.7)).toFixed(2)+'deg');
-     el.style.setProperty('--roll',(4*Math.sin(phase*2+i)).toFixed(2)+'deg');
+     // Keep the orbit running. Pointer lean only affects the cube inside it.
+     const dx=card.pointer?card.pointer.x-cx:0,dy=card.pointer?card.pointer.y-cy:0;
+     card.leanX+=(Math.max(-10,Math.min(10,-dy*.24))-card.leanX)*.16;
+     card.leanY+=(Math.max(-12,Math.min(12,dx*.28))-card.leanY)*.16;
+     const turn=phase*(2.4+i*.23)*(i%2?-1:1)+i*2.1;
+     const yaw=35*Math.sin(turn)+card.leanY;
+     const pitch=-5+19*Math.cos(turn*.79+i)+card.leanX;
+     const roll=6*Math.sin(turn*.62+i);
+     cube.style.transform='rotateZ('+roll.toFixed(2)+'deg) rotateX('+pitch.toFixed(2)+'deg) rotateY('+yaw.toFixed(2)+'deg)';
    }
  }
  function wake(){
@@ -508,13 +507,13 @@ choices('.steps button', index => {
    frame=requestAnimationFrame(time=>{
      frame=0;
      const dt=Math.max(0,Math.min(50,time-lastTime));
-     if(!hover)phase+=dt*.000224;
+     phase+=dt*.000224;
      lastTime=time;
      if(p!==targetProgress)advance(dt);
      const visibleNow=!document.hidden&&scrollY<start+span+h;
      if(visibleNow)model?.tick(time);
-     if(rendered!==p||p<.23&&!hover)draw();
-     if(p!==targetProgress||(visibleNow&&!reduce.matches&&(model||(!hover&&p<.23))))wake();
+     if(rendered!==p||p<.23)draw();
+     if(p!==targetProgress||(visibleNow&&!reduce.matches&&(model||p<.23)))wake();
    });
  }
  document.addEventListener('visibilitychange',wake);
