@@ -199,6 +199,7 @@ choices('.steps button', index => {
  let rendered=-1,model=null,phase=0,lastTime=0;
  let entranceStart=null, renderedEntrance=0;
  const entranceDuration=1400;
+ const entranceScrollLimit=32;
  const ring=find('.orbit-ring');
  const cubeHover=matchMedia('(min-width:768px) and (hover:hover) and (pointer:fine)');
  for(const card of cards){
@@ -382,12 +383,15 @@ choices('.steps button', index => {
      }
    }
    model={size,render,onScroll,tick};
-   if(!reduce.matches && (!location.hash || location.hash==='#home') && Math.abs(scrollY-start)<=2){
-     entranceStart=performance.now();
+   const readyTime=performance.now();
+   // Use the page top, since the banner can sit below it on some layouts.
+   if(!reduce.matches && (!location.hash || location.hash==='#home') && scrollY<=entranceScrollLimit){
+     entranceStart=readyTime;
    }
-   wake();
+   draw(readyTime);
    canvas.hidden=copy.hidden=false;
    root.classList.add('has-model');
+   wake();
  }
  const clamp=x=>Math.min(1,Math.max(0,x)),mix=(a,b,t)=>a+(b-a)*t;
  function ease(a,b,x){const t=clamp((x-a)/(b-a));return t*t*(3-2*t)}
@@ -446,7 +450,7 @@ choices('.steps button', index => {
    // Move the portrait and its text mask together during the opening reveal.
    let entranceOffset=0;
    if(entranceStart!==null){
-     if(reduce.matches || Math.abs(scrollY-start)>2 || now>=entranceStart+entranceDuration){
+     if(reduce.matches || scrollY>entranceScrollLimit || now>=entranceStart+entranceDuration){
        entranceStart=null;
      }else{
        const remaining=1-ease(0,entranceDuration,now-entranceStart);
