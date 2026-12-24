@@ -1485,14 +1485,17 @@ body:has(.orbit){overflow-x:clip}
   main > :is(.intro,.wrap.work,.wrap.studio) {
     display:flex; flex-direction:column; justify-content:center;
   }
-  main > .wrap.work { max-width:clamp(820px,calc(187.5svh - 546px),1200px) }
+  body:has(main > .orbit) {
+    --home-column:min(83.333333vw,clamp(800px,calc((100svh - 144px) * 4 / 3),1040px));
+  }
+  main > :is(.wrap.work,.wrap.studio,.wrap.profile), body:has(main > .orbit) footer.canvas-end {
+    width:var(--home-column); margin-inline:auto;
+  }
   main > .wrap.work .work-list { width:100%; flex:none }
   main > .wrap.work .section-head { margin-bottom:clamp(20px,3svh,36px) }
   main > .wrap.work h2 { font-size:clamp(48px,7.5svh,80px) }
-  main > .wrap.studio { max-width:clamp(840px,calc(125svh - 290px),1200px) }
   main > .wrap.studio .st-heading { margin-bottom:24px }
   main > .wrap.profile {
-    max-width:clamp(840px,calc(133.33svh - 160px),1200px);
     padding-block:96px 24px; align-content:center;
   }
   .method-stage { top:calc(50% + 48px) }

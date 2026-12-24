@@ -603,7 +603,10 @@ choices('.steps button', index => {
  function layout(){
    section.classList.remove("is-pinned");
    if(!desktop.matches)return;
-   section.style.setProperty('--fit',Math.min(pin.clientWidth/1440,(pin.clientHeight-(innerWidth>=1000?144:0))/900,1));
+   // The 1440px process scene has 120px gutters on each side.
+   const fit = Math.min(pin.clientWidth/1440,pin.clientHeight/900,1);
+   const column = document.getElementById('work').getBoundingClientRect().width;
+   section.style.setProperty('--fit', innerWidth>=1000 ? Math.min(column/1200,fit) : fit);
    if(reduced.matches)show(stops[Math.max(0,current)]);
    else sync();
  }
