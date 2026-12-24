@@ -15,6 +15,10 @@
   .ui-header .actions, .ui-header nav .ui-menu-item[href="#contact"] { display:none }
   .ui-header .menu-cta { display:flex; justify-content:center; margin-top:8px; height:44px; border-radius:8px; font-size:14px }
 }
+.glass-header.is-hidden { transform:translate(-50%,calc(-100% - 64px)) }
+@media (prefers-reduced-motion:no-preference) {
+  .glass-header { transition:transform 220ms ease-out }
+}
 .ui-header.is-hidden { transform:translateY(calc(-100% - 36px)) }
 @media (prefers-reduced-motion:no-preference) {
   .ui-header { transition:transform 200ms ease-out }
@@ -180,7 +184,14 @@ footer.canvas-end {
   for (const link of document.querySelectorAll('header nav [data-page]')) {
     if (link.dataset.page === section) link.setAttribute('aria-current', 'page');
   }
-  const header = document.querySelector('.ui-header');
+  const phoneHeader = document.querySelector('.ui-header');
+  const wide = matchMedia('(min-width:880px)');
+  let header = wide.matches ? desktop : phoneHeader;
+  wide.addEventListener('change', () => {
+    header = wide.matches ? desktop : phoneHeader;
+    previousY = window.scrollY;
+    showHeader();
+  });
   let previousY = window.scrollY;
   let travel = 0;
   function showHeader() {
@@ -202,7 +213,8 @@ footer.canvas-end {
       travel = 0;
     }
   }
-  header.addEventListener('focusin', showHeader);
+  desktop.addEventListener('focusin', showHeader);
+  phoneHeader.addEventListener('focusin', showHeader);
   window.addEventListener('scroll', () => {
     const max = document.documentElement.scrollHeight - window.innerHeight;
     trackHeader(Math.max(0, Math.min(window.scrollY, max)));
