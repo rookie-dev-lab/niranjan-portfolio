@@ -627,3 +627,92 @@ badge.addEventListener('click',()=>{
 });
 
 }
+
+// Home section navigation
+const homeBanner = document.querySelector('main > .orbit');
+if (homeBanner) {
+  const enabled = matchMedia('(min-width:1280px) and (hover:hover) and (pointer:fine) and (not (any-pointer:coarse))');
+  const reduced = matchMedia('(prefers-reduced-motion:reduce)');
+  const sections = [
+    [homeBanner, homeBanner.getAttribute('aria-label')],
+    [pick('.intro h2'), 'Designing products at Coco Grid'],
+    [pick('#work-title'), 'Selected work'],
+    [pick('#method-title'), 'How I work'],
+    [pick('#studio-title'), 'More than screens'],
+    [pick('#profile-title'), 'About me'],
+    [pick('#contact h2'), 'Let’s work together']
+  ];
+  const bar = document.createElement('nav');
+  bar.className = 'section-bar';
+  bar.setAttribute('aria-label','Home sections');
+  const ticks = [];
+  const buttons = sections.map(([title,name],i) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.setAttribute('aria-label',name);
+    const label = document.createElement('span');
+    label.textContent = name;
+    label.style.top = (28+i*40)+"px";
+    button.append(label);
+    bar.append(button);
+    for (let j=0; j<(i===sections.length-1 ? 1 : 4); j++) {
+      const tick = document.createElement('i');
+      tick.style.top = (28 + ticks.length*10)+'px';
+      tick.setAttribute('aria-hidden','true');
+      ticks.push(tick);
+      button.append(tick);
+    }
+    button.onclick = () => window.scrollTo({top:starts[i],behavior:reduced.matches?'instant':'smooth'});
+    return button;
+  });
+  bar.style.height = (56 + (ticks.length-1)*10)+'px';
+  document.querySelector('main').before(bar);
+  let starts=[], active=-1, pointer=null, focused=-1;
+  function magnify() {
+    const y = pointer ?? (focused<0 ? null : focused*40);
+    const nearest = y===null ? -1 : Math.max(0,Math.min(buttons.length-1,Math.round(y/40)));
+    bar.classList.toggle('expanded',nearest>=0);
+    buttons.forEach((button,i)=>button.classList.toggle('nearest',i===nearest));
+    ticks.forEach((tick,i)=>{
+      const small = i%4!==0;
+      const base = small ? 6 : i===active*4 ? 20 : 14;
+      const extra = y===null || reduced.matches ? 0 : (small?16:22)*Math.exp(-(((i*10-y)/22)**2));
+      tick.style.width = (i===nearest*4 && !reduced.matches ? 36 : Math.min(36,base+extra))+'px';
+    });
+  }
+  function track() {
+    if (!enabled.matches) return;
+    const next = starts.findLastIndex(top=>scrollY+1>=top);
+    if(next===active) return;
+    active=next;
+    buttons.forEach((button,i)=>{
+      if(i===active) button.setAttribute('aria-current','location');
+      else button.removeAttribute('aria-current');
+    });
+    magnify();
+  }
+  function measure() {
+    bar.hidden=!enabled.matches;
+    if(bar.hidden) return;
+    const bottom=document.documentElement.scrollHeight-innerHeight;
+    starts=sections.map(([title],i)=>{
+      if(!i) return 0;
+      // Measure the sticky process heading relative to its unpinned start.
+      const pin=title.closest('.method-pin');
+      const offset=pin ? pin.parentElement.getBoundingClientRect().top-pin.getBoundingClientRect().top : 0;
+      return Math.min(bottom,scrollY+title.getBoundingClientRect().top+offset-128);
+    });
+    track();
+  }
+  bar.onpointermove=e=>{pointer=e.clientY-bar.getBoundingClientRect().top-28;focused=-1;magnify()};
+  bar.onpointerleave=()=>{pointer=null;magnify()};
+  bar.onfocusin=e=>{if(e.target.matches(':focus-visible')){pointer=null;focused=buttons.indexOf(e.target);magnify()}};
+  bar.onfocusout=()=>{focused=-1;magnify()};
+  enabled.addEventListener('change',measure);
+  reduced.addEventListener('change',magnify);
+  window.addEventListener('scroll',track,{passive:true});
+  window.addEventListener('resize',measure);
+  new ResizeObserver(measure).observe(document.body);
+  document.fonts.ready.then(measure);
+  measure();
+}
