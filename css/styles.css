@@ -1169,12 +1169,14 @@ body:has(.orbit){overflow-x:clip}
 .method-stage{position:absolute;left:50%;top:50%;width:1440px;height:900px;transform:translate(-50%,-50%) scale(var(--fit,1));font:400 20px/32px var(--typography-font-body);color:#18181d}
 .method-stage h2{position:absolute;left:120px;top:56px;font-size:80px;line-height:1.04}
 .method-stage h2 em{font:italic 88px/1 var(--typography-font-editorial);color:var(--accent);letter-spacing:-.03em}
-.method-nav{position:absolute;top:292px;left:120px;display:grid;gap:12px;justify-items:start;z-index:2}
+.method-nav{position:absolute;top:164px;left:120px;display:grid;gap:12px;justify-items:start;z-index:2}
 .method-nav button{font:700 48px/56px var(--typography-font-heading);letter-spacing:-.02em;color:var(--dim);transition:color .24s}
 .method-nav button:is(:hover,[aria-pressed=true]){color:#18181d}
 .method-copy,.method-example{position:absolute;left:120px}
 .method-copy{top:628px;width:360px}
-.method-example{top:152px;width:340px;color:#565662;font-size:18px;line-height:28px}
+/* Title row like Selected work: title left, text right. The scene starts 62px lower. */
+.method-example{left:920px;top:72px;width:400px;color:#565662;font-size:clamp(16px,14px/var(--fit,1),20px);line-height:1.5;text-wrap:balance}
+.method-asks{position:absolute;left:0;top:62px;width:1440px}
 .trip-window{position:absolute;left:520px;top:110px;width:800px;height:520px;overflow:hidden;border-radius:20px;box-shadow:0 16px 42px #1616301c;background:white}
 .trip-ui{position:absolute;inset:0;background:white;font:400 16px/24px var(--typography-font-body);--soft:#eef0ff;--ok:#087949;--okbg:#e8f7ee;--ink:#18181d;--muted:#565663;color:var(--ink)}
 .trip-ui.grey{--accent:#f7f7f9;--soft:#f7f7f9;--ok:#565663;--okbg:#f7f7f9;filter:grayscale(1)}
@@ -1223,7 +1225,7 @@ body:has(.orbit){overflow-x:clip}
  body:has(.method.is-pinned) .ui-header:not(:focus-within){transform:translateY(calc(-100% - 36px))}
 }
 .trip-specs i{box-shadow:0 0 0 2px white}
-.trip-demo,.trip-specs{position:absolute;inset:0;pointer-events:none}
+.trip-demo,.trip-specs{position:absolute;inset:62px 0 -62px;pointer-events:none}
 .trip-specs svg{position:absolute;inset:0}
 /* Listen and Think use the empty white card. The app appears in Design. */
 .trip-window::before{content:"";position:absolute;inset:0 24px 0 172px;background:repeating-linear-gradient(90deg,#eef0ff 0 87.33px,transparent 87.33px 103.33px)}
@@ -1261,7 +1263,7 @@ body:has(.orbit){overflow-x:clip}
 .method:is([data-phase="2"],[data-phase="3"],[data-phase="4"]) .off small{font-size:13px;line-height:18px}
 .method:is([data-phase="2"],[data-phase="3"],[data-phase="4"]) .off p{font-size:14px;line-height:20px}
 .method:is([data-phase="2"],[data-phase="3"],[data-phase="4"]) .ask br{display:none}
-.method-problem{position:absolute;left:520px;top:298px;width:800px;text-align:center;font:700 56px/60px var(--typography-font-heading);letter-spacing:-.02em;opacity:0;transition:opacity .2s;pointer-events:none}
+.method-problem{position:absolute;left:520px;top:360px;width:800px;text-align:center;font:700 56px/60px var(--typography-font-heading);letter-spacing:-.02em;opacity:0;transition:opacity .2s;pointer-events:none}
 .method-problem small{display:block;margin-bottom:6px;font:600 20px/28px var(--typography-font-body);letter-spacing:0;color:#565662}
 .method[data-phase="2"] .method-problem{opacity:1;transition:opacity .35s .45s}
 
