@@ -12,6 +12,7 @@ labs/index.html          Labs page      (address: /labs)
 
 css/styles.css           All styles
 js/main.js               All scripts
+js/view.js               Accessibility bar. Loads first, so saved choices apply before the page shows
 js/vendor/               Libraries made by others: three.js, Matter.js. Do not edit
 
 images/                  Pictures used on the site
@@ -39,7 +40,7 @@ Then open http://127.0.0.1:8975/
 ## Rules
 
 - Keep all CSS in `css/styles.css` in this order: Figma variables, text styles, reusable UI kit, then rules grouped by page.
-- Keep all scripts in `js/main.js`.
+- Keep all scripts in `js/main.js`. Only the accessibility bar is separate, in `js/view.js`.
 - After changing CSS or JavaScript, change the `?v=` text in every HTML page, so browsers load the new file.
 - `dev` is the live site. Make bigger changes on a new branch and merge after testing.
 
