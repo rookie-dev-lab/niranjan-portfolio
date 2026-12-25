@@ -1453,7 +1453,11 @@ body:has(.orbit){overflow-x:clip}
   .lanyard svg.flip-arrow{top:10cqw;right:-7cqw;width:16cqw;height:auto}
 }
 @media(prefers-reduced-motion:reduce){.badge-turn{transition:none}}
-@media(max-width:767px){.name-reverse .orbit-intro{color:white}}
+/* Phones and upright tablets: "I am" sits inside the name row, so it turns white over the shirt. */
+.orbit.is-upright .orbit-names{padding-top:clamp(22px,3vw,50px)}
+.orbit.is-upright .orbit-intro{top:0;bottom:auto}
+.is-upright .name-reverse .orbit-intro{color:white}
+@media(min-width:768px){.orbit.is-upright .orbit-detail{top:clamp(36px,6svh,72px)}}
 
 /* Desktop navigation. Keep the existing compact menu below the fit threshold. */
 .glass-header { display:none }

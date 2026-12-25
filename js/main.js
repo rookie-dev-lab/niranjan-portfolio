@@ -384,10 +384,22 @@ projectDialog.querySelector('button').onclick = () => projectDialog.close();
    cards.forEach((c,i)=>{c.el.hidden=i>=count;});
    const small=mobile?Math.min(w*.96,h*.5):Math.min(w*.49,h*.58);
    const baseSize=Math.min(w*(w<=h?.80:.665),h*.94,(h-115)/.89);
-   const last=Math.min(w*(mobile?1.57:.94),h*.97);
-   const first=mobile?last:baseSize*1.12;
+   let last=Math.min(w*(mobile?1.57:.94),h*.97);
+   let first=mobile?last:baseSize*1.12;
    // Crop extra shoulder height when the hair would reach the fixed header.
-   const crop=mobile?0:Math.max(0,120-h+first*.89);
+   let crop=mobile?0:Math.max(0,120-h+first*.89);
+   // Upright tablets match the phone: the shoulders reach both edges.
+   const upright=mobile||(w<1000&&h>w);
+   root.classList.toggle('is-upright',upright);
+   if(upright&&!mobile){
+     // In the render the hair starts at 5.6%. Each shoulder reaches 35.5% from the centre
+     // at the 94.2% line and 34.2% at the 87% line. A short screen cuts lower shoulders off.
+     const room=clamp((h-w*1.2-46)/(w*.0625+49));
+     first=w*mix(1.475,1.425,room);
+     if(room===1)first=Math.max(first,Math.min(w*1.57,(h-130)/.886));
+     crop=first*.072*(1-room);
+     last=Math.min(first,(h-60)/.886);
+   }
    geometry=[first,small,last,crop];model?.size();
 
    nameRow.style.fontSize=reverseName.style.fontSize=Math.min((w-(mobile?40:Math.max(100,w*.14)))/7.9,first*.198)+'px';
@@ -986,7 +998,8 @@ function startFooter(box, {Engine, Bodies, Body, Composite, Sleeping, Constraint
   const heading = box.querySelector('.end-instructions strong');
   const instructions = box.querySelector('.end-instructions p');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const phone = matchMedia('(max-width:719px)');
+  // Phones and upright tablets: Niranjan / Reddy on two lines. Wider screens fit the full name.
+  const stacked = matchMedia('(max-width:719px),(max-width:999px) and (orientation:portrait)');
   const engine = Engine.create({enableSleeping:true});
   engine.gravity.y = 1.5;
   const inset = 24;
@@ -1088,15 +1101,27 @@ function startFooter(box, {Engine, Bodies, Body, Composite, Sleeping, Constraint
     if(dx || dy) Body.translate(body,{x:dx,y:dy});
   }
 
+  // On two lines the name and its frame stay between the two lines of instructions and the bottom edge.
+  const framePad=()=>stacked.matches?10:16;
+  function nameSpace() {
+    if(!stacked.matches) return {top:0,height};
+    const note=box.querySelector('.end-instructions');
+    const line=parseFloat(getComputedStyle(instructions).lineHeight)||20;
+    const top=note.offsetTop+line*2+8+framePad();
+    return {top,height:Math.max(40,height-top-framePad()-12)};
+  }
+
   function makeRows() {
-    const textRows=phone.matches?['Niranjan','Reddy']:['Niranjan Reddy'];
-    const gap=phone.matches?8:16;
+    const textRows=stacked.matches?['Niranjan','Reddy']:['Niranjan Reddy'];
+    const gap=stacked.matches?8:16;
     const wordGap=48;
     const entries=textRows.map(text=>Array.from(text.replace(' ','')).map((character,i)=>({
-      character,gap:i===0?0:(!phone.matches && i===8?wordGap:gap)
+      character,gap:i===0?0:(!stacked.matches && i===8?wordGap:gap)
     })));
     const atFullSize=entries.map(row=>row.map(item=>glyphMetrics(item.character,140)));
-    const maxFont=Math.min(phone.matches?78:140,...entries.map((row,i)=>{
+    const lineInk=atFullSize.map(row=>Math.max(...row.map(item=>item.ascent))+Math.max(...row.map(item=>item.height-item.ascent)));
+    const tallest=stacked.matches?(nameSpace().height-14)*140/lineInk.reduce((sum,item)=>sum+item,0):140;
+    const maxFont=Math.min(tallest,...entries.map((row,i)=>{
       const gaps=row.reduce((sum,item)=>sum+item.gap,0);
       const ink=atFullSize[i].reduce((sum,item)=>sum+item.width,0);
       return Math.max(1,width-2*inset-gaps)*140/ink;
@@ -1125,9 +1150,10 @@ function startFooter(box, {Engine, Bodies, Body, Composite, Sleeping, Constraint
     Composite.clear(engine.world,false);
     layer.replaceChildren();
     letters=[];
-    const plans=makeRows(),rowGap=20;
+    const plans=makeRows(),rowGap=stacked.matches?14:20;
     const nameHeight=plans.reduce((sum,row)=>sum+row.ascent+row.descent,0)+rowGap*(plans.length-1);
-    let rowY=(height-nameHeight)/2;
+    const space=nameSpace();
+    let rowY=space.top+(space.height-nameHeight)/2;
     rows=plans.map(plan=>{
       let left=(width-plan.width)/2;
       const group=plan.glyphs.map(glyph=>{
@@ -1207,22 +1233,22 @@ function startFooter(box, {Engine, Bodies, Body, Composite, Sleeping, Constraint
 
   function showMeasurements() {
     measurements.replaceChildren();
-    const left=Math.min(...letters.map(l=>l.target.x-l.width/2))-16;
-    const right=Math.max(...letters.map(l=>l.target.x+l.width/2))+16;
-    const top=Math.min(...letters.map(l=>l.target.y-l.height/2))-16;
-    const bottom=Math.max(...letters.map(l=>l.target.y+l.height/2))+16;
+    const left=Math.min(...letters.map(l=>l.target.x-l.width/2))-framePad();
+    const right=Math.max(...letters.map(l=>l.target.x+l.width/2))+framePad();
+    const top=Math.min(...letters.map(l=>l.target.y-l.height/2))-framePad();
+    const bottom=Math.max(...letters.map(l=>l.target.y+l.height/2))+framePad();
     handles(mark('end-measure-box',left,top,right-left,bottom-top));
     rows.forEach(row=>{
-      const rowTop=phone.matches?Math.min(...row.map(l=>l.target.y-l.height/2))-8:top;
-      const rowBottom=phone.matches?Math.max(...row.map(l=>l.target.y+l.height/2))+8:bottom;
+      const rowTop=stacked.matches?Math.min(...row.map(l=>l.target.y-l.height/2))-4:top;
+      const rowBottom=stacked.matches?Math.max(...row.map(l=>l.target.y+l.height/2))+4:bottom;
       row.slice(1).forEach((letter,i)=>{
         const start=row[i].target.x+row[i].width/2;
         const gap=letter.target.x-letter.width/2-start;
         mark('end-gap',start,rowTop,gap,rowBottom-rowTop);
-        if(!phone.matches) tag(gap,start+gap/2,bottom+20);
+        if(!stacked.matches) tag(gap,start+gap/2,bottom+20);
       });
     });
-    if(!phone.matches){
+    if(!stacked.matches){
       mark('end-guide',0,height/2,left,1);
       mark('end-guide',right,height/2,width-right,1);
       mark('end-guide',width/2,0,1,top);
