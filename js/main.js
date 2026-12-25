@@ -761,6 +761,7 @@ if (homeBanner) {
     }
     button.onclick = () => {
       jumpUntil = performance.now()+1500;
+      if (phone.matches) quiet(1200);
       window.scrollTo({top:starts[i],behavior:reduced.matches?'instant':'smooth'});
     };
     return button;
@@ -771,7 +772,7 @@ if (homeBanner) {
   const maxTickWidth=20;
 
   function drawTicks(position) {
-    const highlighted = reduced.matches ? active*4 : Math.round(position);
+    const highlighted = reduced.matches && !touch?.moved ? active*4 : Math.round(position);
     ticks.forEach((tick,i)=>{
       const base = i%4===0 ? 14 : 6;
       const strength = Math.exp(-(((i-position)/2.2)**2));
@@ -799,7 +800,7 @@ if (homeBanner) {
       });
     }
     bar.style.setProperty('--at',scrollPosition/(ticks.length-1));
-    drawTicks(scrollPosition);
+    if (!touch?.moved) drawTicks(scrollPosition);
   }
   bar.addEventListener('pointermove', event=>{
     if (event.pointerType!=='mouse' || reduced.matches) return;
@@ -813,7 +814,7 @@ if (homeBanner) {
   line.className = 'section-line';
   bar.append(line);
   const phone = matchMedia('(max-width:767px)');
-  let closing=0, gliding=0, goal=0;
+  let closing=0;
   function open(yes) {
     clearTimeout(closing);
     bar.classList.toggle('is-open',yes);
@@ -829,25 +830,30 @@ if (homeBanner) {
   bar.addEventListener('pointerleave',mouse(()=>{near(null);open(false)}));
   bar.addEventListener('focusin',event=>{if(event.target.matches(':focus-visible'))open(true)});
   bar.addEventListener('focusout',()=>open(false));
-  // Sliding a finger moves the page along with it.
-  function glide() {
-    const distance = goal-scrollY;
-    if (Math.abs(distance)<1 || reduced.matches) {window.scrollTo({top:goal,behavior:'instant'});gliding=0;return}
-    window.scrollTo({top:scrollY+(Math.abs(distance)<8 ? Math.sign(distance)*Math.min(4,Math.abs(distance)) : distance*.22),behavior:'instant'});
-    gliding=requestAnimationFrame(glide);
+  // While a finger slides, the page steps from section to section and the menus stay away,
+  // so nothing rushes past and nothing covers the section title.
+  const headers = document.querySelectorAll('.glass-header,.ui-header');
+  let quietEnd=0;
+  function quiet(wait) {
+    clearTimeout(quietEnd);
+    document.documentElement.classList.add('is-sliding');
+    if (wait) quietEnd=setTimeout(()=>{
+      headers.forEach(header=>header.classList.toggle('is-hidden',scrollY>100));
+      document.documentElement.classList.remove('is-sliding');
+    },wait);
   }
   function slideTo(y) {
-    let place = Math.max(0,Math.min(starts.length-1,(y-bar.getBoundingClientRect().top-28)/40));
-    if (Math.abs(place-Math.round(place))<.25) place=Math.round(place);
-    const from=Math.floor(place), to=Math.min(from+1,starts.length-1);
-    goal=Math.round(starts[from]+(starts[to]-starts[from])*(place-from));
+    const place = Math.max(0,Math.min(starts.length-1,(y-bar.getBoundingClientRect().top-28)/40));
+    drawTicks(place*4);
+    if (Math.abs(place-touch.section)<.6) return;
+    touch.section=Math.round(place);
     jumpUntil=performance.now()+1500;
-    if (!gliding) gliding=requestAnimationFrame(glide);
+    window.scrollTo({top:starts[touch.section],behavior:'instant'});
   }
   bar.addEventListener('touchstart',event=>{
     if (event.touches.length>1) return;
     const {clientY:y}=event.touches[0];
-    touch={y,ready:!phone.matches || bar.classList.contains('is-open'),moved:false};
+    touch={y,ready:!phone.matches || bar.classList.contains('is-open'),moved:false,section:-1};
     open(true);
     near(y);
   },{passive:true});
@@ -856,14 +862,16 @@ if (homeBanner) {
     if (event.cancelable) event.preventDefault();
     const {clientY:y}=event.touches[0];
     if (Math.abs(y-touch.y)>6) touch.moved=true;
-    if (touch.moved) {near(y);slideTo(y)}
+    if (touch.moved) {quiet();near(y);slideTo(y)}
   },{passive:false});
   function letGo(event) {
     if (!touch) return;
     // A first tap on the line only opens the bar. A tap on the open bar jumps.
     if (event.cancelable && (touch.moved || !touch.ready)) event.preventDefault();
     const wait = touch.moved || touch.ready ? 700 : 2500;
+    if (touch.moved) quiet(400);
     touch=null;
+    drawTicks(scrollPosition);
     clearTimeout(closing);
     closing=setTimeout(()=>{near(null);open(false)},wait);
   }

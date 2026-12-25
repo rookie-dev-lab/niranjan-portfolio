@@ -1552,6 +1552,7 @@ html:has(.section-bar:not([hidden]))::-webkit-scrollbar {display:none}
 }
 .section-bar {touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 .section-line {display:none}
+.is-sliding :is(.glass-header,.ui-header,.view-bar) {opacity:0;pointer-events:none}
 @media (min-width:768px) {.section-bar .is-near span {display:block}}
 /* Phones: one line at the edge, the full bar while it is touched. */
 @media (max-width:767px) {
