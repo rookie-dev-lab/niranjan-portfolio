@@ -9,9 +9,9 @@
 <link rel="icon" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&amp;family=Caveat:wght@400&amp;family=Instrument+Serif:ital@1&amp;family=JetBrains+Mono:wght@400;700&amp;family=Schibsted+Grotesk:wght@400;500;600;700;800&amp;display=swap">
-<link rel="stylesheet" href="css/styles.css?v=fold11">
+<link rel="stylesheet" href="css/styles.css?v=fold12">
 <script type="importmap">{"imports":{"three":"./js/vendor/three.module.js","core":"./js/vendor/three.core.js","loader":"./js/vendor/GLTFLoader.js","utils":"./js/vendor/BufferGeometryUtils.js"}}</script>
-<script type="module" src="js/main.js?v=fold11"></script>
+<script type="module" src="js/main.js?v=fold12"></script>
 <style>
 .ui-header .menu-cta { display:none }
 @media (max-width:1247px) {
@@ -27,7 +27,7 @@
   .ui-header { transition:transform 200ms ease-out }
 }
 </style>
-<script src="js/view.js?v=fold11"></script>
+<script src="js/view.js?v=fold12"></script>
 </head>
 <body class="ui-background" id="home">
 <header class="glass-header">
@@ -195,10 +195,12 @@
       <p class="method-problem"><small>4 of 9</small>People can’t see<br> what’s booked.</p>
       <div class="trip-specs"><svg aria-hidden="true" width="1440" height="900" viewBox="0 0 1440 900" fill="none" stroke="#3b4bf2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M520 96H1320M520 90V102M1320 90V102M1334 206V390M1328 206H1340M1328 390H1340M1064 220H1080"/></svg>
         <small style="left:900px;top:84px">800</small><small style="left:1316px;top:286px">184</small><small style="left:1058px;top:208px">16</small>
-        <div style="--i:0"><i style="left:679px;top:226px">1</i><i style="left:520px;top:666px">1</i><p style="left:556px"><b>Bookings list</b>Every booking in one place</p></div>
-        <div style="--i:1"><i style="left:944px;top:307px">2</i><i style="left:724px;top:666px">2</i><p style="left:760px"><b>Status label</b>Booked, Not yet or Cancelled</p></div>
-        <div style="--i:2"><i style="left:1201px;top:551px">3</i><i style="left:928px;top:666px">3</i><p style="left:964px"><b>Next to book</b>Always the first booking that isn’t done</p></div>
-        <div style="--i:3"><i style="left:1258px;top:222px">4</i><i style="left:1132px;top:666px">4</i><p style="left:1168px"><b>Budget</b>Adds up by itself after each booking</p></div>
+        <ul class="trip-notes">
+          <li style="--i:0;left:692px;top:654px;--x:68px;--reach:48px"><b>Bookings list</b>Every booking in one place</li>
+          <li style="--i:1;left:910px;top:654px;--x:98px;--reach:135px"><b>Status label</b>Booked, Not yet or Cancelled</li>
+          <li style="--i:2;left:1124px;top:654px;--x:98px;--reach:48px"><b>Next to book</b>Always the first booking that isn’t done</li>
+          <li class="is-above" style="--i:3;left:926px;top:114px;width:236px;--x:204px;--reach:9px"><b>Budget</b>Adds up by itself after each booking</li>
+        </ul>
       </div>
     </div></div>
   </section>
