@@ -673,12 +673,13 @@ function moveCards(cards,change,still){
  function runSweep(){
    cancelAnimationFrame(sweep);
    if(reduced.matches){cut(50);return}
-   cut(100);
+   // Same direction as desktop: the finished screen comes in from the left.
+   cut(0);
    let start;
    const tick=now=>{
      start??=now+350;
      const p=Math.max(0,Math.min(1,(now-start)/1000));
-     cut(100-50*(1-(1-p)**3));
+     cut(50*(1-(1-p)**3));
      if(p<1)sweep=requestAnimationFrame(tick);
    };
    sweep=requestAnimationFrame(tick);
@@ -706,7 +707,7 @@ function moveCards(cards,change,still){
    else sorted(true);
    if(to===2)runSweep();
    else cancelAnimationFrame(sweep);
-   if(to===3)scene.style.setProperty('--cut',0);
+   if(to===3)scene.style.setProperty('--cut',1);
  }
  back.onclick=()=>go(step-1);
  next.onclick=()=>go(step+1);
