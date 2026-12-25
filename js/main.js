@@ -830,8 +830,7 @@ if (homeBanner) {
   bar.addEventListener('pointerleave',mouse(()=>{near(null);open(false)}));
   bar.addEventListener('focusin',event=>{if(event.target.matches(':focus-visible'))open(true)});
   bar.addEventListener('focusout',()=>open(false));
-  // While a finger slides, the page steps from section to section and the menus stay away,
-  // so nothing rushes past and nothing covers the section title.
+  // While a finger slides, the menus stay away so nothing covers the page.
   const headers = document.querySelectorAll('.glass-header,.ui-header');
   let quietEnd=0;
   function quiet(wait) {
@@ -842,18 +841,36 @@ if (homeBanner) {
       document.documentElement.classList.remove('is-sliding');
     },wait);
   }
+  // The page follows the finger like a normal scroll. It eases towards the finger by time,
+  // not by frame, so small finger steps and slow frames don't shake it.
+  let gliding=0, goal=0, spot=0, last=0;
+  function glide(now) {
+    const step = reduced.matches ? 1 : 1-Math.exp(-Math.min(50,now-last)/80);
+    last=now;
+    spot+=(goal-spot)*step;
+    const done = Math.abs(goal-spot)<.5;
+    if (done) spot=goal;
+    window.scrollTo({top:spot,behavior:'instant'});
+    gliding = done ? 0 : requestAnimationFrame(glide);
+  }
   function slideTo(y) {
     const place = Math.max(0,Math.min(starts.length-1,(y-bar.getBoundingClientRect().top-28)/40));
+    const from = Math.min(Math.floor(place),starts.length-2);
+    goal = starts[from]+(starts[from+1]-starts[from])*(place-from);
     drawTicks(place*4);
-    if (Math.abs(place-touch.section)<.6) return;
-    touch.section=Math.round(place);
     jumpUntil=performance.now()+1500;
-    window.scrollTo({top:starts[touch.section],behavior:'instant'});
+    if (!gliding) {spot=scrollY;last=performance.now();gliding=requestAnimationFrame(glide)}
+  }
+  // A normal scroll or a tap somewhere else always wins.
+  for (const type of ['touchstart','wheel']) {
+    addEventListener(type,event=>{
+      if (gliding && !bar.contains(event.target)) {cancelAnimationFrame(gliding);gliding=0}
+    },{passive:true});
   }
   bar.addEventListener('touchstart',event=>{
     if (event.touches.length>1) return;
     const {clientY:y}=event.touches[0];
-    touch={y,ready:!phone.matches || bar.classList.contains('is-open'),moved:false,section:-1};
+    touch={y,ready:!phone.matches || bar.classList.contains('is-open'),moved:false};
     open(true);
     near(y);
   },{passive:true});
