@@ -1541,6 +1541,16 @@ html:has(.section-bar:not([hidden]))::-webkit-scrollbar {display:none}
   .section-bar i {transition:width 120ms ease-out,height 120ms ease-out,background-color 120ms ease-out}
 }
 
+/* Smaller windows: the ruler sits at the edge and the page leaves room for it. */
+@media (min-width:768px) and (max-width:1439px) {
+  .section-bar:not([hidden]) {right:12px}
+  body:has(.section-bar:not([hidden])) footer.canvas-end {padding-inline:72px}
+}
+@media (min-width:768px) and (max-width:999px) {
+  body:has(.section-bar:not([hidden])) main > .wrap.work {width:calc(100% - 144px)}
+  body:has(.section-bar:not([hidden])) main > .intro h2 {font-size:min(5.4vw,48px)}
+}
+
 /* Home desktop folds */
 @media (min-width:1000px) {
   html:has(main > .orbit) { scroll-padding-top:0 }

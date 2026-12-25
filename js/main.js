@@ -729,7 +729,7 @@ badge.addEventListener('click',()=>{
 // Home section navigation
 const homeBanner = document.querySelector('main > .orbit');
 if (homeBanner) {
-  const enabled = matchMedia('(min-width:1280px) and (hover:hover) and (pointer:fine) and (not (any-pointer:coarse))');
+  const enabled = matchMedia('(min-width:768px)');
   const reduced = matchMedia('(prefers-reduced-motion:reduce)');
   const sections = [
     [homeBanner, homeBanner.getAttribute('aria-label')],
