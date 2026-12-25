@@ -615,7 +615,7 @@ function moveCards(cards,change,still){
    section.classList.remove("is-pinned");
    if(!desktop.matches)return;
    // The 1440px process scene has 120px gutters on each side.
-   const fit = Math.min(pin.clientWidth/1440,pin.clientHeight/900,1);
+   const fit = Math.min(pin.clientWidth/1440,pin.clientHeight/900,innerWidth>=1000 ? 1.17 : 1);
    const column = document.getElementById('work').getBoundingClientRect().width;
    section.style.setProperty('--fit', innerWidth>=1000 ? Math.min(column/1200,fit) : fit);
    if(reduced.matches)show(stop(Number(section.dataset.step)||0));
@@ -906,17 +906,32 @@ if (homeBanner) {
     track();
   }
   reduced.addEventListener('change',track);
-  // Native proximity snapping can pull the page across a large part of the viewport.
+  // Desktop: when scrolling stops between two sections, finish the move so one section fills the screen.
+  // It goes the way the visitor was scrolling. Inside the pinned scenes the scroll stays free.
   const snapDesktop = matchMedia('(min-width:1000px) and (prefers-reduced-motion:no-preference)');
+  let lastY=scrollY, down=true, byKey=false;
+  window.addEventListener('scroll',()=>{if(scrollY!==lastY)down=scrollY>lastY;lastY=scrollY},{passive:true});
+  document.addEventListener('keydown',()=>{byKey=true});
+  document.addEventListener('wheel',()=>{byKey=false},{passive:true});
+  let held=false;
+  document.addEventListener('pointerdown',()=>{held=true});
+  for(const end of ['pointerup','pointercancel'])document.addEventListener(end,()=>{held=false});
   function settleAtEdge() {
-    if (!snapDesktop.matches || performance.now()<jumpUntil || touch) return;
-    for (const [title] of sections) {
-      const distance = title.closest('section,footer').getBoundingClientRect().top;
-      if (Math.abs(distance) <= 24 && Math.abs(distance) > 1) {
-        window.scrollBy({top:distance,behavior:'smooth'});
-        break;
-      }
+    if (!snapDesktop.matches || performance.now()<jumpUntil || touch || held) return;
+    const screen = innerHeight;
+    const stops = [];
+    for (const section of document.querySelectorAll('main > section,footer.canvas-end')) {
+      const {top,bottom} = section.getBoundingClientRect();
+      if (top===bottom) continue;
+      if (top<-1 && bottom>screen+1) return;
+      stops.push(top);
+      if (bottom-top>screen+2) stops.push(bottom-screen);
     }
+    if (stops.some(stop=>Math.abs(stop)<=1)) return;
+    const before = Math.max(...stops.filter(stop=>stop<0)), after = Math.min(...stops.filter(stop=>stop>0));
+    const small = byKey ? 2 : screen*.06;
+    const next = down ? (-before>small ? after : before) : (after>small ? before : after);
+    if (Number.isFinite(next)) window.scrollBy({top:next,behavior:'smooth'});
   }
   if ('onscrollend' in document) {
     document.addEventListener('scrollend',settleAtEdge);

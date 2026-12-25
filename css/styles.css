@@ -1855,3 +1855,39 @@ footer.canvas-end {
 [data-contrast] .how {background:#fff;box-shadow:inset 0 0 0 2px #18181d}
 [data-contrast] .how[data-step="3"] {background:#3b4bf2}
 [data-contrast] .how-nav button {box-shadow:0 0 0 2px #18181d}
+
+/* Home desktop: every section is one screen. One column, sized by the screen, shared by all. */
+@media (min-width:1000px) {
+  body:has(main > .orbit) {
+    --fold-top:clamp(76px,11svh,120px);
+    --fold-bottom:clamp(32px,5svh,56px);
+    --home-column:clamp(800px,min(100vw - 240px,132svh),1400px);
+    --fold-title:clamp(48px,7.5svh,84px);
+  }
+  main > :is(.intro,.wrap.work,.wrap.studio,.wrap.profile),footer.canvas-end {
+    height:100svh; min-height:640px; padding-block:var(--fold-top) var(--fold-bottom); overflow:visible clip;
+  }
+  main > .intro {padding-block:var(--fold-bottom)}
+  /* One title size on the page. All other text is smaller. */
+  main > .intro h2 {font-size:var(--fold-title)!important;line-height:1.6}
+  main > .intro p {font-size:clamp(18px,2.7svh,30px);margin-bottom:3svh}
+  main > .wrap.work h2 {font-size:var(--fold-title)}
+  main > .wrap.work h2 span {font-size:1.1em}
+  .method-stage h2 {font-size:calc(var(--fold-title)/var(--fit,1))}
+  .method-stage h2 em {font-size:1.1em}
+  main > .wrap.studio :is(.st-heading h2,.st-heading em) {font-size:var(--fold-title)}
+  main > .wrap.studio .st-heading em {font-size:calc(var(--fold-title)*1.1)}
+  main > .wrap.studio .st-ai {display:none}
+  main > .wrap.studio .st-grid {grid-template-rows:312px 312px}
+  /* About: the badge is scaled so its full height fits. */
+  main > .wrap.profile {--fit:.86;align-content:center}
+  .profile .about-badge {zoom:var(--fit);height:72cqw}
+  .profile .lanyard {left:75cqw}
+  .profile .profile-intro h2 {font-size:var(--fold-title);top:calc(4.667cqw*var(--fit))}
+  .profile .profile-intro h2 em {font-size:1.1em}
+  .profile .about-copy {top:calc((4.667cqw*var(--fit) + var(--fold-title)*1.1 + 3svh)/var(--fit))}
+  /* Contact: the canvas takes the space that is left. */
+  footer.canvas-end {margin-block:0;padding-inline:max(72px,calc((100% - var(--home-column))/2))!important;grid-template-rows:auto auto minmax(0,1fr) auto;gap:clamp(12px,2.4svh,28px)}
+  footer.canvas-end .end-playground {height:100%}
+  .canvas-end h2 {font-size:var(--fold-title)}
+}
