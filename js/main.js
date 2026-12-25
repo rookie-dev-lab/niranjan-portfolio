@@ -786,7 +786,6 @@ if (homeBanner) {
       button.append(tick);
     }
     button.onclick = () => {
-      jumpUntil = performance.now()+1500;
       if (phone.matches) quiet(1200);
       window.scrollTo({top:starts[i],behavior:reduced.matches?'instant':'smooth'});
     };
@@ -794,7 +793,7 @@ if (homeBanner) {
   });
   bar.style.height = (56 + (ticks.length-1)*10)+'px';
   document.querySelector('main').before(bar);
-  let starts=[], active=-1, scrollPosition=0, jumpUntil=0, touch=null;
+  let starts=[], active=-1, scrollPosition=0, touch=null;
   const maxTickWidth=20;
 
   function drawTicks(position) {
@@ -884,7 +883,6 @@ if (homeBanner) {
     const from = Math.min(Math.floor(place),starts.length-2);
     goal = starts[from]+(starts[from+1]-starts[from])*(place-from);
     drawTicks(place*4);
-    jumpUntil=performance.now()+1500;
     if (!gliding) {spot=scrollY;last=performance.now();gliding=requestAnimationFrame(glide)}
   }
   // A normal scroll or a tap somewhere else always wins.
@@ -932,42 +930,6 @@ if (homeBanner) {
     track();
   }
   reduced.addEventListener('change',track);
-  // Desktop: when scrolling stops between two sections, finish the move so one section fills the screen.
-  // It goes the way the visitor was scrolling. Inside the pinned scenes the scroll stays free.
-  const snapDesktop = matchMedia('(min-width:1000px) and (prefers-reduced-motion:no-preference)');
-  let lastY=scrollY, down=true, byKey=false;
-  window.addEventListener('scroll',()=>{if(scrollY!==lastY)down=scrollY>lastY;lastY=scrollY},{passive:true});
-  document.addEventListener('keydown',()=>{byKey=true});
-  document.addEventListener('wheel',()=>{byKey=false},{passive:true});
-  let held=false;
-  document.addEventListener('pointerdown',()=>{held=true});
-  for(const end of ['pointerup','pointercancel'])document.addEventListener(end,()=>{held=false});
-  function settleAtEdge() {
-    if (!snapDesktop.matches || performance.now()<jumpUntil || touch || held) return;
-    const screen = innerHeight;
-    const stops = [];
-    for (const section of document.querySelectorAll('main > section,footer.canvas-end')) {
-      const {top,bottom} = section.getBoundingClientRect();
-      if (top===bottom) continue;
-      if (top<-1 && bottom>screen+1) return;
-      stops.push(top);
-      if (bottom-top>screen+2) stops.push(bottom-screen);
-    }
-    if (stops.some(stop=>Math.abs(stop)<=1)) return;
-    const before = Math.max(...stops.filter(stop=>stop<0)), after = Math.min(...stops.filter(stop=>stop>0));
-    const small = byKey ? 2 : screen*.06;
-    const next = down ? (-before>small ? after : before) : (after>small ? before : after);
-    if (Number.isFinite(next)) window.scrollBy({top:next,behavior:'smooth'});
-  }
-  if ('onscrollend' in document) {
-    document.addEventListener('scrollend',settleAtEdge);
-  } else {
-    let settleTimer;
-    window.addEventListener('scroll',()=>{
-      clearTimeout(settleTimer);
-      settleTimer=setTimeout(settleAtEdge,150);
-    },{passive:true});
-  }
   window.addEventListener('scroll',track,{passive:true});
   window.addEventListener('resize',measure);
   new ResizeObserver(measure).observe(document.body);

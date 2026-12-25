@@ -842,9 +842,9 @@ footer h2 { margin-top:28px; font-size:7.35cqw }
 .st-heading h2{font-size:min(11.43cqw,48px)}
 .st-heading em{font-size:min(12.57cqw,53px)}
 .st-heading p{margin-top:12px;width:100%;font-size:16px}
-.st-grid{display:flex;zoom:1;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;scrollbar-width:none;margin:0 -20px;padding:0 20px 16px;width:auto;gap:12px;overscroll-behavior-x:contain}
+.st-grid{display:flex;zoom:1;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px 16px;width:auto;gap:12px;overscroll-behavior-x:contain}
 .st-grid:before{display:none}
-.st-grid article,.st-grid .st-ai{background:white;flex:0 0 min(330px,100%);height:540px;border-radius:20px;box-shadow:0 4px 8px #0f0f140f;padding:19px;border:1px solid #eeeef4;scroll-snap-align:start;scroll-snap-stop:always;min-width:0}
+.st-grid article,.st-grid .st-ai{background:white;flex:0 0 min(330px,100%);height:540px;border-radius:20px;box-shadow:0 4px 8px #0f0f140f;padding:19px;border:1px solid #eeeef4;min-width:0}
 .st-products p span:first-child{display:none}
 .st-products p span+span{display:inline}
 .st-products h3{margin-bottom:4px}
@@ -1966,7 +1966,7 @@ footer.canvas-end {
   .how-text p {min-height:0;max-width:none;font-size:18px;line-height:28px}
   .how-scene {margin-inline:-28px}
   main > .wrap.studio {width:calc(100% - 144px)}
-  .st-grid {margin-inline:0 -72px;padding-inline:0 72px;scroll-padding-inline:0}
+  .st-grid {margin-inline:0 -72px;padding-inline:0 72px}
   .wrap.profile {width:min(100% - 144px,600px);--about-text:400px}
   footer.canvas-end {gap:24px}
 }
