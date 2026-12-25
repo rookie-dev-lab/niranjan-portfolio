@@ -5,13 +5,18 @@
   const count = studio.querySelector('.st-count span');
   function fitStudio(){
     studio.style.setProperty('--scale', studio.clientWidth / 1200);
+    // Phone and tablet: the cards are drawn 548px high and scaled to the space on the screen.
+    studio.style.setProperty('--st-z', Math.max(.6, Math.min(1.75, (grid.clientHeight - 16) / 548)));
+    studio.style.setProperty('--st-w', studio.clientWidth + 'px');
     const center = grid.scrollLeft + grid.clientWidth / 2;
-    let index = Math.floor(center / (grid.firstElementChild.offsetWidth + 12));
+    let index = Math.floor(center / (grid.firstElementChild.getBoundingClientRect().width + 12));
     if (grid.scrollLeft + grid.clientWidth >= grid.scrollWidth - 2) index = 5;
     count.textContent = (index + 1) + ' / 6';
   }
   fitStudio();
-  new ResizeObserver(fitStudio).observe(studio);
+  const studioSize = new ResizeObserver(fitStudio);
+  studioSize.observe(studio);
+  studioSize.observe(grid);
   grid.addEventListener('scroll',fitStudio,{passive:true});
   function cycle(panel,controls,views,current,delay){
     const buttons = [...studio.querySelectorAll(controls)];
@@ -559,7 +564,8 @@ function moveCards(cards,change,still){
    'Developers get every size, state and rule written down. No guessing.'
  ];
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- const desktop=matchMedia('(min-width:768px)');
+ // Upright tablets use the card version, like phones.
+ const desktop=matchMedia('(min-width:1000px),(min-width:768px) and (orientation:landscape)');
  const starts=[0,.17,.27,.43,.78];
  const stops=[.08,.36,.75,.92];
  // With less motion, Design stays half wireframe, half finished.
@@ -706,7 +712,15 @@ function moveCards(cards,change,still){
  card.querySelectorAll('.how-problem,.how-app,.how-notes').forEach(part=>part.setAttribute('aria-hidden','true'));
  drag.disabled=true;
  cut(50);
- new ResizeObserver(()=>card.style.setProperty('--fit',card.clientWidth/350)).observe(card);
+ // The scene keeps its 350 × 486 drawing and shrinks when the screen is short.
+ const fitScene=new ResizeObserver(()=>{
+   const tall=getComputedStyle(scene).flexGrow==='1'?scene.clientHeight/486:Infinity;
+   const fit=Math.min(card.clientWidth/350,tall);
+   card.style.setProperty('--fit',fit);
+   card.style.setProperty('--lift',tall===Infinity?'0px':Math.max(0,scene.clientHeight-486*fit)/2+'px');
+ });
+ fitScene.observe(card);
+ fitScene.observe(scene);
  new IntersectionObserver((entries,observer)=>{
    if(!entries.some(entry=>entry.isIntersecting))return;
    card.classList.add('is-in');
