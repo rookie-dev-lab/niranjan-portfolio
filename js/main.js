@@ -384,36 +384,17 @@ projectDialog.querySelector('button').onclick = () => projectDialog.close();
    cards.forEach((c,i)=>{c.el.hidden=i>=count;});
    const small=mobile?Math.min(w*.96,h*.5):Math.min(w*.49,h*.58);
    const baseSize=Math.min(w*(w<=h?.80:.665),h*.94,(h-115)/.89);
-   // Phones and upright tablets: shoulders reach both edges and the name takes two lines.
-   const upright=mobile||(w<1000&&h>w);
-   root.classList.toggle('is-upright',upright);
-   let last=Math.min(w*(mobile?1.57:.94),h*.97);
-   let first=mobile?last:baseSize*1.12;
+   const last=Math.min(w*(mobile?1.57:.94),h*.97);
+   const first=mobile?last:baseSize*1.12;
    // Crop extra shoulder height when the hair would reach the fixed header.
-   let crop=mobile?0:Math.max(0,120-h+first*.89);
-   if(upright&&!mobile){
-     // In the render the hair starts at 5.6%. Each shoulder reaches 35.5% from the centre
-     // at the 94.2% line and 34.2% at the 87% line. A short screen cuts lower shoulders off.
-     const room=clamp((h-w*1.2-46)/(w*.0625+49));
-     first=w*mix(1.475,1.425,room);
-     if(room===1)first=Math.max(first,Math.min(w*1.57,(h-130)/.886));
-     crop=first*.072*(1-room);
-     last=Math.min(first,(h-60)/.886);
-   }
+   const crop=mobile?0:Math.max(0,120-h+first*.89);
    geometry=[first,small,last,crop];model?.size();
 
-   const gutter=mobile?40:Math.max(100,w*.14);
-   const available=w-gutter, words=[...nameRow.querySelectorAll('span')];
-   const edge=Math.max(20,h*.035);
-   // The two lines stay below the chin, at 65.5% of the render.
-   const tallest=upright?(first*.287-crop-edge)/1.8:first*.198;
-   const setName=size=>{nameRow.style.fontSize=reverseName.style.fontSize=size+'px'};
-   setName(Math.min(available/7.9,tallest));
-   const widths=words.map(word=>word.scrollWidth);
-   const lineWidth=upright?Math.max(...widths):widths.reduce((total,width)=>total+width,0)+parseFloat(getComputedStyle(nameRow).columnGap);
-   setName(Math.min(parseFloat(nameRow.style.fontSize)*available/lineWidth,tallest));
-   for(const row of [nameRow,reverseName])row.style.paddingInline=upright?gutter/2+'px':'';
-   nameY=h-nameRow.offsetHeight/2-edge;
+   nameRow.style.fontSize=reverseName.style.fontSize=Math.min((w-(mobile?40:Math.max(100,w*.14)))/7.9,first*.198)+'px';
+   const lineWidth=Array.from(nameRow.querySelectorAll('span')).reduce((total,word)=>total+word.scrollWidth,0)+parseFloat(getComputedStyle(nameRow).columnGap);
+   const available=w-(mobile?40:Math.max(100,w*.14));
+   nameRow.style.fontSize=reverseName.style.fontSize=Math.min(parseFloat(nameRow.style.fontSize)*available/lineWidth,first*.198)+'px';
+   nameY=h-nameRow.offsetHeight/2-Math.max(20,h*.035);
    nameRow.style.top=reverseName.style.top=nameY+'px';
    const introX=nameRow.firstElementChild.offsetLeft+parseFloat(nameRow.style.fontSize)*.035;
    for(const row of [nameRow,reverseName])row.lastElementChild.style.left=introX+'px';
