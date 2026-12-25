@@ -71,7 +71,7 @@
   if (waiting) root.classList.add('view-waiting');
 
   // Text size, weight and colour. Text inside pictures and demo screens keeps its design.
-  const PICTURES = 'svg,canvas,script,style,.orbit,.work-art,.trip-demo,.method-notes,.board,.st-preview,.st-window,.st-ui,.style-demo,.st-note,.st-face,.layers,.lanyard,.ui-selection,.end-letters,.end-measurements,.end-name-readable,.view-bar';
+  const PICTURES = 'svg,canvas,script,style,.orbit,.work-art,.trip-demo,.method-asks,.method-problem,.trip-specs,.how-scene,.st-preview,.st-window,.st-ui,.style-demo,.st-note,.st-face,.layers,.lanyard,.ui-selection,.end-letters,.end-measurements,.end-name-readable,.view-bar';
   let changed = [];
   const channels = colour => (colour.match(/[\d.]+/g) || []).map(Number);
   const light = ([r, g, b]) => [r, g, b].map(v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4)

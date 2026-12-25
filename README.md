@@ -17,7 +17,6 @@ js/vendor/               Libraries made by others: three.js, Matter.js. Do not e
 
 images/                  Pictures used on the site
   tools/                 Logos on the cubes around the portrait
-  process/               How I work, phone steps
   labs/                  More than screens
 assets/                  Other files
   models/Orbit12.glb     3D portrait

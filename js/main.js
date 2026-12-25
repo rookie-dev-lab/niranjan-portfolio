@@ -69,13 +69,6 @@
 
 // Shared controls
 const pick = selector => document.querySelector(selector);
-function choices(selector, onSelect) {
-  const buttons = [...document.querySelectorAll(selector)];
-  buttons.forEach((button, index) => button.addEventListener('click', () => {
-    buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-    onSelect(index, button);
-  }));
-}
 
 const menu = pick('#menu');
 const toggle = pick('.toggle');
@@ -130,23 +123,6 @@ workPanels.forEach(panel => {
   };
 });
 projectDialog.querySelector('button').onclick = () => projectDialog.close();
-
-const captions = [
-  pick('figcaption').textContent,
-  'Think. I group the noise until the real problems show: 14 asks, 3 problems.',
-  'Design. AI gives the first draft. I make it good: spacing, contrast and words.',
-  'Handoff. Final screens go to dev with redlines, notes and me still in the loop.'
-];
-choices('.steps button', index => {
-  const image = pick('figure img');
-  pick('.board').hidden = index !== 0;
-  image.hidden = index === 0;
-  if (index) {
-    image.src = 'images/process/step-' + index + '.png';
-    image.alt = ['','Sticky notes grouped into three problems','Revised analytics dashboard','Dashboard with developer annotations'][index];
-  }
-  pick('figcaption').textContent = captions[index];
-});
 
 // Home banner. Both render layers share one portrait transform.
 {
@@ -547,73 +523,81 @@ choices('.steps button', index => {
  resize();wake();portraits().catch(error=>console.warn('Orbit12 unavailable',error));
 }
 
-// One scroll timeline for the six desktop process views.
+// How I work, desktop. The scroll position picks one of five moments:
+// 0 asks land, 1 asks get crossed off, 2 asks are sorted, 3 wireframe to finished screen, 4 annotations.
+// Move cards to a new layout without a jump.
+function moveCards(cards,change,still){
+ const read=card=>({x:card.offsetLeft,y:card.offsetTop,w:card.offsetWidth,r:getComputedStyle(card).rotate});
+ const before=cards.map(read);
+ change();
+ if(still)return;
+ cards.forEach((card,i)=>{
+   const from=before[i],to=read(card);
+   if(!from.w||!to.w)return;
+   card.getAnimations().forEach(animation=>animation.id==='move'&&animation.cancel());
+   card.animate([
+     {translate:(from.x-to.x)+'px '+(from.y-to.y)+'px',scale:from.w/to.w,rotate:from.r},
+     {translate:'0px 0px',scale:1,rotate:to.r}
+   ],{duration:600,easing:'cubic-bezier(.3,.8,.3,1)',id:'move'});
+ });
+}
 {
  const section=document.querySelector('.method');
  const pin=section.querySelector('.method-pin');
  const steps=[...section.querySelectorAll('.method-nav button')];
- const parts=section.querySelector('.method-parts');
  const copy=section.querySelector('.method-copy');
+ const cards=[...section.querySelectorAll('.ask')];
  const screen=section.querySelector('.trip-ui');
  const grey=screen.cloneNode(true);
  grey.classList.add('grey');
  grey.setAttribute('aria-hidden','true');
  screen.before(grey);
  const captions=[
-   'I collect what people really say. All of it, even the messy parts.',
-   'Three of these say the same thing. That’s the real problem.',
-   'First, a wireframe. Only what has to be there, in the right order.',
-   'Then I add colour and detail, until it’s the finished screen.',
-   'Dev gets the screen with every detail written down. No guessing.',
-   'I stay with it until it’s live, and the first questions have answers.'
+   'Research starts with listening. I collect what users and teams ask for.',
+   'Does it help people see what’s booked? If not, I cross it off.',
+   'One list for every booking. First a wireframe, then the finished screen.',
+   'Developers get every size, state and rule written down. No guessing.'
  ];
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const desktop=matchMedia('(min-width:768px)');
- const stops=[.075,.225,.35,.675,.775,.93];
- let current=-1,frame=0,fade;
+ const starts=[0,.17,.27,.43,.78];
+ const stops=[.08,.36,.75,.92];
+ // With less motion, Design stays half wireframe, half finished.
+ const stop=i=>reduced.matches&&i===2?.62:stops[i];
+ let phase=-1,frame=0,fade;
  function show(progress){
-   const phase=progress<.15?0:progress<.30?1:progress<.525?2:progress<.70?3:progress<.85?4:5;
-   const step=[0,1,2,2,3,3][phase];
-   const sweep=Math.max(-40,Math.min(840,(progress-.4)*3520-40));
-   section.style.setProperty('--sweep',sweep+'px');
-   if(phase===current)return;
-   const changedStep=section.dataset.step!==String(step);
-   section.dataset.step=step;
-   if(step>=2)section.dataset.phase=phase;
-   else delete section.dataset.phase;
-   steps.forEach((btn,i)=>btn.setAttribute('aria-pressed',i===step));
-   section.querySelector('.method-notes').setAttribute('aria-hidden',step>1);
+   section.style.setProperty('--sweep',Math.max(-40,Math.min(840,(progress-.52)/.2*880-40))+'px');
+   const next=starts.findLastIndex(start=>progress>=start);
+   if(next===phase)return;
+   const step=[0,1,1,2,3][next],changed=section.dataset.step!==String(step);
+   const sorts=phase>=0&&(phase<2)!==(next<2)&&Math.max(phase,next)<3;
+   const apply=()=>{section.dataset.step=step;section.dataset.phase=next};
+   if(sorts)moveCards(cards,apply,reduced.matches);
+   else apply();
+   steps.forEach((button,i)=>button.setAttribute('aria-pressed',i===step));
+   section.querySelector('.method-asks').setAttribute('aria-hidden',step>1);
+   section.querySelector('.method-problem').setAttribute('aria-hidden',next!==2);
    section.querySelector('.trip-demo').setAttribute('aria-hidden',step<2);
-   section.querySelector('.trip-specs').setAttribute('aria-hidden',phase!==4);
-   section.querySelector('.trip-live').setAttribute('aria-hidden',phase!==5);
-   if(changedStep){
-     parts.replaceChildren();
-     const labels=step===2?['Wireframe','UI screen']:step===3?['Annotations','Live']:[];
-     labels.forEach((label,i)=>{
-       const btn=document.createElement('button');
-       btn.textContent=label;
-       btn.onclick=()=>select(stops[2*step-2+i]);
-       parts.append(btn);
-     });
+   section.querySelector('.trip-specs').setAttribute('aria-hidden',step<3);
+   if(changed){
+     fade?.cancel();
+     if(phase<0||reduced.matches)copy.textContent=captions[step];
+     else{
+       fade=copy.animate([{opacity:1},{opacity:0}],{duration:115,fill:'forwards'});
+       fade.onfinish=()=>{
+         copy.textContent=captions[step];
+         fade.cancel();
+         fade=copy.animate([{opacity:0},{opacity:1}],{duration:180});
+       };
+     }
    }
-   Array.from(parts.children).forEach((btn,i)=>btn.setAttribute('aria-pressed',phase%2===i));
-   fade?.cancel();
-   if(current<0||reduced.matches)copy.textContent=captions[phase];
-   else{
-     fade=copy.animate([{opacity:1},{opacity:0}],{duration:115,fill:'forwards'});
-     fade.onfinish=()=>{
-       copy.textContent=captions[phase];
-       fade.cancel();
-       fade=copy.animate([{opacity:0},{opacity:1}],{duration:180});
-     };
-   }
-   current=phase;
+   phase=next;
  }
  function select(progress){
    if(reduced.matches){show(progress);return}
    scrollTo({top:scrollY+section.getBoundingClientRect().top+progress*(section.offsetHeight-pin.offsetHeight),behavior:'smooth'});
  }
- steps.forEach((btn,i)=>btn.onclick=()=>select(stops[[0,1,2,4][i]]));
+ steps.forEach((button,i)=>button.onclick=()=>select(stop(i)));
  function sync(){
    frame=0;
    if(!desktop.matches||reduced.matches)return;
@@ -622,12 +606,10 @@ choices('.steps button', index => {
    if(rect.top>pin.offsetHeight*.42){
      section.removeAttribute('data-step');
      section.removeAttribute('data-phase');
-     current=-1;
+     phase=-1;
      return;
    }
-   const p=Math.max(0,Math.min(1,-rect.top/(rect.height-pin.offsetHeight)));
-   if(p===0&&current===0||p===1&&current===5)return;
-   show(p);
+   show(Math.max(0,Math.min(1,-rect.top/(rect.height-pin.offsetHeight))));
  }
  function layout(){
    section.classList.remove("is-pinned");
@@ -636,7 +618,7 @@ choices('.steps button', index => {
    const fit = Math.min(pin.clientWidth/1440,pin.clientHeight/900,1);
    const column = document.getElementById('work').getBoundingClientRect().width;
    section.style.setProperty('--fit', innerWidth>=1000 ? Math.min(column/1200,fit) : fit);
-   if(reduced.matches)show(stops[Math.max(0,current)]);
+   if(reduced.matches)show(stop(Number(section.dataset.step)||0));
    else sync();
  }
  addEventListener('scroll',()=>{
@@ -646,6 +628,90 @@ choices('.steps button', index => {
  reduced.addEventListener('change',layout);
  document.fonts.ready.then(layout);
  layout();
+}
+
+// How I work, phone. One card with four steps: tap the arrows or swipe.
+{
+ const card=document.querySelector('.how');
+ const scene=card.querySelector('.how-scene');
+ const text=card.querySelector('.how-text');
+ const [back,next]=card.querySelectorAll('.how-nav button');
+ const cards=[...card.querySelectorAll('.ask')];
+ const drag=card.querySelector('.how-drag');
+ const app=card.querySelector('.tp');
+ const grey=app.cloneNode(true);
+ grey.classList.add('grey');
+ grey.setAttribute('aria-hidden','true');
+ app.after(grey);
+ const steps=[
+   ['Listen','Research starts with listening. I collect what users and teams ask for.'],
+   ['Think','Does it help people see what’s booked? If not, I cross it off.'],
+   ['Design','One list for every booking. First a wireframe, then the finished screen.'],
+   ['Handoff','Developers get every size, state and rule written down. No guessing.']
+ ];
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ let step=0,timer,sweep=0;
+ function cut(value){drag.value=value;scene.style.setProperty('--cut',value/100)}
+ function runSweep(){
+   cancelAnimationFrame(sweep);
+   if(reduced.matches){cut(50);return}
+   cut(100);
+   let start;
+   const tick=now=>{
+     start??=now+350;
+     const p=Math.max(0,Math.min(1,(now-start)/1000));
+     cut(100-50*(1-(1-p)**3));
+     if(p<1)sweep=requestAnimationFrame(tick);
+   };
+   sweep=requestAnimationFrame(tick);
+ }
+ function sorted(yes){
+   if(card.classList.contains('is-sorted')===yes)return;
+   moveCards(cards,()=>card.classList.toggle('is-sorted',yes),reduced.matches||step>1);
+ }
+ function go(to){
+   if(to<0||to>3||to===step)return;
+   clearTimeout(timer);
+   step=to;
+   card.dataset.step=to;
+   text.children[0].textContent=steps[to][0];
+   text.children[1].textContent=steps[to][1];
+   back.setAttribute('aria-disabled',to===0);
+   next.setAttribute('aria-disabled',to===3);
+   card.querySelector('.how-asks').setAttribute('aria-hidden',to>1);
+   card.querySelector('.how-problem').setAttribute('aria-hidden',to!==1);
+   card.querySelector('.how-app').setAttribute('aria-hidden',to<2);
+   card.querySelector('.how-notes').setAttribute('aria-hidden',to!==3);
+   drag.disabled=to!==2;
+   if(to===0)sorted(false);
+   else if(to===1&&!card.classList.contains('is-sorted')&&!reduced.matches)timer=setTimeout(()=>sorted(true),750);
+   else sorted(true);
+   if(to===2)runSweep();
+   else cancelAnimationFrame(sweep);
+   if(to===3)scene.style.setProperty('--cut',0);
+ }
+ back.onclick=()=>go(step-1);
+ next.onclick=()=>go(step+1);
+ drag.addEventListener('input',()=>{cancelAnimationFrame(sweep);cut(drag.value)});
+ let touch;
+ card.addEventListener('touchstart',event=>{
+   touch=event.touches.length===1&&event.target!==drag?event.touches[0]:null;
+ },{passive:true});
+ card.addEventListener('touchend',event=>{
+   if(!touch)return;
+   const end=event.changedTouches[0],x=end.clientX-touch.clientX,y=end.clientY-touch.clientY;
+   touch=null;
+   if(Math.abs(x)>40&&Math.abs(x)>Math.abs(y)*1.5)go(step+(x<0?1:-1));
+ },{passive:true});
+ card.querySelectorAll('.how-problem,.how-app,.how-notes').forEach(part=>part.setAttribute('aria-hidden','true'));
+ drag.disabled=true;
+ cut(50);
+ new ResizeObserver(()=>card.style.setProperty('--fit',card.clientWidth/350)).observe(card);
+ new IntersectionObserver((entries,observer)=>{
+   if(!entries.some(entry=>entry.isIntersecting))return;
+   card.classList.add('is-in');
+   observer.disconnect();
+ },{threshold:.35}).observe(card);
 }
 
 const badge=document.querySelector('.lanyard');
