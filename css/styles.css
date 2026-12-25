@@ -1250,7 +1250,7 @@ body:has(.orbit){overflow-x:clip}
   margin:0 -3px;padding:0 3px;
   background:linear-gradient(#3b4bf2,#3b4bf2) no-repeat 0 56%/0 2px;transition:background-size .2s linear;
 }
-@keyframes askIn{from{opacity:0;translate:0 -18px;scale:.94}}
+@keyframes askIn{from{opacity:0;translate:0 -18px;scale:.94}25%{opacity:1}}
 .method[data-step] .ask{animation:askIn .36s calc(var(--i)*120ms) ease-out backwards}
 .method:not([data-step]) .ask,.method:is([data-step="2"],[data-step="3"]) .ask{opacity:0}
 .method[data-step="1"] .off span{background-size:100% 2px;transition-delay:calc(var(--n)*120ms)}
