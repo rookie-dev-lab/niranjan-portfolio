@@ -1541,40 +1541,39 @@ html:has(.section-bar:not([hidden]))::-webkit-scrollbar {display:none}
   .section-bar i {transition:width 120ms ease-out,height 120ms ease-out,background-color 120ms ease-out}
 }
 
-/* Smaller desktop windows: the ruler sits at the edge and the page leaves room for it. */
-@media (min-width:1024px) and (max-width:1439px) {
-  .section-bar {right:12px!important}
+/* Tablets and smaller windows: the same bar, and the page leaves room for it. */
+@media (min-width:768px) and (max-width:1439px) {
+  .section-bar:not([hidden]) {right:12px}
   body:has(.section-bar) footer.canvas-end {padding-inline:72px}
 }
-/* Tablet and phone: short lines of one width in the empty page edge. The wave is colour. */
-@media (max-width:1023px) {
-  .section-bar:not([hidden]) {right:8px}
+@media (min-width:768px) and (max-width:999px) {
+  body:has(.section-bar) main > .wrap.work {width:calc(100% - 144px)}
+  body:has(.section-bar) main > .intro h2 {font-size:min(5.4vw,48px)}
+}
+.section-bar {touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.section-line {display:none}
+@media (min-width:768px) {.section-bar .is-near span {display:block}}
+/* Phones: one line at the edge, the full bar while it is touched. */
+@media (max-width:767px) {
+  .section-bar:not([hidden]) {right:8px;background:#fff}
   .section-bar:not(.is-open) {
-    right:0!important;width:24px;border-radius:0;background:none!important;box-shadow:none!important;
+    right:0!important;width:24px;background:none!important;box-shadow:none!important;
     -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
   }
-  .section-bar:not(.is-open) i {
-    right:4px;width:8px!important;box-shadow:0 0 0 1px rgb(245 245 245 / .45);
-    background:color-mix(in srgb,#5f6cf5 var(--near,0%),#b4b4bd);
+  .section-bar:not(.is-open) i {visibility:hidden}
+  .section-bar:not(.is-open) .section-line {
+    display:block;position:absolute;right:0;top:28px;width:4px;height:240px;pointer-events:none;
+    border-radius:4px 0 0 4px;background:#b9b9c3;box-shadow:0 0 0 1px #fff;
   }
-  .section-bar:not(.is-open) i:first-of-type {background:color-mix(in srgb,#5f6cf5 var(--near,0%),#3a3a42)}
-  .section-bar:not(.is-open) i.scroll-tick {background:#3b4bf2}
-  .section-bar.has-mouse button:hover span {display:block}
-  .section-bar.has-mouse::after {content:"";position:absolute;inset:0 -8px 0 100%}
+  .section-line::after {
+    content:"";position:absolute;right:0;top:0;width:4px;height:40px;border-radius:4px 0 0 4px;
+    background:#3b4bf2;box-shadow:0 0 0 1px #fff;transform:translateY(calc(var(--at,0)*200px));
+  }
+  .section-bar.is-open::after {content:"";position:absolute;inset:0 -8px 0 100%}
 }
-.section-bar {-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
-.section-bar.has-names {background:#fff!important;touch-action:none}
-.section-bar.has-names span {
-  display:block;right:44px;padding:5px 12px;background:none;box-shadow:none;font-weight:400;
-  -webkit-backdrop-filter:none;backdrop-filter:none;
-}
-.section-bar.has-names .is-chosen span {background:#3b4bf2;color:#fff!important;font-weight:600}
-.section-shade {position:fixed;inset:0;z-index:44;background:rgb(245 245 245 / .55);opacity:0;visibility:hidden}
-.section-shade.is-on {opacity:1;visibility:visible}
-@media(prefers-reduced-motion:no-preference) {
-  .section-shade {transition:opacity 160ms ease-out,visibility 160ms}
-  .section-bar.has-names {animation:names-in 160ms ease-out}
-  @keyframes names-in {from {opacity:0;transform:translate(16px,-50%)}}
+@media (max-width:767px) and (prefers-reduced-motion:no-preference) {
+  .section-bar.is-open {animation:bar-out 180ms ease-out}
+  @keyframes bar-out {from {opacity:0;transform:translate(8px,-50%)}}
 }
 
 /* Home desktop folds */
@@ -1834,9 +1833,9 @@ footer.canvas-end {
 [data-contrast] .glass-header::before {display:none}
 [data-contrast] .glass-header nav [aria-current] {background:#18181d;color:#fff;box-shadow:none}
 [data-contrast] .glass-actions a {background:#18181d;box-shadow:none}
-[data-contrast] .section-bar i,[data-contrast] .section-bar:not(.is-open) i {background:#18181d}
-[data-contrast] .section-bar.has-names span {background:none;box-shadow:none}
-[data-contrast] .section-bar.has-names .is-chosen span {background:#18181d;color:#fff!important}
+[data-contrast] .section-bar i {background:#18181d}
+[data-contrast] .section-line {background:#767680}
+[data-contrast] .section-line::after {background:#18181d}
 [data-contrast] .view-bar::before {background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 0 0 2px #18181d}
 [data-contrast] .view-row i {width:2px;background:#18181d}
 [data-contrast] .view-bar [aria-pressed=true] {background:#18181d;color:#fff}
