@@ -729,11 +729,10 @@ badge.addEventListener('click',()=>{
 // Home section navigation
 const homeBanner = document.querySelector('main > .orbit');
 if (homeBanner) {
-  const enabled = matchMedia('(min-width:768px)');
   const reduced = matchMedia('(prefers-reduced-motion:reduce)');
   const sections = [
-    [homeBanner, homeBanner.getAttribute('aria-label')],
-    [pick('.intro h2'), 'Designing products at Coco Grid'],
+    [homeBanner, homeBanner.getAttribute('aria-label'), 'Intro'],
+    [pick('.intro h2'), 'Designing products at Coco Grid', 'Coco Grid'],
     [pick('#work-title'), 'Selected work'],
     [pick('#method-title'), 'How I work'],
     [pick('#studio-title'), 'More than screens'],
@@ -760,16 +759,19 @@ if (homeBanner) {
       ticks.push(tick);
       button.append(tick);
     }
-    button.onclick = () => window.scrollTo({top:starts[i],behavior:reduced.matches?'instant':'smooth'});
+    button.onclick = () => {
+      jumpUntil = performance.now()+1500;
+      window.scrollTo({top:starts[i],behavior:reduced.matches?'instant':'smooth'});
+    };
     return button;
   });
   bar.style.height = (56 + (ticks.length-1)*10)+'px';
   document.querySelector('main').before(bar);
-  let starts=[], active=-1, scrollPosition=0;
+  let starts=[], active=-1, scrollPosition=0, chosen=-1, jumpUntil=0;
   const maxTickWidth=20;
 
   function drawTicks(position) {
-    const highlighted = reduced.matches ? active*4 : Math.round(position);
+    const highlighted = reduced.matches && chosen<0 ? active*4 : Math.round(position);
     ticks.forEach((tick,i)=>{
       const base = i%4===0 ? 14 : 6;
       const strength = Math.exp(-(((i-position)/2.2)**2));
@@ -777,11 +779,12 @@ if (homeBanner) {
         ? (i===highlighted ? maxTickWidth : base)
         : base+(maxTickWidth-base)*strength;
       tick.style.width = width+'px';
+      tick.style.setProperty('--near',Math.round(strength*90)+'%');
       tick.classList.toggle('scroll-tick',i===highlighted);
     });
   }
   function track() {
-    if (!enabled.matches || !starts.length) return;
+    if (!starts.length) return;
     const y = scrollY;
     const previous = Math.max(0,starts.findLastIndex(top=>y>=top-1));
     const next = Math.min(previous+1,starts.length-1);
@@ -796,7 +799,7 @@ if (homeBanner) {
         else button.removeAttribute('aria-current');
       });
     }
-    drawTicks(scrollPosition);
+    if (chosen<0) drawTicks(scrollPosition);
   }
   bar.addEventListener('pointermove', event=>{
     if (event.pointerType!=='mouse' || reduced.matches) return;
@@ -805,22 +808,100 @@ if (homeBanner) {
   });
   bar.addEventListener('pointerleave',()=>drawTicks(scrollPosition));
   bar.addEventListener('pointercancel',()=>drawTicks(scrollPosition));
+  // Touch: tap or hold to open the bar with every name, slide to a name, let go to jump.
+  const shade = document.createElement('div');
+  shade.className = 'section-shade';
+  bar.before(shade);
+  const isOpen = () => bar.classList.contains('has-names');
+  let hold=0, touch=null;
+  function choose(i) {
+    if (i===chosen) return;
+    chosen=i;
+    buttons.forEach((button,n)=>button.classList.toggle('is-chosen',n===i));
+    drawTicks(i<0 ? scrollPosition : i*4);
+  }
+  function openNames() {
+    if (isOpen()) return;
+    buttons.forEach((button,i)=>button.firstChild.textContent=sections[i][2]||sections[i][1]);
+    bar.classList.add('is-open','has-names');
+    shade.classList.add('is-on');
+    const widest=Math.max(...buttons.map(button=>button.firstChild.offsetWidth));
+    bar.style.width=Math.min(innerWidth-16,widest+76)+'px';
+    choose(active);
+  }
+  function closeNames() {
+    clearTimeout(hold);
+    if (!isOpen()) return;
+    bar.classList.remove('is-open','has-names');
+    shade.classList.remove('is-on');
+    bar.style.width='';
+    buttons.forEach((button,i)=>button.firstChild.textContent=sections[i][1]);
+    choose(-1);
+  }
+  function at(y) {
+    const place=y-bar.getBoundingClientRect().top;
+    return place<-40 || place>bar.offsetHeight+40 ? -1 : Math.max(0,Math.min(buttons.length-1,Math.round((place-28)/40)));
+  }
+  bar.addEventListener('touchstart',event=>{
+    if (event.touches.length>1) return;
+    const {clientX:x,clientY:y}=event.touches[0];
+    touch={x,y,wasOpen:isOpen(),moved:false,scrolled:false};
+    if (!touch.wasOpen) hold=setTimeout(openNames,120);
+  },{passive:true});
+  bar.addEventListener('touchmove',event=>{
+    if (!touch) return;
+    const {clientX:x,clientY:y}=event.touches[0];
+    // A quick swipe at the edge is still a normal page scroll.
+    if (!isOpen()) {
+      if (Math.hypot(x-touch.x,y-touch.y)>8) {clearTimeout(hold);touch.scrolled=true}
+      return;
+    }
+    if (touch.scrolled) return;
+    if (event.cancelable) event.preventDefault();
+    if (Math.abs(y-touch.y)>6) touch.moved=true;
+    if (touch.moved) choose(at(y));
+  },{passive:false});
+  bar.addEventListener('touchend',event=>{
+    clearTimeout(hold);
+    const last=touch;
+    touch=null;
+    if (!last || last.scrolled) return;
+    if (last.moved) {
+      event.preventDefault();
+      const i=chosen;
+      closeNames();
+      if (i>=0) buttons[i].click();
+    } else if (!last.wasOpen) {
+      event.preventDefault();
+      openNames();
+    }
+  });
+  bar.addEventListener('touchcancel',()=>{touch=null;closeNames()});
+  bar.addEventListener('contextmenu',event=>{if(touch)event.preventDefault()});
+  bar.addEventListener('click',closeNames);
+  shade.addEventListener('click',closeNames);
+  addEventListener('keydown',event=>{if(event.key==='Escape')closeNames()});
+  addEventListener('resize',()=>{if(!touch)closeNames()});
+  // A mouse or the keyboard opens the small ruler without the list.
+  bar.addEventListener('pointerenter',event=>{if(event.pointerType==='mouse')bar.classList.add('is-open','has-mouse')});
+  bar.addEventListener('pointerleave',event=>{if(event.pointerType==='mouse')bar.classList.remove('is-open','has-mouse')});
+  bar.addEventListener('focusin',event=>{if(event.target.matches(':focus-visible'))bar.classList.add('is-open')});
+  bar.addEventListener('focusout',()=>{if(!isOpen())bar.classList.remove('is-open')});
   function measure() {
-    bar.hidden=!enabled.matches;
-    if(bar.hidden) return;
     const bottom=document.documentElement.scrollHeight-innerHeight;
     starts=sections.map(([title])=>{
-      const fold=title.closest('section,footer');
+      // How I work has its own section on phones.
+      const own=title.closest('section,footer');
+      const fold=own.offsetHeight ? own : pick('.process');
       return Math.min(bottom,scrollY+fold.getBoundingClientRect().top);
     });
     track();
   }
-  enabled.addEventListener('change',measure);
   reduced.addEventListener('change',track);
   // Native proximity snapping can pull the page across a large part of the viewport.
   const snapDesktop = matchMedia('(min-width:1000px) and (prefers-reduced-motion:no-preference)');
   function settleAtEdge() {
-    if (!snapDesktop.matches) return;
+    if (!snapDesktop.matches || performance.now()<jumpUntil || chosen>=0) return;
     for (const [title] of sections) {
       const distance = title.closest('section,footer').getBoundingClientRect().top;
       if (Math.abs(distance) <= 24 && Math.abs(distance) > 1) {
