@@ -1169,14 +1169,14 @@ body:has(.orbit){overflow-x:clip}
 .method-stage{position:absolute;left:50%;top:50%;width:1440px;height:900px;transform:translate(-50%,-50%) scale(var(--fit,1));font:400 20px/32px var(--typography-font-body);color:#18181d}
 .method-stage h2{position:absolute;left:120px;top:56px;font-size:80px;line-height:1.04}
 .method-stage h2 em{font:italic 88px/1 var(--typography-font-editorial);color:var(--accent);letter-spacing:-.03em}
-.method-nav{position:absolute;top:164px;left:120px;display:grid;gap:12px;justify-items:start;z-index:2}
+.method-nav{position:absolute;top:calc(var(--scene-top) - 8px);left:120px;display:grid;gap:12px;justify-items:start;z-index:2}
 .method-nav button{font:700 48px/56px var(--typography-font-heading);letter-spacing:-.02em;color:var(--dim);transition:color .24s}
 .method-nav button:is(:hover,[aria-pressed=true]){color:#18181d}
 .method-copy,.method-example{position:absolute;left:120px}
-.method-copy{top:628px;width:360px}
-/* Title row like Selected work: title left, text right. The scene starts 62px lower. */
-.method-example{left:920px;top:72px;width:400px;color:#565662;font-size:clamp(16px,14px/var(--fit,1),20px);line-height:1.5;text-wrap:balance}
-.method-asks{position:absolute;left:0;top:62px;width:1440px}
+.method-copy{top:calc(var(--scene-top) + 456px);width:360px}
+/* Title row like Selected work: title left, text right, scene below at `--scene-top`. */
+.method-example{left:920px;top:calc(56px + var(--title)/2);translate:0 -50%;width:400px;color:#565662;font-size:clamp(16px,14px/var(--fit,1),20px);line-height:1.5;text-wrap:balance}
+.method-asks{position:absolute;left:0;top:calc(var(--scene-top) - 110px);width:1440px}
 .trip-window{position:absolute;left:520px;top:110px;width:800px;height:520px;overflow:hidden;border-radius:20px;box-shadow:0 16px 42px #1616301c;background:white}
 .trip-ui{position:absolute;inset:0;background:white;font:400 16px/24px var(--typography-font-body);--soft:#eef0ff;--ok:#087949;--okbg:#e8f7ee;--ink:#18181d;--muted:#565663;color:var(--ink)}
 .trip-ui.grey{--accent:#f7f7f9;--soft:#f7f7f9;--ok:#565663;--okbg:#f7f7f9;filter:grayscale(1)}
@@ -1225,7 +1225,7 @@ body:has(.orbit){overflow-x:clip}
  body:has(.method.is-pinned) .ui-header:not(:focus-within){transform:translateY(calc(-100% - 36px))}
 }
 .trip-specs i{box-shadow:0 0 0 2px white}
-.trip-demo,.trip-specs{position:absolute;inset:62px 0 -62px;pointer-events:none}
+.trip-demo,.trip-specs{position:absolute;inset:calc(var(--scene-top) - 110px) 0 auto;height:900px;pointer-events:none}
 .trip-specs svg{position:absolute;inset:0}
 /* Listen and Think use the empty white card. The app appears in Design. */
 .trip-window::before{content:"";position:absolute;inset:0 24px 0 172px;background:repeating-linear-gradient(90deg,#eef0ff 0 87.33px,transparent 87.33px 103.33px)}
@@ -1263,7 +1263,7 @@ body:has(.orbit){overflow-x:clip}
 .method:is([data-phase="2"],[data-phase="3"],[data-phase="4"]) .off small{font-size:13px;line-height:18px}
 .method:is([data-phase="2"],[data-phase="3"],[data-phase="4"]) .off p{font-size:14px;line-height:20px}
 .method:is([data-phase="2"],[data-phase="3"],[data-phase="4"]) .ask br{display:none}
-.method-problem{position:absolute;left:520px;top:360px;width:800px;text-align:center;font:700 56px/60px var(--typography-font-heading);letter-spacing:-.02em;opacity:0;transition:opacity .2s;pointer-events:none}
+.method-problem{position:absolute;left:520px;top:calc(var(--scene-top) + 188px);width:800px;text-align:center;font:700 56px/60px var(--typography-font-heading);letter-spacing:-.02em;opacity:0;transition:opacity .2s;pointer-events:none}
 .method-problem small{display:block;margin-bottom:6px;font:600 20px/28px var(--typography-font-body);letter-spacing:0;color:#565662}
 .method[data-phase="2"] .method-problem{opacity:1;transition:opacity .35s .45s}
 
@@ -1597,7 +1597,7 @@ html:has(.section-bar:not([hidden]))::-webkit-scrollbar {display:none}
   main > :is(.intro,.wrap.work,.wrap.studio) {
     display:flex; flex-direction:column; justify-content:center;
   }
-  body:has(main > .orbit) {
+  body {
     --home-column:min(83.333333vw,clamp(800px,calc((100svh - 144px) * 4 / 3),1040px));
   }
   main > :is(.wrap.work,.wrap.studio,.wrap.profile) {
@@ -1868,7 +1868,7 @@ footer.canvas-end {
 
 /* Home desktop: every section is one screen. One column, sized by the screen, shared by all. */
 @media (min-width:1000px) {
-  body:has(main > .orbit) {
+  body {
     --fold-top:clamp(76px,11svh,120px);
     --fold-bottom:clamp(32px,5svh,56px);
     --home-column:clamp(800px,min(100vw - 240px,132svh),1400px);
@@ -1883,7 +1883,6 @@ footer.canvas-end {
   main > .intro p {font-size:clamp(18px,2.7svh,30px);margin-bottom:3svh}
   main > .wrap.work h2 {font-size:var(--fold-title)}
   main > .wrap.work h2 span {font-size:1.1em}
-  .method-stage h2 {font-size:calc(var(--fold-title)/var(--fit,1))}
   .method-stage h2 em {font-size:1.1em}
   main > .wrap.studio :is(.st-heading h2,.st-heading em) {font-size:var(--fold-title)}
   main > .wrap.studio .st-heading em {font-size:calc(var(--fold-title)*1.1)}
@@ -1895,7 +1894,7 @@ footer.canvas-end {
   .profile .lanyard {left:75cqw}
   .profile .profile-intro h2 {font-size:var(--fold-title);top:calc(4.667cqw*var(--fit))}
   .profile .profile-intro h2 em {font-size:1.1em}
-  .profile .about-copy {top:calc((4.667cqw*var(--fit) + var(--fold-title)*1.1 + 3svh)/var(--fit))}
+  .profile .about-copy {top:calc((4.667cqw*var(--fit) + var(--fold-title) + var(--title-gap))/var(--fit))}
   /* Contact: the canvas takes the space that is left. */
   footer.canvas-end {margin-block:0;padding-inline:max(72px,calc((100% - var(--home-column))/2))!important;grid-template-rows:auto auto minmax(0,1fr) auto;gap:clamp(12px,2.4svh,28px)}
   footer.canvas-end .end-playground {height:100%}
@@ -1904,14 +1903,14 @@ footer.canvas-end {
 
 /* Home phone and tablet: one title size, and every section is one screen. */
 @media (max-width:999px) {
-  body:has(main > .orbit) {--fold-title:clamp(34px,10.2vw,42px)}
+  body {--fold-title:clamp(34px,10.2vw,42px)}
   main > .intro h2,.canvas-end h2,.process h2,.profile .profile-intro h2,.work .section-head h2,.studio .st-heading h2 {font-size:var(--fold-title)!important;line-height:1.1}
   .process h2 em,.profile .profile-intro h2 em,.work .section-head h2 span,.studio .st-heading h2 em {font-size:1.1em;line-height:1}
-  .method-stage h2 {font-size:min(80px,var(--fold-title)/var(--fit,1))}
+  .method-stage {--title:min(80px,var(--fold-title)/var(--fit,1))}
   .method-stage h2 em {font-size:1.1em}
 }
 @media (min-width:768px) and (max-width:999px) {
-  body:has(main > .orbit) {--fold-title:calc((100vw - 140px)/14.6)}
+  body {--fold-title:calc((100vw - 140px)/14.6)}
 }
 @media (max-width:999px) and (orientation:portrait) {
   main > :is(.intro,.wrap.work,.wrap.process,.wrap.studio,.wrap.profile),footer.canvas-end {
@@ -1991,4 +1990,37 @@ footer.canvas-end {
   [data-large] .profile {--about-text:460px}
   [data-large] .profile .lanyard {width:clamp(150px,min(75.43cqw,(max(100svh,900px) - var(--about-text))*.558),430px)}
   [data-large] .end-instructions {top:66px}
+}
+
+/* One gap between every Home title and its content. The title box is exactly the size of its letters' font. */
+body {--title-gap:clamp(20px,3.2svh,36px)}
+.method-stage {
+  --title:calc(var(--fold-title)/var(--fit,1));
+  --scene-top:calc(56px + var(--title) + var(--title-gap)/var(--fit,1));
+}
+:is(.work .section-head,.method-stage,.process,.studio .st-heading,.profile .profile-intro,.canvas-end) h2 {line-height:1!important;margin:0}
+:is(.work .section-head,.method-stage,.process,.studio .st-heading,.profile .profile-intro) h2 :is(em,span) {line-height:0!important}
+.method-stage h2 {font-size:var(--title)}
+@media (min-width:1000px) {
+  :is(.wrap.work .section-head,.wrap.studio .st-heading) {height:var(--fold-title);align-items:center;margin-bottom:var(--title-gap)!important}
+  .profile .about-copy p:first-child {margin-top:-.2em}
+  .canvas-end .end-row {align-items:flex-end}
+  footer.canvas-end .end-playground {height:auto;margin-top:calc(var(--title-gap) - clamp(12px,2.4svh,28px))}
+}
+@media (max-width:999px) {
+  .method-stage {--title:min(80px,var(--fold-title)/var(--fit,1))}
+}
+@media (max-width:999px) and (orientation:portrait) {
+  /* Title to text, then text to content. */
+  body {--title-gap:18px;--text-gap:8px}
+  .work .section-head p,.process-example,.studio .st-heading p {margin-top:var(--text-gap)}
+  main > .wrap.work .section-head,.studio .st-heading {margin-bottom:var(--title-gap)}
+  .how {margin-top:var(--title-gap)}
+  .profile .about-copy {margin-top:var(--text-gap)}
+  .canvas-end .end-row {gap:calc(var(--text-gap) + 6px)!important}
+  footer.canvas-end .end-playground {height:auto;margin-top:calc(var(--title-gap) - 14px)}
+}
+@media (min-width:768px) and (max-width:999px) and (orientation:portrait) {
+  body {--title-gap:26px;--text-gap:12px}
+  footer.canvas-end .end-playground {margin-top:2px}
 }
