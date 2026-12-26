@@ -107,6 +107,18 @@ pick('.address button').onclick = async event => {
   }
 };
 
+// Work page: a project opens its preview.
+const allDialog = pick('.all-dialog');
+if (allDialog) {
+  document.querySelectorAll('.all-card button').forEach(button => {
+    button.onclick = () => {
+      pick('#all-caption').textContent = button.querySelector('span').textContent;
+      allDialog.showModal();
+    };
+  });
+  allDialog.querySelector('button').onclick = () => allDialog.close();
+}
+
 if (pick('.orbit')) {
 // Home
 const projectDialog = pick('#work dialog');

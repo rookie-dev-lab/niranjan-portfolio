@@ -2027,3 +2027,69 @@ body {--title-gap:clamp(20px,3.2svh,36px)}
   body {--title-gap:26px;--text-gap:12px}
   footer.canvas-end .end-playground {margin-top:2px}
 }
+
+/* Work page: every project in one bento grid. A new project is one more li; the grid fills the gaps. */
+.all-work {
+  --cols:2;--gap:12px;--top:24px;--bottom:32px;--width:calc(100vw - 40px);
+  --cell:calc((var(--width) - (var(--cols) - 1)*var(--gap))/var(--cols));
+  --row:var(--cell);
+  box-sizing:border-box;width:var(--width);margin-inline:auto;padding-block:var(--top) var(--bottom);
+}
+.all-head {display:flex;flex-direction:column;gap:var(--text-gap,8px);margin-bottom:var(--title-gap)}
+.all-head h1 {position:static;display:block;font:700 var(--fold-title)/1 var(--typography-font-heading);letter-spacing:-.05em;margin:0}
+.all-head em {font:italic 400 1.1em/0 var(--typography-font-editorial);letter-spacing:-.025em;color:var(--primitives-indigo-600)}
+.all-head p {font:400 16px/1.5 var(--typography-font-body);color:var(--color-text-secondary);margin:0;max-width:400px}
+.all-grid {
+  display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-auto-rows:var(--row);grid-auto-flow:dense;
+  gap:var(--gap);list-style:none;margin:0;padding:0;
+}
+.all-card {container-type:size;border-radius:16px;overflow:hidden;background:var(--card,#fff)}
+.all-card.is-big {grid-area:span 2/span 2}
+.all-card.is-tall {grid-row:span 2}
+.all-card.is-wide {grid-column:span 2}
+.all-card button {position:relative;display:block;width:100%;height:100%;border-radius:inherit;overflow:hidden;text-align:left}
+.all-card button:focus-visible {outline-offset:-5px}
+.all-card span {position:absolute;z-index:1;left:14px;right:8px;top:12px;font:600 14px/1.4 var(--typography-font-body)}
+/* Picture: --w is its width, --y its distance from the top of the card. */
+.all-card img {position:absolute;left:50%;top:var(--y);width:var(--w);height:auto;max-width:none;translate:-50% 0;filter:drop-shadow(0 8px 14px #1010141c)}
+#trading-dashboard {--card:var(--primitives-indigo-600);--w:min(84cqh,62.8cqw);--y:15.5cqh;color:#fff}
+#trading-dashboard button:focus-visible {outline-color:#fff}
+#\33 d-character {--card:var(--color-highlight-pink);--w:min(82cqh,148cqw)}
+#\33 d-character img {top:auto;bottom:-3cqh;filter:none}
+#travel-planner {--card:var(--primitives-indigo-100);--w:min(56cqh,93cqw);--y:14.4cqh}
+#ai-assistant {--w:min(150cqh,54.3cqw);--y:13cqh}
+#ai-assistant img {left:auto;right:4.5cqw;translate:none}
+#health-tracker {--card:var(--primitives-green-50);--w:min(80.5cqh,64.5cqw);--y:27.5cqh}
+#company-website {--card:var(--primitives-indigo-50);--w:min(78cqh,75cqw);--y:27cqh}
+#company-website img {filter:none}
+.all-dialog {margin:auto;width:min(400px,90vw);border:0;border-radius:20px;padding:36px 26px;color:var(--primitives-neutral-900)}
+.all-dialog::backdrop {background:#10101880}
+.all-dialog button {position:absolute;top:4px;right:6px;width:44px;height:44px;font-size:24px}
+.all-dialog h2 {font:700 28px/1.3 var(--typography-font-heading);letter-spacing:-.03em;margin:0 0 8px}
+@media (min-width:640px) {
+  .all-work {
+    --cols:4;--gap:14px;--width:calc(100vw - 72px);
+  }
+}
+@media (min-width:768px) {.all-work {--top:116px}}
+@media (min-width:880px) {.all-work {--top:128px}}
+@media (min-width:1000px) {
+  /* The first three rows fit one screen. */
+  .all-work {
+    --gap:16px;--top:clamp(122px,14.2svh,150px);--bottom:var(--fold-bottom);--width:var(--home-column);
+    --fill:calc((100svh - var(--top) - var(--bottom) - var(--fold-title) - var(--title-gap) - 2*var(--gap))/3);
+    --row:clamp(var(--cell)*.55,var(--fill),var(--cell)*.85);
+    min-height:100svh;
+  }
+  .all-head {flex-direction:row;justify-content:space-between;align-items:center;height:var(--fold-title)}
+  .all-head p {width:33.33%}
+  .all-card {border-radius:20px}
+  .all-card span {left:20px;right:20px;top:18px;font-size:16px}
+  #trading-dashboard img {left:auto;right:6.8cqw;translate:none}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .all-card img {transition:transform 260ms cubic-bezier(.22,1,.36,1)}
+  .all-card button:hover img {transform:translateY(-6px)}
+  #\33 d-character button:hover img {transform:scale(1.03);transform-origin:50% 100%}
+}
+[data-contrast] .all-card:not(#trading-dashboard) button {box-shadow:inset 0 0 0 2px #18181d}
