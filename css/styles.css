@@ -1872,8 +1872,8 @@ footer.canvas-end {
   body {
     --fold-top:clamp(76px,11svh,120px);
     --fold-bottom:clamp(32px,5svh,56px);
-    --home-column:clamp(800px,min(100vw - 240px,132svh),1400px);
-    --fold-title:clamp(48px,7.5svh,84px);
+    --home-column:clamp(800px,min(100vw - 240px,132svh),1680px);
+    --fold-title:clamp(48px,7.5svh,104px);
   }
   main > :is(.intro,.wrap.work,.wrap.studio,.wrap.profile) {
     height:100svh; min-height:640px; padding-block:var(--fold-top) var(--fold-bottom); overflow:visible clip;
@@ -1890,16 +1890,13 @@ footer.canvas-end {
   main > .wrap.studio .st-ai {display:none}
   main > .wrap.studio .st-grid {grid-template-rows:312px 312px}
   /* About: the badge is scaled so its full height fits. */
-  /* About is as tall as its badge, so no empty space is left before Contact. */
-  main > .wrap.profile {--fit:.86;height:auto;min-height:0;padding-bottom:calc(var(--fold-bottom) - var(--home-column)*.0157)}
+  main > .wrap.profile {--fit:.86;align-content:center}
   .profile .about-badge {zoom:var(--fit);height:72cqw}
   .profile .lanyard {left:75cqw}
   .profile .profile-intro h2 {font-size:var(--fold-title);top:calc(4.667cqw*var(--fit))}
   .profile .profile-intro h2 em {font-size:1.1em}
   .profile .about-copy {top:calc((4.667cqw*var(--fit) + var(--fold-title) + var(--title-gap))/var(--fit))}
-  /* Contact is as tall as its content. */
-  /* The space above it is 120px in total, on every page. */
-  footer.canvas-end {margin-block:0;padding-block:calc(120px - var(--fold-bottom)) var(--fold-bottom);padding-inline:max(72px,calc((100% - var(--home-column))/2))!important;gap:clamp(12px,2.4svh,28px)}
+  footer.canvas-end {margin-block:0;padding-block:max(124px,var(--fold-top)) var(--fold-bottom);padding-inline:max(72px,calc((100% - var(--home-column))/2))!important;gap:clamp(12px,2.4svh,28px)}
   .canvas-end h2 {font-size:var(--fold-title)}
 }
 
@@ -2091,17 +2088,20 @@ body {--title-gap:clamp(20px,3.2svh,36px)}
 }
 [data-contrast] .all-card:not(#trading-dashboard) button {box-shadow:inset 0 0 0 2px #18181d}
 
-/* Contact box: the name's height plus the same space above and below it, never more than half the screen. */
-@media (min-width:720px) {
-  footer.canvas-end .end-playground {height:372px}
-}
+/* Contact: one full screen. It starts below the header, so the header never covers it.
+   The name box takes the space that is left, up to --box; what remains is shared above and below. */
 @media (min-width:1000px) {
-  footer.canvas-end .end-playground {height:max(320px,min(302px + var(--home-column)*.103,48svh))}
+  footer.canvas-end {--box:max(var(--home-column)*.42,40svh);height:max(100svh,640px);grid-template-rows:auto auto minmax(0,var(--box)) auto}
+  footer.canvas-end .end-playground {height:auto}
+}
+@media (min-width:1500px) and (min-height:1200px) {
+  footer.canvas-end :is(.end-details,.end-tools a,.end-note,.end-meta>span,.end-links,.end-instructions,.end-switch) {zoom:1.3}
 }
 @media (max-width:999px) and (orientation:portrait) {
-  footer.canvas-end .end-playground {--box:calc(206px + (100vw - 40px)*.41);height:max(260px,min(var(--box),41.5svh))}
-  [data-large] footer.canvas-end .end-playground {height:calc(var(--box) + 40px)}
+  footer.canvas-end {--box:calc(262px + (100vw - 40px)*.41);height:max(100svh,700px);padding-top:98px;grid-template-rows:auto auto minmax(0,var(--box)) auto}
+  footer.canvas-end .end-playground {height:auto}
+  [data-large] footer.canvas-end {height:max(100svh,900px)}
 }
 @media (min-width:768px) and (max-width:999px) and (orientation:portrait) {
-  footer.canvas-end .end-playground {height:min(200px + (100vw - 144px)*.45,50svh)}
+  footer.canvas-end {--box:calc(240px + (100vw - 144px)*.45);padding-top:120px}
 }

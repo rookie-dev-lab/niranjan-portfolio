@@ -645,9 +645,10 @@ function moveCards(cards,change,still){
    section.classList.remove("is-pinned");
    if(!desktop.matches)return;
    // The 1440px process scene has 120px gutters on each side.
-   const fit = Math.min(pin.clientWidth/1440,pin.clientHeight/900,innerWidth>=1000 ? 1.17 : 1);
    const column = document.getElementById('work').getBoundingClientRect().width;
-   section.style.setProperty('--fit', innerWidth>=1000 ? Math.min(column/1200,fit) : fit);
+   section.style.setProperty('--fit', innerWidth>=1000
+     ? Math.min(column/1200,pin.clientHeight/900)
+     : Math.min(pin.clientWidth/1440,pin.clientHeight/900,1));
    if(reduced.matches)show(stop(Number(section.dataset.step)||0));
    else sync();
  }
@@ -1095,7 +1096,7 @@ function startFooter(box, {Engine, Bodies, Body, Composite, Sleeping, Constraint
     })));
     const atFullSize=entries.map(row=>row.map(item=>glyphMetrics(item.character,140)));
     const lineInk=atFullSize.map(row=>Math.max(...row.map(item=>item.ascent))+Math.max(...row.map(item=>item.height-item.ascent)));
-    const tallest=stacked.matches?(nameSpace().height-14)*140/lineInk.reduce((sum,item)=>sum+item,0):140;
+    const tallest=stacked.matches?(nameSpace().height-14)*140/lineInk.reduce((sum,item)=>sum+item,0):Math.max(140,width*.118);
     const maxFont=Math.min(tallest,...entries.map((row,i)=>{
       const gaps=row.reduce((sum,item)=>sum+item.gap,0);
       const ink=atFullSize[i].reduce((sum,item)=>sum+item.width,0);
