@@ -1623,8 +1623,6 @@ html:has(.section-bar:not([hidden]))::-webkit-scrollbar {display:none}
 footer.canvas-end {
   box-sizing:border-box;
   width:100%;
-  min-height:100vh;
-  min-height:100svh;
   padding:clamp(100px,12vh,128px) max(20px,calc((100% - 1200px)/2)) 32px;
   background:#f5f5f5;
   color:#18181d;
@@ -1877,7 +1875,7 @@ footer.canvas-end {
     --home-column:clamp(800px,min(100vw - 240px,132svh),1400px);
     --fold-title:clamp(48px,7.5svh,84px);
   }
-  main > :is(.intro,.wrap.work,.wrap.studio,.wrap.profile),footer.canvas-end {
+  main > :is(.intro,.wrap.work,.wrap.studio,.wrap.profile) {
     height:100svh; min-height:640px; padding-block:var(--fold-top) var(--fold-bottom); overflow:visible clip;
   }
   main > .intro {padding-block:var(--fold-bottom)}
@@ -1898,9 +1896,8 @@ footer.canvas-end {
   .profile .profile-intro h2 {font-size:var(--fold-title);top:calc(4.667cqw*var(--fit))}
   .profile .profile-intro h2 em {font-size:1.1em}
   .profile .about-copy {top:calc((4.667cqw*var(--fit) + var(--fold-title) + var(--title-gap))/var(--fit))}
-  /* Contact: the canvas takes the space that is left. */
-  footer.canvas-end {margin-block:0;padding-inline:max(72px,calc((100% - var(--home-column))/2))!important;grid-template-rows:auto auto minmax(0,1fr) auto;gap:clamp(12px,2.4svh,28px)}
-  footer.canvas-end .end-playground {height:100%}
+  /* Contact is as tall as its content. */
+  footer.canvas-end {margin-block:0;padding-block:var(--fold-top) var(--fold-bottom);padding-inline:max(72px,calc((100% - var(--home-column))/2))!important;gap:clamp(12px,2.4svh,28px)}
   .canvas-end h2 {font-size:var(--fold-title)}
 }
 
@@ -1917,8 +1914,9 @@ footer.canvas-end {
 }
 @media (max-width:999px) and (orientation:portrait) {
   main > :is(.intro,.wrap.work,.wrap.process,.wrap.studio,.wrap.profile),footer.canvas-end {
-    box-sizing:border-box;height:100svh;min-height:640px;margin-block:0;padding-block:clamp(24px,5svh,72px) clamp(18px,3svh,48px);
+    box-sizing:border-box;margin-block:0;padding-block:clamp(24px,5svh,72px) clamp(18px,3svh,48px);
   }
+  main > :is(.intro,.wrap.work,.wrap.process,.wrap.studio,.wrap.profile) {height:100svh;min-height:640px}
   main > :is(.intro,.wrap.work,.wrap.studio,.wrap.profile) {display:flex;flex-direction:column}
   main > .intro {justify-content:center;padding-inline:20px}
   /* Selected work: the open project takes the space that is left. */
@@ -1959,9 +1957,7 @@ footer.canvas-end {
   .about-copy {margin:14px 0}
   .profile .about-copy p.mobile-bio {margin-top:10px}
   .lanyard {margin-block:auto;width:clamp(150px,min(75.43cqw,(100svh - var(--about-text,330px))*.558),430px)}
-  /* Contact: the canvas takes the space that is left. */
-  footer.canvas-end {grid-template-rows:auto auto minmax(0,1fr) auto;align-content:stretch;gap:14px}
-  .end-playground {height:100%}
+  footer.canvas-end {gap:14px}
 }
 @media (min-width:768px) and (max-width:999px) and (orientation:portrait) {
   main > .wrap.work .section-head {margin-bottom:28px}
@@ -1989,7 +1985,7 @@ footer.canvas-end {
   .canvas-end .end-meta>span {font-size:10px;line-height:14px}
   .end-instructions {top:62px}
   /* Larger text needs more room than one screen on a phone. */
-  [data-large] main > :is(.intro,.wrap.work,.wrap.process,.wrap.studio,.wrap.profile),[data-large] footer.canvas-end {height:max(100svh,900px)}
+  [data-large] main > :is(.intro,.wrap.work,.wrap.process,.wrap.studio,.wrap.profile) {height:max(100svh,900px)}
   [data-large] .profile {--about-text:460px}
   [data-large] .profile .lanyard {width:clamp(150px,min(75.43cqw,(max(100svh,900px) - var(--about-text))*.558),430px)}
   [data-large] .end-instructions {top:66px}
@@ -2008,7 +2004,7 @@ body {--title-gap:clamp(20px,3.2svh,36px)}
   :is(.wrap.work .section-head,.wrap.studio .st-heading) {height:var(--fold-title);align-items:center;margin-bottom:var(--title-gap)!important}
   .profile .about-copy p:first-child {margin-top:-.2em}
   .canvas-end .end-row {align-items:flex-end}
-  footer.canvas-end .end-playground {height:auto;margin-top:calc(var(--title-gap) - clamp(12px,2.4svh,28px))}
+  footer.canvas-end .end-playground {margin-top:calc(var(--title-gap) - clamp(12px,2.4svh,28px))}
 }
 @media (max-width:999px) {
   .method-stage {--title:min(80px,var(--fold-title)/var(--fit,1))}
@@ -2021,7 +2017,7 @@ body {--title-gap:clamp(20px,3.2svh,36px)}
   .how {margin-top:var(--title-gap)}
   .profile .about-copy {margin-top:var(--text-gap)}
   .canvas-end .end-row {gap:calc(var(--text-gap) + 6px)!important}
-  footer.canvas-end .end-playground {height:auto;margin-top:calc(var(--title-gap) - 14px)}
+  footer.canvas-end .end-playground {margin-top:calc(var(--title-gap) - 14px)}
 }
 @media (min-width:768px) and (max-width:999px) and (orientation:portrait) {
   body {--title-gap:26px;--text-gap:12px}
@@ -2093,3 +2089,18 @@ body {--title-gap:clamp(20px,3.2svh,36px)}
   #\33 d-character button:hover img {transform:scale(1.03);transform-origin:50% 100%}
 }
 [data-contrast] .all-card:not(#trading-dashboard) button {box-shadow:inset 0 0 0 2px #18181d}
+
+/* Contact box: the name's height plus the same space above and below it, never more than half the screen. */
+@media (min-width:720px) {
+  footer.canvas-end .end-playground {height:372px}
+}
+@media (min-width:1000px) {
+  footer.canvas-end .end-playground {height:max(320px,min(302px + var(--home-column)*.103,48svh))}
+}
+@media (max-width:999px) and (orientation:portrait) {
+  footer.canvas-end .end-playground {--box:calc(206px + (100vw - 40px)*.41);height:max(260px,min(var(--box),41.5svh))}
+  [data-large] footer.canvas-end .end-playground {height:calc(var(--box) + 40px)}
+}
+@media (min-width:768px) and (max-width:999px) and (orientation:portrait) {
+  footer.canvas-end .end-playground {height:min(200px + (100vw - 144px)*.45,50svh)}
+}
