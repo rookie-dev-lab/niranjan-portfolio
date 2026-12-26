@@ -1890,14 +1890,16 @@ footer.canvas-end {
   main > .wrap.studio .st-ai {display:none}
   main > .wrap.studio .st-grid {grid-template-rows:312px 312px}
   /* About: the badge is scaled so its full height fits. */
-  main > .wrap.profile {--fit:.86;align-content:center}
+  /* About is as tall as its badge, so no empty space is left before Contact. */
+  main > .wrap.profile {--fit:.86;height:auto;min-height:0;padding-bottom:calc(var(--fold-bottom) - var(--home-column)*.0157)}
   .profile .about-badge {zoom:var(--fit);height:72cqw}
   .profile .lanyard {left:75cqw}
   .profile .profile-intro h2 {font-size:var(--fold-title);top:calc(4.667cqw*var(--fit))}
   .profile .profile-intro h2 em {font-size:1.1em}
   .profile .about-copy {top:calc((4.667cqw*var(--fit) + var(--fold-title) + var(--title-gap))/var(--fit))}
   /* Contact is as tall as its content. */
-  footer.canvas-end {margin-block:0;padding-block:var(--fold-top) var(--fold-bottom);padding-inline:max(72px,calc((100% - var(--home-column))/2))!important;gap:clamp(12px,2.4svh,28px)}
+  /* The space above it is 120px in total, on every page. */
+  footer.canvas-end {margin-block:0;padding-block:calc(120px - var(--fold-bottom)) var(--fold-bottom);padding-inline:max(72px,calc((100% - var(--home-column))/2))!important;gap:clamp(12px,2.4svh,28px)}
   .canvas-end h2 {font-size:var(--fold-title)}
 }
 
@@ -2075,7 +2077,6 @@ body {--title-gap:clamp(20px,3.2svh,36px)}
     --gap:16px;--top:clamp(122px,14.2svh,150px);--bottom:var(--fold-bottom);--width:var(--home-column);
     --fill:calc((100svh - var(--top) - var(--bottom) - var(--fold-title) - var(--title-gap) - 2*var(--gap))/3);
     --row:clamp(var(--cell)*.55,var(--fill),var(--cell)*.85);
-    min-height:100svh;
   }
   .all-head {flex-direction:row;justify-content:space-between;align-items:center;height:var(--fold-title)}
   .all-head p {width:33.33%}
