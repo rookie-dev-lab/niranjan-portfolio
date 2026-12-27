@@ -2108,24 +2108,24 @@ body {--title-gap:clamp(20px,3.2svh,36px)}
 }
 
 /* Inner pages (.present): one full screen without the site header, like Figma's present mode.
-   The wall shows every character at once; the open one is bigger and the rest make room (js/wall.js). */
+   The wall shows every character at once as whole squares; one is open at 3 × 3 cells.
+   js/wall.js picks the biggest grid that fits and sets --wall, the width shared with the title. */
 .present {
   --title-gap:clamp(14px,2.4svh,28px);
-  box-sizing:border-box;position:relative;display:flex;flex-direction:column;height:100svh;min-height:320px;overflow:clip;
+  box-sizing:border-box;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100svh;min-height:320px;overflow:clip;
   padding:20px 14px calc(68px + env(safe-area-inset-bottom,0px));background:var(--color-bg-canvas);view-transition-name:mask-man;
 }
-.present .all-head {flex:none;padding-right:56px}
+.present .all-head {flex:none;width:var(--wall,100%);padding-right:44px}
 .present-close {
   position:absolute;z-index:3;top:14px;right:14px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;
   background:#fff;color:var(--primitives-neutral-900);box-shadow:0 0 0 1px #18181d14,0 4px 12px #1010141a;
 }
-.wall {position:relative;flex:1;min-height:0;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px}
+.wall {position:relative;flex:none;width:var(--wall,100%);list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px}
 .wall.is-live {display:block}
-.wall li:not(.wall-frame) {overflow:hidden}
 .wall.is-live li {position:absolute}
 .wall button {display:block;width:100%;height:100%;outline:0}
-.wall img {display:block;width:100%;height:100%;object-fit:cover;object-position:52% 58%}
-.wall-frame {position:absolute;z-index:2;border:2px solid var(--primitives-indigo-600);pointer-events:none}
+.wall img {display:block;width:100%;height:100%}
+.wall-frame {position:absolute;z-index:4;border:2px solid var(--primitives-indigo-600);pointer-events:none}
 .wall-frame i {position:absolute;width:10px;height:10px;border:2px solid var(--primitives-indigo-600);background:#fff}
 .wall-frame i:nth-child(odd) {left:-6px}
 .wall-frame i:nth-child(even) {right:-6px}
@@ -2133,7 +2133,7 @@ body {--title-gap:clamp(20px,3.2svh,36px)}
 .wall-frame i:nth-child(n+3) {bottom:-6px}
 @media (scripting:enabled) {.wall li:not(.is-in) {opacity:0}}
 @media (prefers-reduced-motion:no-preference) {
-  .wall li.is-in:not(.wall-frame) {animation:wall-in 520ms cubic-bezier(.22,1,.36,1) backwards}
+  .wall li.is-in {animation:wall-in 520ms cubic-bezier(.22,1,.36,1) backwards}
   .present-close {transition:background-color 150ms ease-out,color 150ms ease-out}
 }
 @keyframes wall-in {from {opacity:0;transform:scale(.7)}}
@@ -2147,7 +2147,7 @@ body {--title-gap:clamp(20px,3.2svh,36px)}
   .present .all-head {flex-direction:row;align-items:baseline;gap:20px}
 }
 @media (min-width:1000px) {
-  .present {padding-block:var(--fold-bottom);padding-inline:calc((100% - var(--home-column))/2)}
+  .present {padding-block:var(--fold-bottom);padding-inline:84px}
   .present .all-head {padding-right:0}
 }
 /* The card on the Work page grows into the page. Its picture stays until the page is nearly full size. */
