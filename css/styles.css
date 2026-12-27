@@ -2042,15 +2042,16 @@ body {--title-gap:clamp(20px,3.2svh,36px)}
 .all-card.is-big {grid-area:span 2/span 2}
 .all-card.is-tall {grid-row:span 2}
 .all-card.is-wide {grid-column:span 2}
-.all-card button {position:relative;display:block;width:100%;height:100%;border-radius:inherit;overflow:hidden;text-align:left}
-.all-card button:focus-visible {outline-offset:-5px}
+.all-card :is(button,a) {position:relative;display:block;width:100%;height:100%;border-radius:inherit;overflow:hidden;text-align:left}
+.all-card :is(button,a):focus-visible {outline-offset:-5px}
 .all-card span {position:absolute;z-index:1;left:14px;right:8px;top:12px;font:600 14px/1.4 var(--typography-font-body)}
 /* Picture: --w is its width, --y its distance from the top of the card. */
 .all-card img {position:absolute;left:50%;top:var(--y);width:var(--w);height:auto;max-width:none;translate:-50% 0;filter:drop-shadow(0 8px 14px #1010141c)}
 #trading-dashboard {--card:var(--primitives-indigo-600);--w:min(84cqh,62.8cqw);--y:15.5cqh;color:#fff}
 #trading-dashboard button:focus-visible {outline-color:#fff}
-#\33 d-character {--card:var(--color-highlight-pink);--w:min(82cqh,148cqw)}
-#\33 d-character img {top:auto;bottom:-3cqh;filter:none}
+#mask-man {--card:#1b2433;color:#fff;view-transition-name:mask-man}
+#mask-man a:focus-visible {outline-color:#fff}
+#mask-man img {inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 60%;translate:none;filter:none}
 #travel-planner {--card:var(--primitives-indigo-100);--w:min(56cqh,93cqw);--y:14.4cqh}
 #ai-assistant {--w:min(150cqh,54.3cqw);--y:13cqh}
 #ai-assistant img {left:auto;right:4.5cqw;translate:none}
@@ -2083,10 +2084,10 @@ body {--title-gap:clamp(20px,3.2svh,36px)}
 }
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
   .all-card img {transition:transform 260ms cubic-bezier(.22,1,.36,1)}
-  .all-card button:hover img {transform:translateY(-6px)}
-  #\33 d-character button:hover img {transform:scale(1.03);transform-origin:50% 100%}
+  .all-card :is(button,a):hover img {transform:translateY(-6px)}
+  #mask-man a:hover img {transform:scale(1.03);transform-origin:50% 60%}
 }
-[data-contrast] .all-card:not(#trading-dashboard) button {box-shadow:inset 0 0 0 2px #18181d}
+[data-contrast] .all-card:not(#trading-dashboard,#mask-man) button {box-shadow:inset 0 0 0 2px #18181d}
 
 /* Contact: one full screen. It starts below the header, so the header never covers it.
    The name box takes the space that is left, up to --box; what remains is shared above and below. */
@@ -2105,3 +2106,51 @@ body {--title-gap:clamp(20px,3.2svh,36px)}
 @media (min-width:768px) and (max-width:999px) and (orientation:portrait) {
   footer.canvas-end {--box:calc(240px + (100vw - 144px)*.45);padding-top:120px}
 }
+
+/* Inner pages (.present): one full screen without the site header, like Figma's present mode.
+   The wall shows every character at once; the open one is bigger and the rest make room (js/wall.js). */
+.present {
+  --title-gap:clamp(14px,2.4svh,28px);
+  box-sizing:border-box;position:relative;display:flex;flex-direction:column;height:100svh;min-height:320px;overflow:clip;
+  padding:20px 14px calc(68px + env(safe-area-inset-bottom,0px));background:var(--color-bg-canvas);view-transition-name:mask-man;
+}
+.present .all-head {flex:none;padding-right:56px}
+.present-close {
+  position:absolute;z-index:3;top:14px;right:14px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;
+  background:#fff;color:var(--primitives-neutral-900);box-shadow:0 0 0 1px #18181d14,0 4px 12px #1010141a;
+}
+.wall {position:relative;flex:1;min-height:0;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px}
+.wall.is-live {display:block}
+.wall li:not(.wall-frame) {overflow:hidden}
+.wall.is-live li {position:absolute}
+.wall button {display:block;width:100%;height:100%;outline:0}
+.wall img {display:block;width:100%;height:100%;object-fit:cover;object-position:52% 58%}
+.wall-frame {position:absolute;z-index:2;border:2px solid var(--primitives-indigo-600);pointer-events:none}
+.wall-frame i {position:absolute;width:10px;height:10px;border:2px solid var(--primitives-indigo-600);background:#fff}
+.wall-frame i:nth-child(odd) {left:-6px}
+.wall-frame i:nth-child(even) {right:-6px}
+.wall-frame i:nth-child(-n+2) {top:-6px}
+.wall-frame i:nth-child(n+3) {bottom:-6px}
+@media (scripting:enabled) {.wall li:not(.is-in) {opacity:0}}
+@media (prefers-reduced-motion:no-preference) {
+  .wall li.is-in:not(.wall-frame) {animation:wall-in 520ms cubic-bezier(.22,1,.36,1) backwards}
+  .present-close {transition:background-color 150ms ease-out,color 150ms ease-out}
+}
+@keyframes wall-in {from {opacity:0;transform:scale(.7)}}
+@media (hover:hover) {.present-close:hover {background:var(--primitives-neutral-900);color:#fff}}
+@media (min-width:640px) {
+  .present {padding-inline:36px}
+  .present-close {top:20px;right:28px}
+}
+@media (max-width:999px) and (orientation:landscape) {
+  .present {padding-block:14px 14px;padding-inline:72px}
+  .present .all-head {flex-direction:row;align-items:baseline;gap:20px}
+}
+@media (min-width:1000px) {
+  .present {padding-block:var(--fold-bottom);padding-inline:calc((100% - var(--home-column))/2)}
+  .present .all-head {padding-right:0}
+}
+/* The card on the Work page grows into the page. Its picture stays until the page is nearly full size. */
+::view-transition-group(mask-man) {animation-duration:560ms;animation-timing-function:cubic-bezier(.4,0,.1,1);z-index:1}
+::view-transition-image-pair(mask-man) {overflow:clip}
+::view-transition-old(mask-man),::view-transition-new(mask-man) {width:100%;height:100%;object-fit:cover;object-position:50% 40%;animation-duration:560ms;animation-timing-function:cubic-bezier(.7,0,.6,1)}

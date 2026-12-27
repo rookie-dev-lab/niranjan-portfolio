@@ -7,9 +7,13 @@
 <link rel="icon" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&amp;family=Caveat:wght@400&amp;family=Instrument+Serif:ital@1&amp;family=JetBrains+Mono:wght@400;700&amp;family=Schibsted+Grotesk:wght@400;500;600;700;800&amp;display=swap">
-<link rel="stylesheet" href="/css/styles.css?v=end1">
-<script type="module" src="/js/main.js?v=end1"></script>
+<link rel="stylesheet" href="/css/styles.css?v=mask1">
+<script type="module" src="/js/main.js?v=mask1"></script>
 <style>
+@media (prefers-reduced-motion:no-preference) {
+  /* The Mask man card grows into its own page, and back. */
+  @view-transition { navigation:auto }
+}
 .ui-header .menu-cta { display:none }
 @media (max-width:1247px) {
   .ui-header .actions, .ui-header nav .ui-menu-item[href="#contact"] { display:none }
@@ -24,7 +28,7 @@
   .ui-header { transition:transform 200ms ease-out }
 }
 </style>
-<script src="/js/view.js?v=end1"></script>
+<script src="/js/view.js?v=mask1"></script>
 </head>
 <body class="ui-background" id="home">
 <header class="glass-header">
@@ -74,7 +78,7 @@
     <!-- One li per project. Size: is-big (2 × 2), is-tall (1 × 2), is-wide (2 × 1) or nothing (1 × 1). Colour and picture size: styles.css, "Work page". -->
     <ul class="all-grid">
       <li class="all-card is-big" id="trading-dashboard"><button type="button" aria-haspopup="dialog"><span>Trading dashboard</span><img src="/images/work/trading-dashboard.webp" width="874" height="1204" alt=""></button></li>
-      <li class="all-card is-tall" id="3d-character"><button type="button" aria-haspopup="dialog"><span>3D character</span><img src="/images/work/3d-character.webp" width="896" height="896" alt=""></button></li>
+      <li class="all-card is-tall" id="mask-man"><a href="/work/mask-man/"><span>Mask man</span><img src="/images/work/mask-man.webp" width="1200" height="1200" alt=""></a></li>
       <li class="all-card is-tall" id="travel-planner"><button type="button" aria-haspopup="dialog"><span>Travel planner</span><img src="/images/work/travel-planner.webp" width="625" height="1053" alt=""></button></li>
       <li class="all-card is-wide" id="ai-assistant"><button type="button" aria-haspopup="dialog"><span>AI assistant</span><img src="/images/work/ai-assistant.webp" width="874" height="1224" alt=""></button></li>
       <li class="all-card" id="health-tracker"><button type="button" aria-haspopup="dialog"><span>Health tracker</span><img src="/images/work/health-tracker.webp" width="625" height="1053" alt=""></button></li>
