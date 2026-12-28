@@ -44,9 +44,60 @@
   cycle('.st-research','.st-picks button','.st-methods > div',0,4500);
   const kit=studio.querySelector('.st-kit');
   const colors=kit.querySelectorAll('button');
+  // One colour for all six cards. The website layers are picture files and the 3D mesh is a
+  // canvas, so those two get a recoloured copy.
+  const indigo='#3b4bf2';
+  let paintColor=indigo;
+  const lighter=(color,part)=>'#'+color.match(/\w\w/g).map(v=>Math.round(255+(parseInt(v,16)-255)*part).toString(16).padStart(2,'0')).join('');
+  const layerImages=[...studio.querySelectorAll('.layers img')].map(img=>({img,src:img.getAttribute('src')}));
+  const meshCanvas=studio.querySelector('.st-face>div canvas');
+  let meshOriginal;
+  function paintMesh(){
+    if(!meshOriginal)return;
+    const {width,height}=meshOriginal,pen=meshCanvas.getContext('2d');
+    pen.globalAlpha=1;
+    pen.globalCompositeOperation='copy';
+    pen.drawImage(meshOriginal,0,0);
+    if(paintColor!==indigo){
+      pen.globalCompositeOperation='color';
+      pen.fillStyle=paintColor;
+      pen.fillRect(0,0,width,height);
+      pen.globalCompositeOperation='destination-in';
+      pen.drawImage(meshOriginal,0,0);
+    }
+    pen.globalCompositeOperation='source-over';
+  }
+  meshCanvas.addEventListener('drawn',()=>{
+    meshOriginal=document.createElement('canvas');
+    meshOriginal.width=meshCanvas.width;meshOriginal.height=meshCanvas.height;
+    meshOriginal.getContext('2d').drawImage(meshCanvas,0,0);
+    paintMesh();
+  });
+  async function paintLayer(layer){
+    const color=paintColor;
+    let src=layer.src;
+    if(color!==indigo){
+      layer.text??=fetch(layer.src).then(file=>file.text());
+      const svg=(await layer.text).replace(/#(3B4BF2|7580E3|9EA7FF|C4CAFF|E0E3FF)/g,(_,old)=>
+        lighter(color,{'3B4BF2':1,'7580E3':.7,'9EA7FF':.48,'C4CAFF':.3,'E0E3FF':.16}[old]));
+      src='data:image/svg+xml,'+encodeURIComponent(svg);
+    }
+    const ready=new Image();
+    ready.src=src;
+    await ready.decode();
+    if(color===paintColor)layer.img.src=src;
+  }
+  function paint(color){
+    paintColor=color;
+    const tones=color===indigo?[]:[color,lighter(color,.16),lighter(color,.3),lighter(color,.48)];
+    ['--a','--a1','--a2','--a3'].forEach((name,i)=>tones[i]?grid.style.setProperty(name,tones[i]):grid.style.removeProperty(name));
+    const wait=matchMedia('(prefers-reduced-motion:reduce)').matches?0:1;
+    setTimeout(()=>layerImages.forEach(layer=>paintLayer(layer).catch(()=>{})),wait*200);
+    setTimeout(paintMesh,wait*300);
+  }
   colors.forEach(button=>button.onclick=()=>{
     colors.forEach(b=>b.setAttribute('aria-pressed',b===button));
-    kit.style.setProperty('--accent',button.style.getPropertyValue('--swatch'));
+    paint(button.style.getPropertyValue('--swatch'));
     kit.querySelector('output').textContent=button.style.getPropertyValue('--swatch').toUpperCase();
     kit.querySelector('code').textContent='accent = '+button.getAttribute('aria-label');
   });
@@ -352,6 +403,7 @@ projectDialog.querySelector('button').onclick = () => projectDialog.close();
      surface.dispose();
      wire.dispose();
      preview.dispose();
+     mesh.dispatchEvent(new Event('drawn'));
    }
    comparison.addEventListener('change',captureComparison);
    try{captureComparison()}catch(error){console.warn("Comparison unavailable",error)}
