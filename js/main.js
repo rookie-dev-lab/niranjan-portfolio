@@ -10,8 +10,8 @@
     studio.style.setProperty('--st-w', studio.clientWidth + 'px');
     const center = grid.scrollLeft + grid.clientWidth / 2;
     let index = Math.floor(center / (grid.firstElementChild.getBoundingClientRect().width + 12));
-    if (grid.scrollLeft + grid.clientWidth >= grid.scrollWidth - 2) index = 5;
-    count.textContent = (index + 1) + ' / 6';
+    if (grid.scrollLeft + grid.clientWidth >= grid.scrollWidth - 2) index = grid.children.length - 1;
+    count.textContent = (index + 1) + ' / ' + grid.children.length;
   }
   fitStudio();
   const studioSize = new ResizeObserver(fitStudio);
@@ -41,6 +41,7 @@
   }
   cycle('.st-products','.st-nav button:not(:first-child):not(:last-child)','.st-preview > div',1,4500);
   cycle('.st-site','.st-steps button','.st-window > :not(:first-child)',3,4000);
+  cycle('.st-research','.st-picks button','.st-methods > div',0,4500);
   const kit=studio.querySelector('.st-kit');
   const colors=kit.querySelectorAll('button');
   colors.forEach(button=>button.onclick=()=>{
