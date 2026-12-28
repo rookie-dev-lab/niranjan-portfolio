@@ -7,8 +7,8 @@
 <link rel="icon" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&amp;family=Caveat:wght@400&amp;family=Instrument+Serif:ital@1&amp;family=JetBrains+Mono:wght@400;700&amp;family=Schibsted+Grotesk:wght@400;500;600;700;800&amp;display=swap">
-<link rel="stylesheet" href="/css/styles.css?v=mask3">
-<script type="module" src="/js/main.js?v=mask3"></script>
+<link rel="stylesheet" href="/css/styles.css?v=menu1">
+<script type="module" src="/js/main.js?v=menu1"></script>
 <style>
 .ui-header .menu-cta { display:none }
 @media (max-width:1247px) {
@@ -24,15 +24,16 @@
   .ui-header { transition:transform 200ms ease-out }
 }
 </style>
-<script src="/js/view.js?v=mask3"></script>
+<script src="/js/view.js?v=menu1"></script>
 </head>
 <body class="ui-background" id="home">
 <header class="glass-header">
   <a class="glass-brand" href="/"><span>NR</span>Niranjan Reddy</a>
   <nav aria-label="Main">
-    <a data-page="work" href="/work">Work</a>
-    <a data-page="services" href="/services">Services</a>
-    <a data-page="labs" href="/labs">Labs</a>
+    <a href="/#work">Work</a>
+    <a href="/#how-i-work">How I work</a>
+    <a href="/#more-than-screens">More than screens</a>
+    <a href="/#about">About</a>
   </nav>
   <div class="glass-actions">
     <span class="glass-avatar" tabindex="0" role="img" aria-label="Niranjan">N<span aria-hidden="true">Niranjan</span></span>
@@ -60,9 +61,9 @@
   <a class="identity t-label-s" href="/" aria-label="Niranjan Reddy, home"><b>NR</b><span class="identity-name" aria-hidden="true">Niranjan Reddy</span></a>
   <button class="toggle" aria-controls="menu" aria-expanded="false">Menu</button>
   <nav id="menu" aria-label="Main">
-    <a class="ui-menu-item t-mono-eyebrow" data-page="work" href="/work">Work<span class="ui-selection t-mono-micro" aria-hidden="true">80 × 32</span></a>
-    <a class="ui-menu-item t-mono-eyebrow" data-page="services" href="/services">Services<span class="ui-selection t-mono-micro" aria-hidden="true">80 × 32</span></a>
-    <a class="ui-menu-item t-mono-eyebrow" data-page="labs" href="/labs">Labs<span class="ui-selection t-mono-micro" aria-hidden="true">80 × 32</span></a>
+    <a class="ui-menu-item t-mono-eyebrow" href="/#work">Work<span class="ui-selection t-mono-micro" aria-hidden="true">80 × 32</span></a>
+    <a class="ui-menu-item t-mono-eyebrow" href="/#how-i-work">How I work<span class="ui-selection t-mono-micro" aria-hidden="true">80 × 32</span></a>
+    <a class="ui-menu-item t-mono-eyebrow" href="/#more-than-screens">More than screens<span class="ui-selection t-mono-micro" aria-hidden="true">80 × 32</span></a>
     <a class="ui-menu-item t-mono-eyebrow" href="/#about">About<span class="ui-selection t-mono-micro" aria-hidden="true">80 × 32</span></a>
     <a class="ui-menu-item t-mono-eyebrow" href="#contact">Contact<span class="ui-selection t-mono-micro" aria-hidden="true">80 × 32</span></a>
     <a class="button menu-cta" href="#contact">Get in touch →</a>
@@ -112,10 +113,6 @@
   const desktop = document.querySelector('.glass-header');
   const page = location.pathname.replace(/\/index\.html$/, '/').split('/')[1].replace(/\.html$/, '');
   if (!page) desktop.querySelector('.glass-brand').href = '#home';
-  const section = /^(case-study|case-studies)$/.test(page) ? 'work' : page;
-  for (const link of document.querySelectorAll('header nav [data-page]')) {
-    if (link.dataset.page === section) link.setAttribute('aria-current', 'page');
-  }
   const phoneHeader = document.querySelector('.ui-header');
   const wide = matchMedia('(min-width:880px)');
   let header = wide.matches ? desktop : phoneHeader;

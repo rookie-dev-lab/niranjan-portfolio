@@ -1,5 +1,5 @@
 {
-  const studio = document.getElementById('labs');
+  const studio = document.getElementById('more-than-screens');
   if(studio?.classList.contains('studio')) {
   const grid = studio.querySelector('.st-grid');
   const count = studio.querySelector('.st-count span');
@@ -807,6 +807,19 @@ if (homeBanner) {
   });
   bar.style.height = (56 + (ticks.length-1)*10)+'px';
   document.querySelector('main').before(bar);
+  // The menu points at the same sections. It marks the current one and scrolls there smoothly.
+  const links = [...document.querySelectorAll('header a[href^="#"]')].map(link => {
+    const target = pick(link.hash);
+    return [link,sections.findIndex(([title])=>target.contains(title) || target.id==='how-i-work' && title.id==='method-title')];
+  });
+  links.forEach(([link])=>link.addEventListener('click',()=>{
+    // Below 1000px a section starts right at its title, so the header stays away on arrival.
+    if (innerWidth<1000) quiet(1200);
+    if (reduced.matches) return;
+    const root = document.documentElement;
+    root.style.scrollBehavior='smooth';
+    setTimeout(()=>root.style.scrollBehavior='',100);
+  }));
   let starts=[], active=-1, scrollPosition=0, touch=null;
   const maxTickWidth=20;
 
@@ -836,6 +849,11 @@ if (homeBanner) {
       buttons.forEach((button,i)=>{
         if(i===active) button.setAttribute('aria-current','location');
         else button.removeAttribute('aria-current');
+      });
+      links.forEach(([link,i])=>{
+        if (!link.closest('nav')) return;
+        if (i===active) link.setAttribute('aria-current','location');
+        else link.removeAttribute('aria-current');
       });
     }
     bar.style.setProperty('--at',scrollPosition/(ticks.length-1));

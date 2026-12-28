@@ -1080,7 +1080,7 @@ body:has(.orbit){overflow-x:clip}
 @media(max-width:767px){.orbit-stage .orbit-product{font-size:min(18vw,11svh)}}
 
 /* Selected work */
-.work {--accent:var(--primitives-indigo-600);--lavender:var(--primitives-indigo-100);--dark:var(--primitives-neutral-900);padding-block:clamp(36px,4vw,56px) 0;scroll-margin-top:72px}
+.work {--accent:var(--primitives-indigo-600);--lavender:var(--primitives-indigo-100);--dark:var(--primitives-neutral-900);padding-block:clamp(36px,4vw,56px) 0}
 .work .section-head{align-items:center;margin-bottom:clamp(24px,3vw,44px)}
 .work h2{font-size:clamp(44px,5.56vw,80px);line-height:1.04}
 .work h2 span{font:italic 400 1em/1 var(--typography-font-editorial);letter-spacing:-.025em;color:var(--accent)}
@@ -1496,6 +1496,16 @@ body:has(.orbit){overflow-x:clip}
   .glass-brand span { display:grid; place-items:center; width:48px; height:48px; border-radius:50%; background:#18181d; color:white }
   .glass-header nav { gap:4px }
   .glass-header nav a { padding:12px 20px }
+  @media (max-width:1040px) {
+    .glass-header nav { gap:0 }
+    .glass-header nav a { padding-inline:12px }
+    .glass-actions a { padding-inline:18px }
+  }
+  @media (max-width:940px) {
+    .glass-header { font-size:15px }
+    .glass-header nav a { padding-inline:9px }
+    .glass-header .glass-avatar { display:none }
+  }
   .glass-header nav [aria-current] {
     color:#3b4bf2; background:#fffc;
     box-shadow:0 4px 10px #0d0f331f,inset 1px 1.5px 1px #fffffff2,inset -1px -1.5px 1px #fff9,inset 0 0 8px #ffffff8c;
@@ -1590,9 +1600,11 @@ html:has(.section-bar:not([hidden]))::-webkit-scrollbar {display:none}
   @keyframes bar-out {from {opacity:0;transform:translate(8px,-50%)}}
 }
 
+/* Every Home section is one full screen with room for the header, so anchors stop at its top. */
+html:has(main > .orbit) { scroll-padding-top:0 }
+
 /* Home desktop folds */
 @media (min-width:1000px) {
-  html:has(main > .orbit) { scroll-padding-top:0 }
   main > :is(.intro,.wrap.work,.wrap.studio,.wrap.profile) {
     box-sizing:border-box; min-height:100svh; padding-block:128px 32px;
     margin-block:0; scroll-margin-top:0;
