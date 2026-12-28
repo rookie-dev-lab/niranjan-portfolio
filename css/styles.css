@@ -880,7 +880,7 @@ footer h2 { margin-top:28px; font-size:7.35cqw }
 .line-a{stroke:var(--a)}
 /* A new colour starts at the Design systems card and spreads to the cards around it. */
 @media(prefers-reduced-motion:no-preference){
-.st-grid article{transition:--a .3s ease-out var(--wait,.1s),--a1 .3s ease-out var(--wait,.1s),--a2 .3s ease-out var(--wait,.1s),--a3 .3s ease-out var(--wait,.1s)}
+.st-grid article{transition:--a .3s ease-out var(--wait,.1s),--a1 .3s ease-out var(--wait,.1s),--a2 .3s ease-out var(--wait,.1s),--a3 .3s ease-out var(--wait,.1s),box-shadow .3s ease-out var(--wait,.1s)}
 .st-grid .st-kit{--wait:0s}
 .st-grid :is(.st-products,.st-model){--wait:.2s}
 }
@@ -1410,7 +1410,8 @@ body:has(.orbit){overflow-x:clip}
 .st-small,.st-grid:before,.st-grid article:not(.st-ai)>p,.st-site>div>p,.st-kit>div>p,.st-nav,.st-grid .st-steps,.st-grid .st-window,.st-grid .st-ui{display:none}
 .st-heading{align-items:end;margin-bottom:32px}
 .st-grid{grid-template-columns:repeat(3,384px);grid-template-rows:312px 312px auto;gap:24px}
-.st-grid article:not(.st-ai){display:block;border:0;background:white;border-radius:22px;padding:28px 32px}
+.st-grid article:not(.st-ai){display:block;border:0;background:white;border-radius:var(--radius,22px);box-shadow:var(--shadow,0 7px 22px #15173216);padding:28px 32px}
+.st-grid:has(.style-demo input[role]:not(:checked)){--shadow:0 7px 22px #15173200}
 .st-grid .st-ai{padding-top:24px}
 .st-grid .st-site>div,.st-grid .st-kit>div{width:100%}
 .st-grid .st-kit .style-demo{width:auto}
@@ -1439,8 +1440,6 @@ body:has(.orbit){overflow-x:clip}
 .style-demo input[role]:checked{background:var(--accent)}
 .style-demo input[role]:before{content:"";display:block;background:white;width:24px;height:24px;border-radius:50%}
 .style-demo input[role]:checked:before{transform:translateX(22px)}
-.st-grid article.st-kit{border-radius:var(--radius,16px);box-shadow:0 7px 22px #15173216}
-.st-grid article.st-kit:has(input[role]:not(:checked)){box-shadow:none}
 .st-note{margin-top:66px}
 .st-face{left:auto;right:-6px;top:auto;bottom:0;width:240px}
 .st-face canvas{position:absolute;inset:0;width:100%;height:100%}

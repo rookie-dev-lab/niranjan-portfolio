@@ -103,7 +103,7 @@
   });
   const radius=kit.querySelector('input[type=range]');
   radius.oninput=()=>{
-    kit.style.setProperty('--radius',radius.value+'px');
+    grid.style.setProperty('--radius',radius.value+'px');
     kit.querySelector('label output').textContent=radius.value+' px';
   };
   const layers=studio.querySelector('.layers');
