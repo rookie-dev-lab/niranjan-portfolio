@@ -1620,7 +1620,7 @@ html:has(.section-bar:not([hidden]))::-webkit-scrollbar {display:none}
 }
 .section-bar {touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 .section-line {display:none}
-.is-sliding :is(.glass-header,.ui-header,.view-bar) {opacity:0;pointer-events:none}
+.is-sliding :is(.glass-header,.ui-header) {opacity:0;pointer-events:none}
 @media (min-width:768px) {.section-bar .is-near span {display:block}}
 /* Phones: one line at the edge, the full bar while it is touched. */
 @media (max-width:767px) {
@@ -1868,12 +1868,11 @@ footer.canvas-end {
   .view-bar button[aria-pressed=false]:hover {background:#18181d0f}
 }
 @media(prefers-reduced-motion:no-preference) {
-  .view-bar {transition:transform 200ms ease-out,visibility 200ms,bottom 200ms ease-out}
+  .view-bar {transition:bottom 200ms ease-out}
   .view-bar::before {transition:inset 200ms ease-out}
   .view-options {transition:grid-template-columns 250ms ease-out,visibility 250ms}
   .view-bar button {transition:background-color 150ms ease-out,color 150ms ease-out}
 }
-.view-bar.is-hidden:not(:focus-within) {transform:translateY(calc(100% + 24px + var(--lift,0px)));visibility:hidden}
 @media(max-width:767px) {
   .view-bar {right:12px;bottom:calc(16px + var(--lift,0px) + env(safe-area-inset-bottom,0px))}
   .view-bar::before {inset:6px;background:rgb(255 255 255 / .94)}
@@ -1892,6 +1891,11 @@ footer.canvas-end {
   }
 }
 @media(max-width:350px) {.view-row .view-person {display:none}}
+/* The icon always stays in its corner, so on small phones the footer links leave room for it. */
+@media(max-width:389px) {
+  .canvas-end .end-links {gap:6px;padding-right:42px}
+  .canvas-end .end-links a[download] {padding-inline:10px;gap:4px;font-size:14px}
+}
 
 /* Contrast: white ground, dark text, clear borders. */
 [data-contrast] {--color-bg-canvas:#fff}

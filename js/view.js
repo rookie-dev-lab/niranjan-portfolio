@@ -243,19 +243,6 @@
       lift();
     }
 
-    // On narrower screens the icon sits over content, so it leaves while scrolling down.
-    const narrow = native('(max-width:1335px)');
-    let previousY = scrollY, travel = 0;
-    addEventListener('scroll', () => {
-      const delta = scrollY - previousY;
-      previousY = scrollY;
-      if (!narrow.matches || isOpen() || scrollY <= 100) { travel = 0; bar.classList.remove('is-hidden'); return; }
-      if (delta * travel < 0) travel = 0;
-      travel += delta;
-      if (travel <= -8) bar.classList.remove('is-hidden');
-      else if (travel >= 32) bar.classList.add('is-hidden');
-    }, {passive:true});
-
     show();
     dress();
     let timer;
