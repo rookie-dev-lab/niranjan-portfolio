@@ -243,7 +243,7 @@ projectDialog.querySelector('button').onclick = () => projectDialog.close();
  });
  let rendered=-1,model=null,phase=0,lastTime=0;
  let entranceStart=null, renderedEntrance=0;
- const entranceDuration=1700;
+ const entranceDuration=1200;
  const entranceScrollLimit=32;
  const ring=find('.orbit-ring');
  const cubeHover=matchMedia('(min-width:768px) and (hover:hover) and (pointer:fine)');
