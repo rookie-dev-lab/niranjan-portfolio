@@ -441,16 +441,46 @@ projectDialog.querySelector('button').onclick = () => projectDialog.close();
  }
  const clamp=x=>Math.min(1,Math.max(0,x)),mix=(a,b,t)=>a+(b-a)*t;
  function ease(a,b,x){const t=clamp((x-a)/(b-a));return t*t*(3-2*t)}
+ // A phone browser hides its bar while scrolling, so the visible screen gets taller.
+ // Sizes use the smallest screen (h). `drop` moves everything that stands on the bottom
+ // edge down to the visible bottom, and `full` is the tallest screen.
+ const screenSize=document.createElement('i');
+ screenSize.className='orbit-screen';
+ stage.append(screenSize);
+ const detail=find('.orbit-detail');
+ let full,room=0,easedRoom=0,drop=0;
+ function followScreen(dt){
+   const step=reduce.matches?1:1-Math.exp(-dt/90);
+   easedRoom+=(room-easedRoom)*step;
+   if(Math.abs(room-easedRoom)<.5)easedRoom=room;
+   const next=clamp((easedRoom+Math.max(0,scrollY-start-span))/Math.max(1,full-h))*(full-h);
+   if(next===drop)return;
+   drop=next;rendered=-1;
+   stage.style.setProperty('--drop',drop+'px');
+   dispatchEvent(new Event('intromove'));
+ }
+ // The widest portrait that shows both shoulders and keeps the hair off the text.
+ function phonePortrait(){
+   const range=document.createRange();
+   range.selectNodeContents(detail);
+   const box=stage.getBoundingClientRect();
+   const lines=[...range.getClientRects()].map(r=>({x:Math.max(0,r.left-box.left-w/2,w/2-r.right+box.left),y:r.bottom-box.top}));
+   // In the render the shoulders are 71% wide. The hair is an oval from 8% down, 45% wide.
+   let size=Math.min(w*1.41,h*.97);
+   const covers=({x,y})=>(x/(size*.225+8))**2+((Math.min(y,h-size*.662)-(h-size*.662))/(size*.2+8))**2<1;
+   while(size>w&&lines.some(covers))size-=2;
+   return size;
+ }
  let w,h,mobile,count,start,span,p=0,frame=0,visible=true,geometry;
  const place=(x,y,k=1)=>'translate3d('+x+'px,'+y+'px,0) scale('+k+')';
  function resize(){
-   w=stage.clientWidth;h=stage.clientHeight;mobile=w<768;count=mobile?5:cards.length;
-   start=root.getBoundingClientRect().top+scrollY;span=Math.max(1,root.offsetHeight-h);
+   w=stage.clientWidth;h=screenSize.clientHeight;full=stage.clientHeight;room=screenSize.clientWidth-h;mobile=w<768;count=mobile?5:cards.length;
+   start=root.getBoundingClientRect().top+scrollY;span=Math.max(1,root.offsetHeight-full);
    cards.forEach((c,i)=>{c.el.hidden=i>=count;});
    const small=mobile?Math.min(w*.96,h*.5):Math.min(w*.49,h*.58);
    const baseSize=Math.min(w*(w<=h?.80:.665),h*.94,(h-115)/.89);
-   let last=Math.min(w*(mobile?1.57:.94),h*.97);
-   let first=mobile?last:baseSize*1.12;
+   let last=mobile?phonePortrait():Math.min(w*.94,h*.97);
+   let first=mobile?Math.min(w*1.41,h*.97):baseSize*1.12;
    // Crop extra shoulder height when the hair would reach the fixed header.
    let crop=mobile?0:Math.max(0,120-h+first*.89);
    // Upright tablets match the phone: the shoulders reach both edges.
@@ -479,8 +509,8 @@ projectDialog.querySelector('button').onclick = () => projectDialog.close();
    product.dataset.strokeWidth=curve.clientWidth;
    product.dataset.strokeHeight=curve.clientHeight;
    ink.style.maskSize=last+'px '+last+'px';
-   ink.style.maskPosition=(w-last)/2+'px '+(h-last*.942)+'px';
-   rendered=-1;root.classList.add('ready');progress();advance(1000);draw();wake();
+   ink.style.maskPosition=(w-last)/2+'px calc('+(h-last*.942)+'px + var(--drop,0px))';
+   rendered=-1;root.classList.add('ready');progress();advance(1000);followScreen(0);draw();wake();
  }
  let targetProgress=0;
  function progress(){
@@ -504,7 +534,7 @@ projectDialog.querySelector('button').onclick = () => projectDialog.close();
    const travel=ease(.18,.4,p), grow=ease(.68,.86,p);
    const s=mix(mix(first,small,travel),last,grow);
    const x=mix(mix(w/2,w-small*.34-w*(mobile?.035:.025),travel),w/2,grow);
-   const top=h-s*.942-mix(-crop,0,travel)+s*.035*travel*(1-grow),eyes=top+s*.42;
+   const bottom=h+drop, top=bottom-s*.942-mix(-crop,0,travel)+s*.035*travel*(1-grow),eyes=top+s*.42;
    // Move the portrait and its text mask together during the opening reveal.
    let entranceOffset=0;
    if(entranceStart!==null){
@@ -512,7 +542,7 @@ projectDialog.querySelector('button').onclick = () => projectDialog.close();
        entranceStart=null;
      }else{
        const remaining=1-ease(0,entranceDuration,now-entranceStart);
-       entranceOffset=Math.max(0,h-top)*remaining;
+       entranceOffset=Math.max(0,bottom-top)*remaining;
      }
    }
    if(rendered!==p || renderedEntrance!==entranceOffset){
@@ -523,7 +553,7 @@ projectDialog.querySelector('button').onclick = () => projectDialog.close();
    for(const person of people)person.style.transform=position;
    if(p<.32){
      reverseName.style.maskSize=s+'px '+s+'px';
-     reverseName.style.maskPosition='calc(50% + '+(x-w/2)+'px) calc(50% + '+(portraitTop+s/2-nameY)+'px)';
+     reverseName.style.maskPosition='calc(50% + '+(x-w/2)+'px) calc(50% + '+(portraitTop+s/2-nameY-drop)+'px)';
    }
    letters.forEach((l,i)=>l.style.transform=reverseLetters[i].style.transform='translateY('+(-112*ease(.147+i*.006,.235+i*.006,p))+'%)');
    for(const row of [nameRow,reverseName])row.lastElementChild.style.opacity=1-ease(.13,.19,p);
@@ -588,10 +618,11 @@ projectDialog.querySelector('button').onclick = () => projectDialog.close();
      phase+=dt*.000224;
      lastTime=time;
      if(p!==targetProgress)advance(dt);
-     const visibleNow=!document.hidden&&scrollY<start+span+h;
+     const visibleNow=!document.hidden&&scrollY<start+span+full;
      if(visibleNow)model?.tick(time);
+     followScreen(dt);
      if(rendered!==p||p<.23)draw(time);
-     if(p!==targetProgress||(visibleNow&&!reduce.matches&&(model||p<.23)))wake();
+     if(p!==targetProgress||easedRoom!==room||(visibleNow&&!reduce.matches&&(model||p<.23)))wake();
    });
  }
  document.addEventListener('visibilitychange',wake);

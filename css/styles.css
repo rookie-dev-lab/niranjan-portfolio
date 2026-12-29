@@ -945,7 +945,7 @@ footer h2 { margin-top:28px; font-size:7.35cqw }
 /* Home • scroll portrait */
 .orbit{height:400vh;--ink:var(--color-text-primary);--blue:var(--color-accent-default);--edge:max(5vw,(100vw - 1280px)/2)}
 .orbit h1{inset:0 auto auto 0;width:1px;height:1px;overflow:hidden;clip-path:inset(100%);white-space:nowrap}
-.orbit-stage{position:sticky;top:0;height:100svh;overflow:clip;isolation:isolate;background:var(--color-bg-canvas);color:var(--ink)}
+.orbit-stage{position:sticky;top:0;height:100lvh;overflow:clip;isolation:isolate;background:var(--color-bg-canvas);color:var(--ink)}
 .orbit-stage em{font:italic 1.12em/.92 var(--typography-font-editorial);letter-spacing:-.025em}
 .orbit-stage strong,.orbit-names{font-family:var(--typography-font-heading);font-weight:700;letter-spacing:-.065em}
 .orbit-names{position:absolute;left:var(--edge);right:var(--edge);display:flex;align-items:center;justify-content:space-between}
@@ -991,6 +991,10 @@ footer h2 { margin-top:28px; font-size:7.35cqw }
 }
 
 @media(max-width:740px){.orbit{margin-top:-76px}}
+/* Reads the smallest screen (height) and the visible screen (width). See followScreen() in main.js. */
+.orbit-screen{position:absolute;left:0;top:0;height:100svh;width:100dvh;visibility:hidden;pointer-events:none}
+.orbit.ready .orbit-names{margin-top:var(--drop,0px)}
+.orbit.ready .orbit-ai,.orbit.ready .orbit-stage .orbit-product{bottom:calc(100lvh - 100svh - var(--drop,0px))}
 .orbit-names{letter-spacing:-.052em}
 .orbit-names span{padding-bottom:.04em}
 .orbit-ai{font-size:min(11vw,15svh);padding-bottom:min(5vw,4.4svh)}

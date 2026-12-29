@@ -240,6 +240,7 @@
       new ResizeObserver(lift).observe(bigName);
       addEventListener('scroll', lift, {passive:true});
       addEventListener('resize', lift);
+      addEventListener('intromove', lift);
       lift();
     }
 
