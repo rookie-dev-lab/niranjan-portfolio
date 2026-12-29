@@ -244,6 +244,8 @@ projectDialog.querySelector('button').onclick = () => projectDialog.close();
  let rendered=-1,model=null,phase=0,lastTime=0;
  let entranceStart=null, renderedEntrance=0;
  const entranceDuration=1200;
+ let cubeStart=null;
+ const cubeDuration=480;
  const entranceScrollLimit=32;
  const ring=find('.orbit-ring');
  const cubeHover=matchMedia('(min-width:768px) and (hover:hover) and (pointer:fine)');
@@ -539,6 +541,8 @@ projectDialog.querySelector('button').onclick = () => projectDialog.close();
    let entranceOffset=0;
    if(entranceStart!==null){
      if(reduce.matches || scrollY>entranceScrollLimit || now>=entranceStart+entranceDuration){
+       // Start on the actual landing frame, even if model loading was slow.
+       if(!reduce.matches && scrollY<=entranceScrollLimit) cubeStart=now;
        entranceStart=null;
      }else{
        const remaining=1-ease(0,entranceDuration,now-entranceStart);
@@ -580,7 +584,9 @@ projectDialog.querySelector('button').onclick = () => projectDialog.close();
    blue.style.clipPath='circle('+radius+'px at '+x+'px '+eyes+'px)';
 
    }
-   const active=p<.23&&!reduce.matches;
+   if(reduce.matches || scrollY>entranceScrollLimit || (cubeStart!==null && now>=cubeStart+cubeDuration)) cubeStart=null;
+   const reveal=cubeStart===null?1:ease(0,cubeDuration,now-cubeStart);
+   const active=!!model && entranceStart===null && p<.23 && !reduce.matches;
    ring.hidden=!active;
    if(!active){
      for(const card of cards) card.pointer=null;
@@ -592,11 +598,11 @@ projectDialog.querySelector('button').onclick = () => projectDialog.close();
    for(let i=0;i<count;i++){
      const a=phase+i*2*Math.PI/count,depth=Math.sin(a),side=Math.cos(a);
      const card=cards[i],{el,cube}=card;
-     const cx=x+radius*side,cy=center+rise*(depth-.22*side);
+     const cx=x+radius*side,cy=center+rise*(depth-.22*side)+(mobile?26:42)*(1-reveal);
      el.style.transform=place(cx,cy,.88+.145*depth);
      el.style.zIndex=depth>=0?5:1;
-     el.style.opacity=1-ease(.155,.23,p);
-     const interactive=depth>=0 && cubeHover.matches && p<=.155;
+     el.style.opacity=reveal*(1-ease(.155,.23,p));
+     const interactive=reveal===1 && depth>=0 && cubeHover.matches && p<=.155;
      if(!interactive) card.pointer=null;
      el.style.pointerEvents=interactive?'auto':'none';
      // Keep the orbit running. Pointer lean only affects the cube inside it.
