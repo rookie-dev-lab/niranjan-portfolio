@@ -598,7 +598,7 @@ projectDialog.querySelector('button').onclick = () => projectDialog.close();
    for(let i=0;i<count;i++){
      const a=phase+i*2*Math.PI/count,depth=Math.sin(a),side=Math.cos(a);
      const card=cards[i],{el,cube}=card;
-     const cx=x+radius*side,cy=center+rise*(depth-.22*side)+(mobile?26:42)*(1-reveal);
+     const cx=x+radius*side,cy=center+rise*(depth-.22*side);
      el.style.transform=place(cx,cy,.88+.145*depth);
      el.style.zIndex=depth>=0?5:1;
      el.style.opacity=reveal*(1-ease(.155,.23,p));
