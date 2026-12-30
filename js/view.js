@@ -261,3 +261,24 @@
   // Width can be part of a motion rule, so check again when the window changes.
   addEventListener('resize', () => queries.forEach(list => list.update()));
 }
+
+{
+  const mouse = matchMedia('(hover: hover) and (pointer: fine) and (forced-colors: none)');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  document.addEventListener('pointerdown', event => {
+    if (event.pointerType !== 'mouse' || event.button !== 0 || !mouse.matches || calm.matches) return;
+    if (event.target.closest('input, textarea, [contenteditable], .end-letter, .flight, .how-drag')) return;
+    const mark = document.createElement('span');
+    mark.className = 'pointer-selection';
+    mark.setAttribute('aria-hidden', 'true');
+    mark.style.left = event.clientX + 'px';
+    mark.style.top = event.clientY + 'px';
+    document.body.append(mark);
+    const pulse = mark.animate([
+      { transform: 'scale(.38) rotate(-12deg)', opacity: 1 },
+      { transform: 'scale(1) rotate(0deg)', opacity: 1, offset: .45 },
+      { transform: 'scale(1.28)', opacity: 0 }
+    ], { duration: 380, easing: 'ease-out', fill: 'forwards' });
+    pulse.onfinish = pulse.oncancel = () => mark.remove();
+  }, { capture: true, passive: true });
+}
