@@ -262,23 +262,104 @@
   addEventListener('resize', () => queries.forEach(list => list.update()));
 }
 
-{
-  const mouse = matchMedia('(hover: hover) and (pointer: fine) and (forced-colors: none)');
+document.addEventListener('DOMContentLoaded', () => {
+  const mouse = matchMedia('(hover:hover) and (pointer:fine) and (forced-colors:none)');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
-  document.addEventListener('pointerdown', event => {
-    if (event.pointerType !== 'mouse' || event.button !== 0 || !mouse.matches || calm.matches) return;
-    if (event.target.closest('input, textarea, [contenteditable], .end-letter, .flight, .how-drag')) return;
-    const mark = document.createElement('span');
-    mark.className = 'pointer-selection';
-    mark.setAttribute('aria-hidden', 'true');
-    mark.style.left = event.clientX + 'px';
-    mark.style.top = event.clientY + 'px';
-    document.body.append(mark);
-    const pulse = mark.animate([
-      { transform: 'scale(.38) rotate(-12deg)', opacity: 1 },
-      { transform: 'scale(1) rotate(0deg)', opacity: 1, offset: .45 },
-      { transform: 'scale(1.28)', opacity: 0 }
-    ], { duration: 380, easing: 'ease-out', fill: 'forwards' });
-    pulse.onfinish = pulse.oncancel = () => mark.remove();
-  }, { capture: true, passive: true });
-}
+  const layer = document.createElement('div');
+  layer.className = 'visitor-layer';
+  layer.setAttribute('aria-hidden', 'true');
+  document.body.append(layer);
+  function part(name, text = '') {
+    const node = document.createElement('span');
+    node.className = 'visitor-' + name;
+    node.textContent = text;
+    layer.append(node);
+    return node;
+  }
+  const label = part('label'), host = part('host', 'Niranjan: Hi!');
+  const traces = Array.from({length:3}, () => part('trace'));
+  const rings = [part('ring'), part('ring')];
+  const native = 'input:not([role]), textarea, [contenteditable], .end-letter, .flight, .how-drag, dialog';
+  let timer, contact, last, trailIndex = 0, tapTimer;
+  function reset() {
+    clearTimeout(timer);
+    clearTimeout(tapTimer);
+    last = contact = null;
+    host.hidden = label.hidden = true;
+    for (const node of [...traces, ...rings]) node.hidden = true;
+  }
+  reset();
+  function show(x, y, text, tap) {
+    if (label.textContent !== text) label.textContent = text;
+    label.hidden = false;
+    const left = x + 17 + label.offsetWidth > innerWidth - 4 ? x - label.offsetWidth - 10 : x + 17;
+    const top = tap || y > innerHeight - 48 ? y - 34 : y + 21;
+    label.style.transform = 'translate(' + Math.max(4,left) + 'px,' + Math.max(4,top) + 'px)';
+    host.style.transform = 'translate(' + Math.max(20,x-115) + 'px,' + Math.min(innerHeight-28,y+42) + 'px)';
+  }
+  function action(el) {
+    if (!el) return 'You';
+    if (el.matches('.lanyard')) return 'Flip me';
+    if (el.matches('[download]')) return 'Download';
+    if (el.matches('[aria-label^="Copy"]')) return 'Copy';
+    if (el.matches('[role="switch"]')) return 'Toggle';
+    if (el.matches('[aria-label^="Close"]')) return 'Close';
+    if (el.matches('.glass-header a[href$="#contact"]')) return 'You';
+    if (el.matches('a[href^="#"], .section-bar button')) return 'Jump';
+    return 'Open';
+  }
+  function update(e) {
+    if (e.pointerType !== 'mouse' || !mouse.matches || e.target.closest(native)) return reset();
+    const x = e.clientX, y = e.clientY;
+    const el = e.target.closest('a[href], button:enabled, [role="button"], [role="switch"]');
+    const next = el?.matches('.glass-header a[href$="#contact"]') ? el : null;
+    if (next !== contact) {
+      clearTimeout(timer);
+      host.hidden = true;
+      contact = next;
+      if (contact) timer = setTimeout(() => {
+        host.hidden = false;
+        if (!calm.matches) host.animate([{translate:'-50px 20px',opacity:0},{translate:'0 0',opacity:1}], {duration:400,easing:'ease-out'});
+      }, 850);
+    }
+    show(x,y,contact ? 'You' : action(el));
+    if (calm.matches || !last) { last = {x,y}; return; }
+    const distance = Math.hypot(x-last.x,y-last.y);
+    if (distance < 18) return;
+    if (distance < 100) {
+      const trace = traces[trailIndex++ % traces.length];
+      trace.getAnimations().forEach(a => a.cancel());
+      trace.hidden = false;
+      trace.style.transform = 'translate(' + (last.x-2) + 'px,' + (last.y-2) + 'px)';
+      trace.animate([{opacity:.22},{opacity:0}], {duration:135,fill:'forwards'});
+    }
+    last = {x,y};
+  }
+  document.addEventListener('pointermove', update, {passive:true});
+  document.addEventListener('pointerover', update, {passive:true});
+  document.addEventListener('pointerout', e => { if (!e.relatedTarget) reset(); });
+  window.addEventListener('blur', reset);
+  mouse.addEventListener('change', reset);
+  document.addEventListener('click', e => {
+    if (e.pointerType !== 'touch' || matchMedia('(forced-colors:active)').matches) return;
+    const el = e.target.closest('button:enabled, a[href], [role="button"]');
+    if (!el || el.closest(native)) return;
+    reset();
+    show(e.clientX,e.clientY,action(el),true);
+    tapTimer = setTimeout(reset,550);
+  }, true);
+  document.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse' || e.button !== 0 || !mouse.matches || e.target.closest(native)) return;
+    update(e);
+    if (calm.matches) return;
+    label.animate([{rotate:'0deg'},{rotate:'-9deg',scale:'.92'},{rotate:'0deg'}],260);
+    rings.forEach((ring,i) => {
+      ring.getAnimations().forEach(a => a.cancel());
+      ring.hidden = false;
+      ring.style.left = e.clientX + 'px';
+      ring.style.top = e.clientY + 'px';
+      ring.animate([{transform:'scale(.12)',opacity:1},{transform:'scale(.56)',opacity:.95},
+        {transform:'scale(1)',opacity:0}], {duration:400,delay:i*95,fill:'both',easing:'ease-out'});
+    });
+  }, true);
+});

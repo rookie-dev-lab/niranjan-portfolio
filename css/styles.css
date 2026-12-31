@@ -2220,32 +2220,29 @@ body {--title-gap:clamp(20px,3.2svh,36px)}
 ::view-transition-image-pair(mask-man) {overflow:clip}
 ::view-transition-old(mask-man),::view-transition-new(mask-man) {width:100%;height:100%;object-fit:cover;object-position:50% 40%;animation-duration:560ms;animation-timing-function:cubic-bezier(.7,0,.6,1)}
 
-/* Design canvas pointer */
-@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
-  html, body { cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2220%22%20height%3D%2225%22%3E%3Cpath%20d%3D%22M2%202V20L6.5%2015.5L10%2023L14%2021.2L10.5%2014H18Z%22%20fill%3D%22%233b4bf2%22%20stroke%3D%22white%22%20stroke-width%3D%221.6%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") 2 2, auto; }
-  a[href], button:enabled:not(.end-letter), .style-demo label, .style-demo input[role],
-  .lanyard, .section-bar button:enabled {
-    cursor: pointer;
+/* Visitor cursor */
+@media (hover:hover) and (pointer:fine) and (forced-colors:none) {
+  html, body, a[href], button:enabled:not(.end-letter,.flight,.how-drag),
+  .style-demo label, .style-demo input[role], .lanyard, .section-bar button:enabled {
+    cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2220%22%20height%3D%2225%22%3E%3Cpath%20d%3D%22M2%202V20L7%2015.5L10.2%2023L14%2021.3L10.6%2014H18Z%22%20fill%3D%22%2318181d%22%20stroke%3D%22white%22%20stroke-width%3D%221.6%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") 2 2, auto;
   }
 }
-.pointer-selection {
-  position: fixed;
-  pointer-events: none;
-  z-index: 2147483647;
-  width: 30px;
-  height: 30px;
-  margin: -15px;
-  border: 1.5px solid #3b4bf2;
-  box-shadow: 0 0 0 1px #ffffffad;
+.visitor-layer {
+  position:fixed; inset:0; overflow:hidden; pointer-events:none;
+  z-index:2147483647; color:#18181d;
 }
-.pointer-selection::before {
-  content: "";
-  position: absolute;
-  width: 5px;
-  height: 5px;
-  top: -3px;
-  left: -3px;
-  background: white;
-  box-shadow: 0 0 0 1.5px #3b4bf2, 28px 0 white, 28px 0 0 1.5px #3b4bf2,
-    0 28px white, 0 28px 0 1.5px #3b4bf2, 28px 28px white, 28px 28px 0 1.5px #3b4bf2;
+.visitor-layer > span { position:absolute; left:0; top:0; }
+.visitor-label, .visitor-host {
+  background:#18181d; color:white; padding:4px 9px; border-radius:99px;
+  font:600 12px/15px var(--typography-font-body); white-space:nowrap;
+}
+.visitor-host { background:#3b4bf2; }
+.visitor-host::before {
+  content:""; position:absolute; left:-17px; top:-21px;
+  width:20px; height:25px; background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2220%22%20height%3D%2225%22%3E%3Cpath%20d%3D%22M2%202V20L7%2015.5L10.2%2023L14%2021.3L10.6%2014H18Z%22%20fill%3D%22%233b4bf2%22%20stroke%3D%22white%22%20stroke-width%3D%221.6%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E");
+}
+.visitor-trace { width:20px; height:25px; background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2220%22%20height%3D%2225%22%3E%3Cpath%20d%3D%22M2%202V20L7%2015.5L10.2%2023L14%2021.3L10.6%2014H18Z%22%20fill%3D%22%2318181d%22%20stroke%3D%22white%22%20stroke-width%3D%221.6%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E"); }
+.visitor-ring {
+  width:64px; height:64px; margin:-32px; border:1.4px solid;
+  border-radius:50%; box-shadow:0 0 0 1px #ffffff75;
 }
