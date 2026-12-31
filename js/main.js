@@ -127,22 +127,6 @@
 // Shared controls
 const pick = selector => document.querySelector(selector);
 
-const menu = pick('#menu');
-const toggle = pick('.toggle');
-function setMenu(open) {
-  menu.classList.toggle('open', open);
-  toggle.setAttribute('aria-expanded', String(open));
-  toggle.textContent = open ? 'Close' : 'Menu';
-}
-toggle.onclick = () => setMenu(!menu.classList.contains('open'));
-menu.onclick = () => setMenu(false);
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && menu.classList.contains('open')) {
-    setMenu(false);
-    toggle.focus();
-  }
-});
-
 pick('.address button').onclick = async event => {
   const address = event.currentTarget;
   const status = pick('.message [role=status]');
@@ -204,7 +188,6 @@ projectDialog.querySelector('button').onclick = () => projectDialog.close();
  const find=s=>stage.querySelector(s), people=stage.querySelectorAll('.orbit-person');
  const blue=find('.orbit-blue'), ink=find('.orbit-ink'), product=find('.orbit-product');
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
- const headerName=document.querySelector('.ui-header .identity-name');
  const letters=[];
  for(const word of stage.querySelectorAll('.orbit-names span')){
    const name=word.textContent;word.textContent='';
@@ -522,11 +505,6 @@ projectDialog.querySelector('button').onclick = () => projectDialog.close();
    const gap=targetProgress-p;
    const next=reduce.matches||Math.abs(gap)<.00015||Math.abs(gap)>.35
      ?targetProgress:p+gap*(1-Math.exp(-dt/48));
-   const nameOpacity=reduce.matches
-     ? Number(find('.orbit-names').getBoundingClientRect().bottom<=0)
-     : ease(.235+(letters.length-1)*.006,.345,next);
-   headerName.style.opacity=nameOpacity;
-   headerName.style.visibility=nameOpacity?'visible':'hidden';
    model?.onScroll(p,next);
    p=next;
  }
