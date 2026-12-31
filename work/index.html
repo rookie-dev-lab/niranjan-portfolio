@@ -7,12 +7,17 @@
 <link rel="icon" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&amp;family=Caveat:wght@400&amp;family=Instrument+Serif:ital@1&amp;family=JetBrains+Mono:wght@400;700&amp;family=Schibsted+Grotesk:wght@400;500;600;700;800&amp;display=swap">
-<link rel="stylesheet" href="/css/styles.css?v=header1">
-<script type="module" src="/js/main.js?v=header1"></script>
+<link rel="stylesheet" href="/css/styles.css?v=arrow4">
+<script type="module" src="/js/main.js?v=orbitfade1"></script>
 <style>
 @media (prefers-reduced-motion:no-preference) {
   /* The Mask man card grows into its own page, and back. */
   @view-transition { navigation:auto }
+}
+.ui-header .menu-cta { display:none }
+@media (max-width:1247px) {
+  .ui-header .actions, .ui-header nav .ui-menu-item[href="#contact"] { display:none }
+  .ui-header .menu-cta { display:flex; justify-content:center; margin-top:8px; height:44px; border-radius:8px; font-size:14px }
 }
 .glass-header.is-hidden { transform:translate(-50%,calc(-100% - 64px)) }
 @media (prefers-reduced-motion:no-preference) {
@@ -23,7 +28,7 @@
   .ui-header { transition:transform 200ms ease-out }
 }
 </style>
-<script src="/js/view.js?v=header1"></script>
+<script src="/js/view.js?v=arrow4"></script>
 </head>
 <body class="ui-background" id="home">
 <header class="glass-header">
@@ -57,8 +62,16 @@
   </div>
 </header>
 <header class="ui-header">
-  <a class="ui-brand" href="/" aria-label="Niranjan Reddy, home">NR</a>
-  <a class="ui-touch" href="#contact">Get in touch&#8201;→</a>
+  <a class="identity t-label-s" href="/" aria-label="Niranjan Reddy, home"><b>NR</b><span class="identity-name" aria-hidden="true">Niranjan Reddy</span></a>
+  <button class="toggle" aria-controls="menu" aria-expanded="false">Menu</button>
+  <nav id="menu" aria-label="Main">
+    <a class="ui-menu-item t-mono-eyebrow" href="/#work">Work<span class="ui-selection t-mono-micro" aria-hidden="true">80 × 32</span></a>
+    <a class="ui-menu-item t-mono-eyebrow" href="/#how-i-work">Process<span class="ui-selection t-mono-micro" aria-hidden="true">80 × 32</span></a>
+    <a class="ui-menu-item t-mono-eyebrow" href="/#more-than-screens">Skills<span class="ui-selection t-mono-micro" aria-hidden="true">80 × 32</span></a>
+    <a class="ui-menu-item t-mono-eyebrow" href="/#about">About<span class="ui-selection t-mono-micro" aria-hidden="true">80 × 32</span></a>
+    <a class="ui-menu-item t-mono-eyebrow" href="#contact">Contact<span class="ui-selection t-mono-micro" aria-hidden="true">80 × 32</span></a>
+    <a class="button menu-cta" href="#contact">Get in touch →</a>
+  </nav>
 </header>
 <main>
   <section class="all-work" aria-labelledby="all-title">
@@ -135,7 +148,7 @@
   function trackHeader(y) {
     const delta = y - previousY;
     previousY = y;
-    if (y <= 100 || header.querySelector(':focus-visible')) {
+    if (y <= 100 || header.querySelector('details[open], [aria-expanded="true"], :focus-visible')) {
       showHeader();
       return;
     }

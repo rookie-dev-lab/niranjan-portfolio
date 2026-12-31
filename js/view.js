@@ -71,7 +71,7 @@
   if (waiting) root.classList.add('view-waiting');
 
   // Text size, weight and colour. Text inside pictures and demo screens keeps its design.
-  const PICTURES = 'svg,canvas,script,style,.orbit,.work-art,.trip-demo,.method-asks,.method-problem,.trip-specs,.how-scene,.st-preview,.st-window,.st-ui,.style-demo,.st-note,.st-face,.layers,.lanyard,.end-letters,.end-measurements,.end-name-readable,.view-bar';
+  const PICTURES = 'svg,canvas,script,style,.orbit,.work-art,.trip-demo,.method-asks,.method-problem,.trip-specs,.how-scene,.st-preview,.st-window,.st-ui,.style-demo,.st-note,.st-face,.layers,.lanyard,.ui-selection,.end-letters,.end-measurements,.end-name-readable,.view-bar';
   let changed = [];
   const channels = colour => (colour.match(/[\d.]+/g) || []).map(Number);
   const light = ([r, g, b]) => [r, g, b].map(v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4)
@@ -98,7 +98,7 @@
         const style = getComputedStyle(element);
         const base = parseFloat(style.fontSize);
         const weight = Number(style.fontWeight);
-        let grow = element.closest('.glass-header,.ui-header') ? Math.min(state.size, 1.2) : state.size;
+        let grow = element.closest('.glass-header') ? Math.min(state.size, 1.2) : state.size;
         if (base >= 40) grow = 1; else if (base >= 24) grow = 1 + (grow - 1) / 2;
         if (grow > 1) {
           jobs.push([element, 'font-size', base * grow + 'px']);
