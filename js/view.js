@@ -352,7 +352,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.pointerType !== 'mouse' || e.button !== 0 || !mouse.matches || e.target.closest(native)) return;
     update(e);
     if (calm.matches) return;
-    label.animate([{rotate:'0deg'},{rotate:'-9deg',scale:'.92'},{rotate:'0deg'}],260);
     rings.forEach((ring,i) => {
       ring.getAnimations().forEach(a => a.cancel());
       ring.hidden = false;
