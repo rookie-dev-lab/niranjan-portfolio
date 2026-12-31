@@ -262,103 +262,108 @@
   addEventListener('resize', () => queries.forEach(list => list.update()));
 }
 
+// The cursor is purely decorative. Keep the real controls responsible for clicks.
 document.addEventListener('DOMContentLoaded', () => {
   const mouse = matchMedia('(hover:hover) and (pointer:fine) and (forced-colors:none)');
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const layer = document.createElement('div');
-  layer.className = 'visitor-layer';
+  layer.className = 'canvas-pointer';
   layer.setAttribute('aria-hidden', 'true');
+  layer.hidden = true;
+  const arrow = `<svg viewBox="0 0 51.2 51.2">
+      <path d="M5.3 1.89L46.78 17.02C50.35 18.38 50.35 23.31 46.78 24.67L32.5 30.11Q30.6 31 29.78 32.83L24.17 46.94C22.81 50.51 17.71 50.34 16.52 46.6L1.9 5.8C1.05 3.25 3.09 1.04 5.3 1.89Z" fill="currentColor" stroke="white" stroke-width="3.4"/>
+    </svg>`;
+  layer.innerHTML = `<div>${arrow}
+    <div class="friends">${arrow}<span>Hi, I’m Niranjan</span></div>
+    <svg class="sparks" viewBox="-1 -1 2 2" fill="none" stroke-width="2.6" stroke-linecap="round">
+      <path stroke="#ffdb67" d="M-15 -12l-7 -5M16 -11l8 -3M0 12l-1 8"/>
+      <path stroke="#18181d" d="M-17 -3l-9 0M7 -17l4 -8"/>
+      <path stroke="#3b4bf2" d="M-5 -18l-2 -9"/>
+    </svg></div>`;
   document.body.append(layer);
-  function part(name, text = '') {
-    const node = document.createElement('span');
-    node.className = 'visitor-' + name;
-    node.textContent = text;
-    layer.append(node);
-    return node;
+  const point = layer.firstElementChild;
+  const tag = point.querySelector('span');
+  const email = document.querySelector('.address button');
+  const tooltip = email?.getAttribute('title');
+  const key = 'nr-email-greeting';
+  let seen = false, waiting, finish, frame, dragging = false;
+  try { seen = sessionStorage.getItem(key) === '1'; } catch {}
+  function leave() {
+    clearTimeout(waiting);
+    clearTimeout(finish);
+    if (waiting && tooltip) email.title = tooltip;
+    waiting = null;
+    layer.classList.remove('greet','five');
+    tag.textContent = 'Hi, I’m Niranjan';
   }
-  const label = part('label'), host = part('host', 'Niranjan: Hi!');
-  const traces = Array.from({length:3}, () => part('trace'));
-  const rings = [part('ring'), part('ring')];
-  const native = 'input:not([role]), textarea, [contenteditable], .end-letter, .flight, .how-drag, dialog';
-  let timer, contact, last, trailIndex = 0, tapTimer;
-  function reset() {
-    clearTimeout(timer);
-    clearTimeout(tapTimer);
-    last = contact = null;
-    host.hidden = label.hidden = true;
-    for (const node of [...traces, ...rings]) node.hidden = true;
+  function hide() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    if (layer.hidden) return;
+    document.documentElement.classList.remove('canvas-mouse');
+    layer.hidden = true;
+    layer.querySelectorAll('.click-ripple').forEach(node => node.remove());
+    leave();
   }
-  reset();
-  function show(x, y, text, tap) {
-    if (label.textContent !== text) label.textContent = text;
-    label.hidden = false;
-    const left = x + 17 + label.offsetWidth > innerWidth - 4 ? x - label.offsetWidth - 10 : x + 17;
-    const top = tap || y > innerHeight - 48 ? y - 34 : y + 21;
-    label.style.transform = 'translate(' + Math.max(4,left) + 'px,' + Math.max(4,top) + 'px)';
-    host.style.transform = 'translate(' + Math.max(20,x-115) + 'px,' + Math.min(innerHeight-28,y+42) + 'px)';
+  function greet() {
+    seen = true;
+    try { sessionStorage.setItem(key,'1'); } catch {}
+    layer.classList.add('greet');
   }
-  function action(el) {
-    if (!el) return 'You';
-    if (el.matches('.lanyard')) return 'Flip me';
-    if (el.matches('[download]')) return 'Download';
-    if (el.matches('[aria-label^="Copy"]')) return 'Copy';
-    if (el.matches('[role="switch"]')) return 'Toggle';
-    if (el.matches('[aria-label^="Close"]')) return 'Close';
-    if (el.matches('.glass-header a[href$="#contact"]')) return 'You';
-    if (el.matches('a[href^="#"], .section-bar button')) return 'Jump';
-    return 'Open';
-  }
-  function update(e) {
-    if (e.pointerType !== 'mouse' || !mouse.matches || e.target.closest(native)) return reset();
-    const x = e.clientX, y = e.clientY;
-    const el = e.target.closest('a[href], button:enabled, [role="button"], [role="switch"]');
-    const next = el?.matches('.glass-header a[href$="#contact"]') ? el : null;
-    if (next !== contact) {
-      clearTimeout(timer);
-      host.hidden = true;
-      contact = next;
-      if (contact) timer = setTimeout(() => {
-        host.hidden = false;
-        if (!calm.matches) host.animate([{translate:'-50px 20px',opacity:0},{translate:'0 0',opacity:1}], {duration:400,easing:'ease-out'});
-      }, 850);
+  const native = 'textarea, select, input:not([type=checkbox]):not([type=radio]), [contenteditable], [draggable=true], .end-letter, .how-drag, .flight, dialog, video';
+  let x, y, target;
+  function draw() {
+    frame = 0;
+    if (!target || dragging || target.closest(native)) return hide();
+    point.style.transform = `translate3d(${x-2}px,${y-2}px,0)`;
+    if (layer.hidden) {
+      layer.hidden = false;
+      document.documentElement.classList.add('canvas-mouse');
     }
-    show(x,y,contact ? 'You' : action(el));
-    if (calm.matches || !last) { last = {x,y}; return; }
-    const distance = Math.hypot(x-last.x,y-last.y);
-    if (distance < 18) return;
-    if (distance < 100) {
-      const trace = traces[trailIndex++ % traces.length];
-      trace.getAnimations().forEach(a => a.cancel());
-      trace.hidden = false;
-      trace.style.transform = 'translate(' + (last.x-2) + 'px,' + (last.y-2) + 'px)';
-      trace.animate([{opacity:.22},{opacity:0}], {duration:135,fill:'forwards'});
-    }
-    last = {x,y};
+    if (email?.contains(target)) {
+      if (!seen && !waiting) {
+        email.removeAttribute('title');
+        waiting = setTimeout(greet,1000);
+      }
+    } else if (waiting) leave();
   }
-  document.addEventListener('pointermove', update, {passive:true});
-  document.addEventListener('pointerover', update, {passive:true});
-  document.addEventListener('pointerout', e => { if (!e.relatedTarget) reset(); });
-  window.addEventListener('blur', reset);
-  mouse.addEventListener('change', reset);
-  document.addEventListener('click', e => {
-    if (e.pointerType !== 'touch' || matchMedia('(forced-colors:active)').matches) return;
-    const el = e.target.closest('button:enabled, a[href], [role="button"]');
-    if (!el || el.closest(native)) return;
-    reset();
-    show(e.clientX,e.clientY,action(el),true);
-    tapTimer = setTimeout(reset,550);
-  }, true);
+  function move(e) {
+    if (e.pointerType !== 'mouse' || !mouse.matches || calm.matches) return hide();
+    x = e.clientX;
+    y = e.clientY;
+    target = e.target;
+    if (!frame) frame = requestAnimationFrame(draw);
+  }
+  email?.addEventListener('click', e => {
+    if (!e.detail || !layer.classList.contains('greet')) return;
+    tag.textContent = 'High five!';
+    layer.classList.add('five');
+    clearTimeout(finish);
+    finish = setTimeout(() => {
+      layer.classList.remove('five');
+      tag.textContent = 'Hi, I’m Niranjan';
+    },700);
+  });
+  document.addEventListener('pointerover', move);
+  document.addEventListener('pointermove', move);
   document.addEventListener('pointerdown', e => {
-    if (e.pointerType !== 'mouse' || e.button !== 0 || !mouse.matches || e.target.closest(native)) return;
-    update(e);
-    if (calm.matches) return;
-    rings.forEach((ring,i) => {
-      ring.getAnimations().forEach(a => a.cancel());
-      ring.hidden = false;
-      ring.style.left = e.clientX + 'px';
-      ring.style.top = e.clientY + 'px';
-      ring.animate([{transform:'scale(.12)',opacity:1},{transform:'scale(.56)',opacity:.95},
-        {transform:'scale(1)',opacity:0}], {duration:400,delay:i*95,fill:'both',easing:'ease-out'});
-    });
-  }, true);
+    dragging = !!e.target.closest(native);
+    if (dragging) return hide();
+    if (e.pointerType !== 'mouse' || e.button !== 0 || !mouse.matches || calm.matches) return;
+    if (email?.contains(e.target) && layer.classList.contains('greet')) return;
+    move(e);
+    const pulse = document.createElement('i');
+    pulse.className = 'click-ripple';
+    pulse.style.left = e.clientX + 'px';
+    pulse.style.top = e.clientY + 'px';
+    layer.insertBefore(pulse, point);
+    pulse.addEventListener('animationend', () => pulse.remove(), {once:true});
+  },true);
+  document.addEventListener('pointerup', e => { dragging = false; move(e); },true);
+  document.addEventListener('pointerout', e => { if (!e.relatedTarget) hide(); });
+  function reset() { dragging = false; hide(); }
+  window.addEventListener('blur', reset);
+  document.addEventListener('pointercancel', reset);
+  mouse.addEventListener('change', reset);
+  calm.addEventListener('change', reset);
 });
